@@ -1,0 +1,77 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonstat/ts"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonstat/spec",
+}
+
+// Values
+pub fn acf(ArrayView[Double], nlags? : Int32) -> Array[Double] raise @spec.Refused
+
+pub fn adf_test(ArrayView[Double], max_lag? : Int32) -> @spec.TestResult raise @spec.Refused
+
+pub fn decompose(ArrayView[Double], period~ : Int32, kind? : DecomposeKind) -> DecomposeResult raise @spec.Refused
+
+pub fn diff(ArrayView[Double], order? : Int32) -> Array[Double] raise @spec.Refused
+
+pub fn fit_ar(ArrayView[Double], Int32) -> ArFit raise @spec.Refused
+
+pub fn fit_arima(ArrayView[Double], p~ : Int32, d~ : Int32) -> ArimaFit raise @spec.Refused
+
+pub fn holt(ArrayView[Double], alpha? : Double, beta? : Double) -> EtsFit raise @spec.Refused
+
+pub fn ljung_box(ArrayView[Double], lags? : Int32) -> @spec.TestResult raise @spec.Refused
+
+pub fn pacf(ArrayView[Double], nlags? : Int32) -> Array[Double] raise @spec.Refused
+
+pub fn ses(ArrayView[Double], alpha? : Double) -> EtsFit raise @spec.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct ArFit {
+  intercept : Double
+  ar : Array[Double]
+  fitted : Array[Double]
+  residuals : Array[Double]
+  sigma2 : Double
+  history : Array[Double]
+}
+pub fn ArFit::forecast(Self, Int32) -> Array[Double] raise @spec.Refused
+
+#derive(Eq, @debug.Debug)
+pub struct ArimaFit {
+  d : Int32
+  ar_fit : ArFit
+  raw_tail : Array[Double]
+}
+pub fn ArimaFit::forecast(Self, Int32) -> Array[Double] raise @spec.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DecomposeKind {
+  Additive
+  Multiplicative
+}
+
+#derive(Eq, @debug.Debug)
+pub struct DecomposeResult {
+  trend : Array[Double?]
+  seasonal : Array[Double]
+  resid : Array[Double?]
+}
+
+#derive(Eq, @debug.Debug)
+pub struct EtsFit {
+  level : Double
+  trend : Double
+  seasonal : Array[Double]
+  fitted : Array[Double]
+  sse : Double
+}
+pub fn EtsFit::forecast(Self, Int32) -> Array[Double] raise @spec.Refused
+
+// Type aliases
+
+// Traits

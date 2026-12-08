@@ -1,0 +1,58 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonstat/hyp"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonstat/spec",
+}
+
+// Values
+pub fn adjust_pvalues(ArrayView[Double], method_? : PAdjustMethod) -> Array[Double] raise @spec.Refused
+
+pub fn anova_oneway(Array[Array[Double]]) -> @spec.TestResult raise @spec.Refused
+
+pub fn chi2_contingency(Array[Array[Double]], correction? : Bool) -> @spec.TestResult raise @spec.Refused
+
+pub fn chi2_gof(ArrayView[Double], expected? : ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn f_test_var(ArrayView[Double], ArrayView[Double], alternative? : @spec.Alternative) -> @spec.TestResult raise @spec.Refused
+
+pub fn jarque_bera(ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn kendall_tau(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn kruskal_wallis(Array[Array[Double]]) -> @spec.TestResult raise @spec.Refused
+
+pub fn ks_1samp(ArrayView[Double], &@spec.ContinuousDist) -> @spec.TestResult raise @spec.Refused
+
+pub fn ks_2samp(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn mann_whitney_u(ArrayView[Double], ArrayView[Double], alternative? : @spec.Alternative, use_continuity? : Bool) -> @spec.TestResult raise @spec.Refused
+
+pub fn pearson_r(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn spearman_rho(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn t_test_1samp(ArrayView[Double], popmean? : Double, alternative? : @spec.Alternative, level? : Double) -> @spec.TestResult raise @spec.Refused
+
+pub fn t_test_ind(ArrayView[Double], ArrayView[Double], equal_var? : Bool, alternative? : @spec.Alternative, level? : Double) -> @spec.TestResult raise @spec.Refused
+
+pub fn t_test_paired(ArrayView[Double], ArrayView[Double], alternative? : @spec.Alternative, level? : Double) -> @spec.TestResult raise @spec.Refused
+
+pub fn wilcoxon_signed_rank(ArrayView[Double], ys? : ArrayView[Double], alternative? : @spec.Alternative) -> @spec.TestResult raise @spec.Refused
+
+pub fn z_test_1samp(ArrayView[Double], popmean? : Double, sigma~ : Double, alternative? : @spec.Alternative, level? : Double) -> @spec.TestResult raise @spec.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum PAdjustMethod {
+  Bonferroni
+  Holm
+  BhFdr
+}
+
+// Type aliases
+
+// Traits

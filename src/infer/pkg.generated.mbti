@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonstat/infer"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonstat/spec",
+}
+
+// Values
+pub fn cohens_d(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn cramers_v(Double, Int32, Int32, Int32) -> Double raise @spec.Refused
+
+pub fn eta_squared(Double, Double) -> Double raise @spec.Refused
+
+pub fn glass_delta(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn hedges_g(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn mean_ci(ArrayView[Double], level? : Double) -> @spec.ConfInt raise @spec.Refused
+
+pub fn mean_diff_ci(ArrayView[Double], ArrayView[Double], equal_var? : Bool, level? : Double) -> @spec.ConfInt raise @spec.Refused
+
+pub fn mean_z_ci(ArrayView[Double], sigma~ : Double, level? : Double) -> @spec.ConfInt raise @spec.Refused
+
+pub fn omega_squared(Double, Double, Double, Double) -> Double raise @spec.Refused
+
+pub fn power_z_test(Double, Int32, alpha? : Double, alternative? : @spec.Alternative) -> Double raise @spec.Refused
+
+pub fn proportion_ci(Int32, Int32, level? : Double, method_? : PropMethod) -> @spec.ConfInt raise @spec.Refused
+
+pub fn sample_size_z_test(Double, power? : Double, alpha? : Double, alternative? : @spec.Alternative) -> Int32 raise @spec.Refused
+
+pub fn variance_ci(ArrayView[Double], level? : Double) -> @spec.ConfInt raise @spec.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum PropMethod {
+  Wilson
+  ClopperPearson
+  Wald
+}
+
+// Type aliases
+
+// Traits

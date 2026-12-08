@@ -1,0 +1,8 @@
+// Spec: https://docs.scipy.org/doc/scipy/reference/stats.html#resampling-and-monte-carlo-methods
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonrand",
+  "moonbitstack/moonrand/contract",
+  "moonbitstack/moonstat/dist",
+  "moonbitstack/moonstat/spec",
+}

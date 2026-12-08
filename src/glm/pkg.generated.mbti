@@ -1,0 +1,109 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonstat/glm"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moondata/col",
+  "moonbitstack/moonstat/spec",
+}
+
+// Values
+pub fn fit_glm(Array[Array[Double]], ArrayView[Double], &@spec.Family, &@spec.Link, max_iter? : Int32, tol? : Double) -> GlmFit raise @spec.Refused
+
+pub fn glm_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], &@spec.Family, &@spec.Link, add_intercept? : Bool) -> GlmFit raise @spec.Refused
+
+pub fn ols(Array[Array[Double]], ArrayView[Double], cov_type? : CovType) -> LinearFit raise @spec.Refused
+
+pub fn ols_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], add_intercept? : Bool, cov_type? : CovType) -> LinearFit raise @spec.Refused
+
+pub fn wls(Array[Array[Double]], ArrayView[Double], ArrayView[Double], cov_type? : CovType) -> LinearFit raise @spec.Refused
+
+// Errors
+
+// Types and methods
+pub(all) struct BinomialFamily {
+}
+pub fn BinomialFamily::new() -> Self
+pub impl @spec.Family for BinomialFamily
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CovType {
+  NonRobust
+  HC0
+  HC1
+  HC3
+}
+
+pub(all) struct GammaFamily {
+}
+pub fn GammaFamily::new() -> Self
+pub impl @spec.Family for GammaFamily
+
+pub(all) struct Gaussian {
+}
+pub fn Gaussian::new() -> Self
+pub impl @spec.Family for Gaussian
+
+#derive(Eq, @debug.Debug)
+pub struct GlmFit {
+  params : Array[Double]
+  se : Array[Double]
+  z_stats : Array[Double]
+  p_values : Array[Double]
+  fitted : Array[Double]
+  deviance : Double
+  aic : Double
+  converged : Bool
+  iters : Int32
+}
+pub fn GlmFit::predict(Self, Array[Array[Double]], &@spec.Link) -> Array[Double] raise @spec.Refused
+
+pub(all) struct IdentityLink {
+}
+pub fn IdentityLink::new() -> Self
+pub impl @spec.Link for IdentityLink
+
+pub(all) struct InverseLink {
+}
+pub fn InverseLink::new() -> Self
+pub impl @spec.Link for InverseLink
+
+#derive(Eq, @debug.Debug)
+pub struct LinearFit {
+  params : Array[Double]
+  se : Array[Double]
+  t_stats : Array[Double]
+  p_values : Array[Double]
+  fitted : Array[Double]
+  residuals : Array[Double]
+  r2 : Double
+  r2_adj : Double
+  aic : Double
+  bic : Double
+  df_resid : Int32
+}
+pub fn LinearFit::predict(Self, Array[Array[Double]]) -> Array[Double] raise @spec.Refused
+
+pub(all) struct LogLink {
+}
+pub fn LogLink::new() -> Self
+pub impl @spec.Link for LogLink
+
+pub(all) struct LogitLink {
+}
+pub fn LogitLink::new() -> Self
+pub impl @spec.Link for LogitLink
+
+pub(all) struct PoissonFamily {
+}
+pub fn PoissonFamily::new() -> Self
+pub impl @spec.Family for PoissonFamily
+
+pub(all) struct ProbitLink {
+}
+pub fn ProbitLink::new() -> Self
+pub impl @spec.Link for ProbitLink
+
+// Type aliases
+
+// Traits

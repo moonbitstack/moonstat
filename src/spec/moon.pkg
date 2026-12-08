@@ -1,0 +1,9 @@
+// Spec: https://docs.scipy.org/doc/scipy/reference/stats.html
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/math",
+}
+
+import {
+  "moonbitlang/core/double",
+} for "test"

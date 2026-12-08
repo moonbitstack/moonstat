@@ -1,0 +1,7 @@
+// Spec: https://docs.scipy.org/doc/scipy/reference/stats.html#summary-statistics
+import {
+  "moonbitlang/core/cmp",
+  "moonbitlang/core/debug",
+  "moonbitstack/moonstat/dist",
+  "moonbitstack/moonstat/spec",
+}

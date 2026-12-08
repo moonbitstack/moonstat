@@ -1,0 +1,301 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonstat/dist"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonrand/contract",
+  "moonbitstack/moonstat/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Bernoulli {
+  p : Double
+}
+pub fn Bernoulli::cdf(Self, Int32) -> Double
+pub fn Bernoulli::log_pmf(Self, Int32) -> Double
+pub fn Bernoulli::mean(Self) -> Double?
+pub fn Bernoulli::new(Double) -> Self raise @spec.Refused
+pub fn Bernoulli::pmf(Self, Int32) -> Double
+pub fn Bernoulli::ppf(Self, Double) -> Int32 raise @spec.Refused
+pub fn[R : @contract.Rng] Bernoulli::sample(Self, R) -> Int32
+pub fn Bernoulli::sf(Self, Int32) -> Double
+pub fn Bernoulli::variance(Self) -> Double?
+pub impl @spec.DiscreteDist for Bernoulli
+
+#derive(Eq, @debug.Debug)
+pub struct Beta {
+  alpha : Double
+  beta : Double
+}
+pub fn Beta::cdf(Self, Double) -> Double
+pub fn Beta::log_pdf(Self, Double) -> Double
+pub fn Beta::mean(Self) -> Double?
+pub fn Beta::new(Double, Double) -> Self raise @spec.Refused
+pub fn Beta::pdf(Self, Double) -> Double
+pub fn Beta::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Beta::sample(Self, R) -> Double
+pub fn Beta::sf(Self, Double) -> Double
+pub fn Beta::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for Beta
+
+#derive(Eq, @debug.Debug)
+pub struct Binomial {
+  n : Int32
+  p : Double
+}
+pub fn Binomial::cdf(Self, Int32) -> Double
+pub fn Binomial::log_pmf(Self, Int32) -> Double
+pub fn Binomial::mean(Self) -> Double?
+pub fn Binomial::new(Int32, Double) -> Self raise @spec.Refused
+pub fn Binomial::pmf(Self, Int32) -> Double
+pub fn Binomial::ppf(Self, Double) -> Int32 raise @spec.Refused
+pub fn[R : @contract.Rng] Binomial::sample(Self, R) -> Int32
+pub fn Binomial::sf(Self, Int32) -> Double
+pub fn Binomial::variance(Self) -> Double?
+pub impl @spec.DiscreteDist for Binomial
+
+#derive(Eq, @debug.Debug)
+pub struct Cauchy {
+  loc : Double
+  scale : Double
+}
+pub fn Cauchy::cdf(Self, Double) -> Double
+pub fn Cauchy::log_pdf(Self, Double) -> Double
+pub fn Cauchy::mean(Self) -> Double?
+pub fn Cauchy::new(loc? : Double, scale? : Double) -> Self raise @spec.Refused
+pub fn Cauchy::pdf(Self, Double) -> Double
+pub fn Cauchy::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Cauchy::sample(Self, R) -> Double
+pub fn Cauchy::sf(Self, Double) -> Double
+pub fn Cauchy::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for Cauchy
+
+#derive(Eq, @debug.Debug)
+pub struct ChiSquared {
+  df : Double
+}
+pub fn ChiSquared::cdf(Self, Double) -> Double
+pub fn ChiSquared::log_pdf(Self, Double) -> Double
+pub fn ChiSquared::mean(Self) -> Double?
+pub fn ChiSquared::new(Double) -> Self raise @spec.Refused
+pub fn ChiSquared::pdf(Self, Double) -> Double
+pub fn ChiSquared::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] ChiSquared::sample(Self, R) -> Double
+pub fn ChiSquared::sf(Self, Double) -> Double
+pub fn ChiSquared::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for ChiSquared
+
+#derive(Eq, @debug.Debug)
+pub struct Exponential {
+  rate : Double
+}
+pub fn Exponential::cdf(Self, Double) -> Double
+pub fn Exponential::log_pdf(Self, Double) -> Double
+pub fn Exponential::mean(Self) -> Double?
+pub fn Exponential::mle(ArrayView[Double]) -> Self raise @spec.Refused
+pub fn Exponential::new(rate? : Double) -> Self raise @spec.Refused
+pub fn Exponential::pdf(Self, Double) -> Double
+pub fn Exponential::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Exponential::sample(Self, R) -> Double
+pub fn Exponential::sf(Self, Double) -> Double
+pub fn Exponential::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for Exponential
+
+#derive(Eq, @debug.Debug)
+pub struct FDist {
+  dfn : Double
+  dfd : Double
+}
+pub fn FDist::cdf(Self, Double) -> Double
+pub fn FDist::log_pdf(Self, Double) -> Double
+pub fn FDist::mean(Self) -> Double?
+pub fn FDist::new(Double, Double) -> Self raise @spec.Refused
+pub fn FDist::pdf(Self, Double) -> Double
+pub fn FDist::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] FDist::sample(Self, R) -> Double
+pub fn FDist::sf(Self, Double) -> Double
+pub fn FDist::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for FDist
+
+#derive(Eq, @debug.Debug)
+pub struct Gamma {
+  shape : Double
+  rate : Double
+}
+pub fn Gamma::cdf(Self, Double) -> Double
+pub fn Gamma::log_pdf(Self, Double) -> Double
+pub fn Gamma::mean(Self) -> Double?
+pub fn Gamma::new(Double, rate? : Double) -> Self raise @spec.Refused
+pub fn Gamma::pdf(Self, Double) -> Double
+pub fn Gamma::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Gamma::sample(Self, R) -> Double
+pub fn Gamma::sf(Self, Double) -> Double
+pub fn Gamma::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for Gamma
+
+#derive(Eq, @debug.Debug)
+pub struct Geometric {
+  p : Double
+}
+pub fn Geometric::cdf(Self, Int32) -> Double
+pub fn Geometric::log_pmf(Self, Int32) -> Double
+pub fn Geometric::mean(Self) -> Double?
+pub fn Geometric::new(Double) -> Self raise @spec.Refused
+pub fn Geometric::pmf(Self, Int32) -> Double
+pub fn Geometric::ppf(Self, Double) -> Int32 raise @spec.Refused
+pub fn[R : @contract.Rng] Geometric::sample(Self, R) -> Int32
+pub fn Geometric::sf(Self, Int32) -> Double
+pub fn Geometric::variance(Self) -> Double?
+pub impl @spec.DiscreteDist for Geometric
+
+#derive(Eq, @debug.Debug)
+pub struct Hypergeometric {
+  total : Int32
+  good : Int32
+  draws : Int32
+}
+pub fn Hypergeometric::cdf(Self, Int32) -> Double
+pub fn Hypergeometric::log_pmf(Self, Int32) -> Double
+pub fn Hypergeometric::mean(Self) -> Double?
+pub fn Hypergeometric::new(Int32, Int32, Int32) -> Self raise @spec.Refused
+pub fn Hypergeometric::pmf(Self, Int32) -> Double
+pub fn Hypergeometric::ppf(Self, Double) -> Int32 raise @spec.Refused
+pub fn Hypergeometric::sf(Self, Int32) -> Double
+pub fn Hypergeometric::variance(Self) -> Double?
+pub impl @spec.DiscreteDist for Hypergeometric
+
+#derive(Eq, @debug.Debug)
+pub struct Laplace {
+  loc : Double
+  scale : Double
+}
+pub fn Laplace::cdf(Self, Double) -> Double
+pub fn Laplace::log_pdf(Self, Double) -> Double
+pub fn Laplace::mean(Self) -> Double?
+pub fn Laplace::new(loc? : Double, scale? : Double) -> Self raise @spec.Refused
+pub fn Laplace::pdf(Self, Double) -> Double
+pub fn Laplace::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Laplace::sample(Self, R) -> Double
+pub fn Laplace::sf(Self, Double) -> Double
+pub fn Laplace::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for Laplace
+
+#derive(Eq, @debug.Debug)
+pub struct LogNormal {
+  mu : Double
+  sigma : Double
+}
+pub fn LogNormal::cdf(Self, Double) -> Double
+pub fn LogNormal::log_pdf(Self, Double) -> Double
+pub fn LogNormal::mean(Self) -> Double?
+pub fn LogNormal::new(mu? : Double, sigma? : Double) -> Self raise @spec.Refused
+pub fn LogNormal::pdf(Self, Double) -> Double
+pub fn LogNormal::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] LogNormal::sample(Self, R) -> Double
+pub fn LogNormal::sf(Self, Double) -> Double
+pub fn LogNormal::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for LogNormal
+
+#derive(Eq, @debug.Debug)
+pub struct NegBinomial {
+  r : Double
+  p : Double
+}
+pub fn NegBinomial::cdf(Self, Int32) -> Double
+pub fn NegBinomial::log_pmf(Self, Int32) -> Double
+pub fn NegBinomial::mean(Self) -> Double?
+pub fn NegBinomial::new(Double, Double) -> Self raise @spec.Refused
+pub fn NegBinomial::pmf(Self, Int32) -> Double
+pub fn NegBinomial::ppf(Self, Double) -> Int32 raise @spec.Refused
+pub fn NegBinomial::sf(Self, Int32) -> Double
+pub fn NegBinomial::variance(Self) -> Double?
+pub impl @spec.DiscreteDist for NegBinomial
+
+#derive(Eq, @debug.Debug)
+pub struct Normal {
+  mu : Double
+  sigma : Double
+}
+pub fn Normal::cdf(Self, Double) -> Double
+pub fn Normal::log_pdf(Self, Double) -> Double
+pub fn Normal::mean(Self) -> Double?
+pub fn Normal::mle(ArrayView[Double]) -> Self raise @spec.Refused
+pub fn Normal::new(mu? : Double, sigma? : Double) -> Self raise @spec.Refused
+pub fn Normal::pdf(Self, Double) -> Double
+pub fn Normal::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Normal::sample(Self, R) -> Double
+pub fn[R : @contract.Rng] Normal::sample_n(Self, R, Int32) -> Array[Double] raise @spec.Refused
+pub fn Normal::sf(Self, Double) -> Double
+pub fn Normal::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for Normal
+
+#derive(Eq, @debug.Debug)
+pub struct Poisson {
+  lam : Double
+}
+pub fn Poisson::cdf(Self, Int32) -> Double
+pub fn Poisson::log_pmf(Self, Int32) -> Double
+pub fn Poisson::mean(Self) -> Double?
+pub fn Poisson::new(Double) -> Self raise @spec.Refused
+pub fn Poisson::pmf(Self, Int32) -> Double
+pub fn Poisson::ppf(Self, Double) -> Int32 raise @spec.Refused
+pub fn[R : @contract.Rng] Poisson::sample(Self, R) -> Int32
+pub fn Poisson::sf(Self, Int32) -> Double
+pub fn Poisson::variance(Self) -> Double?
+pub impl @spec.DiscreteDist for Poisson
+
+#derive(Eq, @debug.Debug)
+pub struct StudentT {
+  df : Double
+}
+pub fn StudentT::cdf(Self, Double) -> Double
+pub fn StudentT::log_pdf(Self, Double) -> Double
+pub fn StudentT::mean(Self) -> Double?
+pub fn StudentT::new(Double) -> Self raise @spec.Refused
+pub fn StudentT::pdf(Self, Double) -> Double
+pub fn StudentT::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] StudentT::sample(Self, R) -> Double
+pub fn StudentT::sf(Self, Double) -> Double
+pub fn StudentT::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for StudentT
+
+#derive(Eq, @debug.Debug)
+pub struct Uniform {
+  a : Double
+  b : Double
+}
+pub fn Uniform::cdf(Self, Double) -> Double
+pub fn Uniform::log_pdf(Self, Double) -> Double
+pub fn Uniform::mean(Self) -> Double?
+pub fn Uniform::new(a? : Double, b? : Double) -> Self raise @spec.Refused
+pub fn Uniform::pdf(Self, Double) -> Double
+pub fn Uniform::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Uniform::sample(Self, R) -> Double
+pub fn Uniform::sf(Self, Double) -> Double
+pub fn Uniform::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for Uniform
+
+#derive(Eq, @debug.Debug)
+pub struct Weibull {
+  k : Double
+  scale : Double
+}
+pub fn Weibull::cdf(Self, Double) -> Double
+pub fn Weibull::log_pdf(Self, Double) -> Double
+pub fn Weibull::mean(Self) -> Double?
+pub fn Weibull::new(Double, scale? : Double) -> Self raise @spec.Refused
+pub fn Weibull::pdf(Self, Double) -> Double
+pub fn Weibull::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Weibull::sample(Self, R) -> Double
+pub fn Weibull::sf(Self, Double) -> Double
+pub fn Weibull::variance(Self) -> Double?
+pub impl @spec.ContinuousDist for Weibull
+
+// Type aliases
+
+// Traits

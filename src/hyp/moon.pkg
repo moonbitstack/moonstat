@@ -1,0 +1,13 @@
+// Spec: https://docs.scipy.org/doc/scipy/reference/stats.html#hypothesis-tests
+import {
+  "moonbitlang/core/cmp",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/math",
+  "moonbitstack/moonstat/dist",
+  "moonbitstack/moonstat/infer",
+  "moonbitstack/moonstat/spec",
+}
+
+import {
+  "moonbitlang/core/double",
+} for "test"

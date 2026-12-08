@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonstat/resample"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonrand/contract",
+  "moonbitstack/moonstat/spec",
+}
+
+// Values
+pub fn[R : @contract.Rng] bootstrap_ci(ArrayView[Double], (ArrayView[Double]) -> Double raise @spec.Refused, R, n_resamples? : Int32, level? : Double, method_? : BootMethod) -> @spec.ConfInt raise @spec.Refused
+
+pub fn jackknife(ArrayView[Double], (ArrayView[Double]) -> Double raise @spec.Refused) -> JackknifeResult raise @spec.Refused
+
+pub fn[R : @contract.Rng] permutation_test(ArrayView[Double], ArrayView[Double], (ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused, R, n_resamples? : Int32, alternative? : @spec.Alternative) -> @spec.TestResult raise @spec.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BootMethod {
+  Percentile
+  Basic
+  Bca
+}
+
+#derive(Eq, @debug.Debug)
+pub struct JackknifeResult {
+  estimate : Double
+  bias : Double
+  se : Double
+  leave_one_out : Array[Double]
+}
+
+// Type aliases
+
+// Traits

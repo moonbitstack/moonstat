@@ -1,0 +1,15 @@
+// Spec: https://docs.scipy.org/doc/scipy/reference/stats.html
+import {
+  "moonbitstack/moonstat/spec",
+  "moonbitstack/moonstat/dist",
+  "moonbitstack/moonstat/infer",
+  "moonbitstack/moonstat/hyp",
+  "moonbitstack/moonstat/resample",
+  "moonbitstack/moonstat/glm",
+  "moonbitstack/moonstat/ts",
+}
+
+import {
+  "moonbitlang/core/math",
+  "moonbitstack/moonrand",
+} for "test"

@@ -1,0 +1,236 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonstat"
+
+import {
+  "moonbitstack/moondata/col",
+  "moonbitstack/moonrand/contract",
+  "moonbitstack/moonstat/dist",
+  "moonbitstack/moonstat/glm",
+  "moonbitstack/moonstat/hyp",
+  "moonbitstack/moonstat/infer",
+  "moonbitstack/moonstat/resample",
+  "moonbitstack/moonstat/spec",
+  "moonbitstack/moonstat/ts",
+}
+
+// Values
+pub fn acf(ArrayView[Double], nlags? : Int32) -> Array[Double] raise @spec.Refused
+
+pub fn adf_test(ArrayView[Double], max_lag? : Int32) -> @spec.TestResult raise @spec.Refused
+
+pub fn adjust_pvalues(ArrayView[Double], method_? : @hyp.PAdjustMethod) -> Array[Double] raise @spec.Refused
+
+pub fn anova_oneway(Array[Array[Double]]) -> @spec.TestResult raise @spec.Refused
+
+pub fn[R : @contract.Rng] bootstrap_ci(ArrayView[Double], (ArrayView[Double]) -> Double raise @spec.Refused, R, n_resamples? : Int32, level? : Double, method_? : @resample.BootMethod) -> @spec.ConfInt raise @spec.Refused
+
+pub fn chi2_contingency(Array[Array[Double]], correction? : Bool) -> @spec.TestResult raise @spec.Refused
+
+pub fn chi2_gof(ArrayView[Double], expected? : ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn cohens_d(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn correlation(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn covariance(ArrayView[Double], ArrayView[Double], ddof? : Int32) -> Double raise @spec.Refused
+
+pub fn cramers_v(Double, Int32, Int32, Int32) -> Double raise @spec.Refused
+
+pub fn decompose(ArrayView[Double], period~ : Int32, kind? : @ts.DecomposeKind) -> @ts.DecomposeResult raise @spec.Refused
+
+pub fn diff(ArrayView[Double], order? : Int32) -> Array[Double] raise @spec.Refused
+
+pub fn eta_squared(Double, Double) -> Double raise @spec.Refused
+
+pub fn f_test_var(ArrayView[Double], ArrayView[Double], alternative? : @spec.Alternative) -> @spec.TestResult raise @spec.Refused
+
+pub fn fit_ar(ArrayView[Double], Int32) -> @ts.ArFit raise @spec.Refused
+
+pub fn fit_arima(ArrayView[Double], p~ : Int32, d~ : Int32) -> @ts.ArimaFit raise @spec.Refused
+
+pub fn fit_glm(Array[Array[Double]], ArrayView[Double], &@spec.Family, &@spec.Link, max_iter? : Int32, tol? : Double) -> @glm.GlmFit raise @spec.Refused
+
+pub fn glass_delta(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn glm_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], &@spec.Family, &@spec.Link, add_intercept? : Bool) -> @glm.GlmFit raise @spec.Refused
+
+pub fn hedges_g(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn holt(ArrayView[Double], alpha? : Double, beta? : Double) -> @ts.EtsFit raise @spec.Refused
+
+pub fn iqr(ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn jackknife(ArrayView[Double], (ArrayView[Double]) -> Double raise @spec.Refused) -> @resample.JackknifeResult raise @spec.Refused
+
+pub fn jarque_bera(ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn kendall_tau(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn kruskal_wallis(Array[Array[Double]]) -> @spec.TestResult raise @spec.Refused
+
+pub fn ks_1samp(ArrayView[Double], &@spec.ContinuousDist) -> @spec.TestResult raise @spec.Refused
+
+pub fn ks_2samp(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn kurtosis(ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn ljung_box(ArrayView[Double], lags? : Int32) -> @spec.TestResult raise @spec.Refused
+
+pub fn mann_whitney_u(ArrayView[Double], ArrayView[Double], alternative? : @spec.Alternative, use_continuity? : Bool) -> @spec.TestResult raise @spec.Refused
+
+pub fn mean(ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn mean_ci(ArrayView[Double], level? : Double) -> @spec.ConfInt raise @spec.Refused
+
+pub fn mean_diff_ci(ArrayView[Double], ArrayView[Double], equal_var? : Bool, level? : Double) -> @spec.ConfInt raise @spec.Refused
+
+pub fn mean_z_ci(ArrayView[Double], sigma~ : Double, level? : Double) -> @spec.ConfInt raise @spec.Refused
+
+pub fn median(ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn ols(Array[Array[Double]], ArrayView[Double], cov_type? : @glm.CovType) -> @glm.LinearFit raise @spec.Refused
+
+pub fn ols_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], add_intercept? : Bool, cov_type? : @glm.CovType) -> @glm.LinearFit raise @spec.Refused
+
+pub fn omega_squared(Double, Double, Double, Double) -> Double raise @spec.Refused
+
+pub fn pacf(ArrayView[Double], nlags? : Int32) -> Array[Double] raise @spec.Refused
+
+pub fn pearson_r(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn[R : @contract.Rng] permutation_test(ArrayView[Double], ArrayView[Double], (ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused, R, n_resamples? : Int32, alternative? : @spec.Alternative) -> @spec.TestResult raise @spec.Refused
+
+pub fn power_z_test(Double, Int32, alpha? : Double, alternative? : @spec.Alternative) -> Double raise @spec.Refused
+
+pub fn proportion_ci(Int32, Int32, level? : Double, method_? : @infer.PropMethod) -> @spec.ConfInt raise @spec.Refused
+
+pub fn quantile(ArrayView[Double], Double) -> Double raise @spec.Refused
+
+pub fn ranks(ArrayView[Double]) -> Array[Double] raise @spec.Refused
+
+pub fn sample_size_z_test(Double, power? : Double, alpha? : Double, alternative? : @spec.Alternative) -> Int32 raise @spec.Refused
+
+pub fn ses(ArrayView[Double], alpha? : Double) -> @ts.EtsFit raise @spec.Refused
+
+pub fn skewness(ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn spearman_rho(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn std(ArrayView[Double], ddof? : Int32) -> Double raise @spec.Refused
+
+pub fn t_test_1samp(ArrayView[Double], popmean? : Double, alternative? : @spec.Alternative, level? : Double) -> @spec.TestResult raise @spec.Refused
+
+pub fn t_test_ind(ArrayView[Double], ArrayView[Double], equal_var? : Bool, alternative? : @spec.Alternative, level? : Double) -> @spec.TestResult raise @spec.Refused
+
+pub fn t_test_paired(ArrayView[Double], ArrayView[Double], alternative? : @spec.Alternative, level? : Double) -> @spec.TestResult raise @spec.Refused
+
+pub fn variance(ArrayView[Double], ddof? : Int32) -> Double raise @spec.Refused
+
+pub fn variance_ci(ArrayView[Double], level? : Double) -> @spec.ConfInt raise @spec.Refused
+
+pub fn wilcoxon_signed_rank(ArrayView[Double], ys? : ArrayView[Double], alternative? : @spec.Alternative) -> @spec.TestResult raise @spec.Refused
+
+pub fn wls(Array[Array[Double]], ArrayView[Double], ArrayView[Double], cov_type? : @glm.CovType) -> @glm.LinearFit raise @spec.Refused
+
+pub fn z_test_1samp(ArrayView[Double], popmean? : Double, sigma~ : Double, alternative? : @spec.Alternative, level? : Double) -> @spec.TestResult raise @spec.Refused
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @spec {type Alternative}
+
+pub using @ts {type ArFit}
+
+pub using @ts {type ArimaFit}
+
+pub using @dist {type Bernoulli}
+
+pub using @dist {type Beta}
+
+pub using @dist {type Binomial}
+
+pub using @glm {type BinomialFamily}
+
+pub using @resample {type BootMethod}
+
+pub using @dist {type Cauchy}
+
+pub using @dist {type ChiSquared}
+
+pub using @spec {type ConfInt}
+
+pub using @glm {type CovType}
+
+pub using @ts {type DecomposeKind}
+
+pub using @ts {type DecomposeResult}
+
+pub using @ts {type EtsFit}
+
+pub using @dist {type Exponential}
+
+pub using @dist {type FDist}
+
+pub using @dist {type Gamma}
+
+pub using @glm {type GammaFamily}
+
+pub using @glm {type Gaussian}
+
+pub using @dist {type Geometric}
+
+pub using @glm {type GlmFit}
+
+pub using @dist {type Hypergeometric}
+
+pub using @glm {type IdentityLink}
+
+pub using @glm {type InverseLink}
+
+pub using @resample {type JackknifeResult}
+
+pub using @dist {type Laplace}
+
+pub using @glm {type LinearFit}
+
+pub using @glm {type LogLink}
+
+pub using @dist {type LogNormal}
+
+pub using @glm {type LogitLink}
+
+pub using @dist {type NegBinomial}
+
+pub using @dist {type Normal}
+
+pub using @hyp {type PAdjustMethod}
+
+pub using @dist {type Poisson}
+
+pub using @glm {type PoissonFamily}
+
+pub using @glm {type ProbitLink}
+
+pub using @infer {type PropMethod}
+
+pub using @spec {type Refused}
+
+pub using @dist {type StudentT}
+
+pub using @spec {type TestResult}
+
+pub using @dist {type Uniform}
+
+pub using @dist {type Weibull}
+
+pub using @spec {trait ContinuousDist}
+
+pub using @spec {trait DiscreteDist}
+
+pub using @spec {trait Family}
+
+pub using @spec {trait Link}
+
+// Traits
