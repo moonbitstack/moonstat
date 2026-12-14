@@ -1,0 +1,2 @@
+// Formal verification laws for moonstat.
+proof_enabled = true

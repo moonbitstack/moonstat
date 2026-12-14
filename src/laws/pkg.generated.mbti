@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonstat/laws"
+
+// Values
+pub fn bonferroni_alpha_non_increasing(Int32, Int32) -> Int32
+
+pub fn bootstrap_sample_count_bounded(Int32, Int32) -> Int32
+
+pub fn confidence_interval_ordered(Int32, Int32) -> Bool
+
+pub fn degrees_of_freedom_positive(Int32, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
