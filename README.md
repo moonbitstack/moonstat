@@ -39,3 +39,7 @@ test {
   assert_true((fit.params[1] - 1.99).abs() < 1.0e-6)
 }
 ```
+
+## Conformance
+
+`src/laws` is verified by `moon prove src/laws`, and `scripts/verify_formal.py` verifies Wilson CI bounds, Holm/Bonferroni monotonicity, GLM IRLS weights, and distribution identities in Z3 and SymPy.
