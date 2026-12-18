@@ -390,7 +390,7 @@ pub impl @spec.DiscreteDist for Poisson with fn variance(self) {
 }
 
 ///|
-/// Shifted geometric distribution on `k >= 1` trials (matching `scipy.stats.geom`).
+/// Shifted geometric distribution on `k >= 1` trials.
 #derive(Eq, @debug.Debug)
 pub struct Geometric {
   p : Double

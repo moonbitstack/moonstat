@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonstat &mdash; Statistical inference in MoonBit</title>
+<meta name="description" content="moonstat: probability distributions, confidence intervals, hypothesis tests, resampling, generalized linear models, and time series analysis in pure MoonBit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 64'%3E%3Cpath d='M8 45C22 45 24 15 46 15C68 15 70 45 84 45' fill='none' stroke='%233C5488' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='66' cy='29' r='6' fill='%23E64B35'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the article</a>
+<header class="masthead">
+  <div class="masthead__meta">
+    <div class="sheet masthead__strip">
+      <span class="journal-name">Journal of Statistical Inference</span>
+      <span class="journal-meta">Vol. 0.1 &middot; Software Article &middot; moonstat <!--gen:version-->0.1.1<!--/gen--></span>
+    </div>
+  </div>
+  <div class="masthead__bar">
+    <div class="sheet masthead__inner">
+      <a class="brand" href="./index.html" aria-label="moonstat overview">
+        <img src="assets/logo.svg" alt="" width="48" height="32">
+        <span class="brand__text"><span class="brand__word">moonstat</span><span class="brand__sub" data-zh="统计推断 &middot; MoonBit">statistical inference &middot; moonbit</span></span>
+      </a>
+      <nav class="mainnav" aria-label="Primary" data-zh-aria-label="主导航">
+        <a href="./index.html" aria-current="page"><span class="sec">&sect;1</span><span data-zh="概览">Overview</span></a>
+        <a href="./guide.html"><span class="sec">&sect;2</span><span data-zh="指南">Guide</span></a>
+        <a href="./api.html"><span class="sec">&sect;3</span><span data-zh="参考">Reference</span></a>
+        <a href="./lab.html"><span class="sec">&sect;4</span><span data-zh="图版实验台">Figure lab</span></a>
+      </nav>
+      <div class="tools">
+        <div class="langtoggle" role="group" aria-label="Language" data-zh-aria-label="语言">
+          <button type="button" data-lang-set="en">EN</button><button type="button" data-lang-set="zh">&#20013;</button>
+        </div>
+        <div class="menu">
+          <button class="toolbtn" id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-panel">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"/></svg>
+            <span class="toolbtn__label" data-zh="阅览室">Reading room</span>
+          </button>
+          <div class="popover" id="theme-panel" hidden>
+            <div class="popover__head"><span data-zh="阅览室">Reading room</span><small data-zh="纸色与照明">Paper &amp; lighting</small></div>
+            <div class="theme-grid" role="radiogroup" aria-label="Theme" data-zh-aria-label="主题">
+              <button class="opt" type="button" role="radio" aria-checked="true" data-theme-opt="system"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1"/><path d="M7 16.5h6M10 13.5v3M6 8h8"/></svg><span><span data-zh="跟随系统">Follow system</span><small data-zh="匹配系统明暗">Match OS preference</small></span></button>
+              <button class="opt" type="button" role="radio" aria-checked="false" data-theme-opt="light"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3"/></svg><span><span data-zh="日间纸本">Light paper</span><small data-zh="暖色抽印纸">Warm offprint stock</small></span></button>
+              <button class="opt" type="button" role="radio" aria-checked="false" data-theme-opt="dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16.2 12.2A7.2 7.2 0 0 1 7.8 3.8a7.4 7.4 0 1 0 8.4 8.4z"/></svg><span><span data-zh="微缩胶片">Dark room</span><small data-zh="银盐底片阅读室">Microfilm reading room</small></span></button>
+              <button class="opt" type="button" role="radio" aria-checked="false" data-theme-opt="scheduled"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.5V10l3 2"/></svg><span><span data-zh="时段">Scheduled</span><small data-zh="07:00–19:00 日间">07:00–19:00 light</small></span></button>
+            </div>
+            <div class="tzblock">
+              <label for="tz-input"><span data-zh="时区">Time zone</span><span data-zh="用于定时换主题">for scheduled theme</span></label>
+              <div class="tzcombo"><input id="tz-input" type="text" autocomplete="off" spellcheck="false" aria-label="IANA time zone" data-zh-aria-label="IANA 时区" aria-controls="tz-list"></div>
+              <ul class="tzlist scroll" id="tz-list" role="listbox" aria-label="IANA time zones" data-zh-aria-label="IANA 时区列表"></ul>
+            </div>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/moonbitstack/moonstat" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.1-.9-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3.1 3.1 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.6v2.3c0 .2.1.5.5.4A8 8 0 0 0 8 .2z"/></svg>
+          <span data-zh="仓库">Repository</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="sheet">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <div class="kicker" data-zh="软件论文 &middot; 统计推断">Software article &middot; Statistical inference</div>
+          <h1 class="display" data-zh="把证据，<br><em>排进论文里。</em>">Evidence,<br><em>set in type.</em></h1>
+          <p class="standfirst" data-zh="moonstat 用纯 MoonBit 计算概率分布、置信区间、假设检验、重抽样、广义线性模型与时间序列——一份可复现的推断工具，在四个目标上得到同一份答案。">
+            moonstat computes probability distributions, confidence intervals, hypothesis tests, resampling, generalized linear models and time series in pure MoonBit &mdash; one reproducible instrument, identical results on all four targets.
+          </p>
+          <div class="btnrow">
+            <a class="btn btn--primary" href="./guide.html"><span data-zh="开始阅读指南">Read the guide</span> <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--ghost" href="./lab.html"><span data-zh="打开图版实验台">Open the figure lab</span> <span aria-hidden="true">&searr;</span></a>
+          </div>
+          <div class="byline">
+            <span><b>moonbitstack</b> &middot; moonstat <!--gen:version-->0.1.1<!--/gen--></span>
+            <span data-zh="目标：wasm / wasm-gc / js / native">Targets: wasm / wasm-gc / js / native</span>
+            <span data-zh="纯定理证明与外部差分校验">Proof-checked &middot; differentially verified</span>
+          </div>
+          <div class="abstract">
+            <div class="abstract__label"><span data-zh="摘要">Summary</span><span data-zh="本卷 &middot; 第 1 篇">This issue &middot; Article 1</span></div>
+            <p class="dropcap" data-zh="推理始于一个样本，终于一个决定。moonstat 把从分布密度到时间序列预测的全部环节收进同一套接口：开放的分布族与连接函数 trait、带显著性读数的广义线性模型、参数与非参数检验、重抽样区间，以及贯穿各部分的严格参数校验。每一条结果都与参考实现做过差分，并在形式化证明流水线里检验其不变量。">
+              Inference begins with a sample and ends with a decision. moonstat gathers every step from density to forecast behind one interface: open distribution and link traits, generalized linear models with significance readouts, parametric and rank-based tests, resampling intervals, and strict input validation throughout. Each result is checked against reference implementations and its invariants are verified by a formal proof pipeline.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero__figure">
+          <figure class="fig fig--hero">
+            <div class="fig__head"><span><b>Figure 1</b> &mdash; Density and decision</span><span>Normal(&mu;, &sigma;) &middot; &alpha; = 0.05</span></div>
+            <div class="fig__art">
+              <svg viewBox="0 0 560 372" role="img" aria-label="A normal density curve with coral rejection tails, colony dots beneath the curve, and a data point on the right shoulder.">
+                <defs>
+                  <clipPath id="tails-left"><rect x="40" y="30" width="99" height="300"/></clipPath>
+                  <clipPath id="tails-right"><rect x="442" y="30" width="96" height="300"/></clipPath>
+                  <linearGradient id="dotfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00A087" stop-opacity=".9"/><stop offset="1" stop-color="#3C5488" stop-opacity=".35"/></linearGradient>
+                </defs>
+                <g stroke="var(--rule)" stroke-width="1" opacity=".65"><path d="M40 302H540M40 242H540M40 182H540M40 122H540M40 62H540M138 46V302M226 46V302M314 46V302M402 46V302M490 46V302"/></g>
+                <g stroke="var(--rule)" stroke-width="1"><path d="M40 302H540" stroke="var(--ink)" stroke-width="1.2"/></g>
+                <g font-family="var(--mono)" font-size="9.5" fill="var(--muted)">
+                  <text x="30" y="60">.40</text><text x="30" y="120">.30</text><text x="30" y="180">.20</text><text x="30" y="240">.10</text>
+                  <text x="34" y="318">&minus;3&sigma;</text><text x="118" y="318">&minus;1.96</text><text x="304" y="318">&mu;</text><text x="420" y="318">+1.96</text><text x="510" y="318">+3&sigma;</text>
+                </g>
+                <path d="M42 302 C118 302 142 64 288 64 C434 64 458 302 536 302 Z" fill="var(--tint-navy)"/>
+                <g clip-path="url(#tails-left)"><path d="M42 302 C118 302 142 64 288 64 C434 64 458 302 536 302 Z" fill="var(--tint-salmon)"/></g>
+                <g clip-path="url(#tails-right)"><path d="M42 302 C118 302 142 64 288 64 C434 64 458 302 536 302 Z" fill="var(--tint-salmon)"/></g>
+                <path class="draw" d="M42 302 C118 302 142 64 288 64 C434 64 458 302 536 302" fill="none" stroke="var(--navy)" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M138 302V100M442 302V100" stroke="var(--salmon)" stroke-width="1.2" stroke-dasharray="3 4"/>
+                <g fill="url(#dotfade)">
+                  <circle class="pop" cx="96" cy="284" r="3" style="animation-delay:.12s"/><circle class="pop" cx="120" cy="272" r="2.3" style="animation-delay:.18s"/><circle class="pop" cx="154" cy="258" r="2.8" style="animation-delay:.24s"/><circle class="pop" cx="182" cy="242" r="2.1" style="animation-delay:.3s"/><circle class="pop" cx="204" cy="224" r="3.2" style="animation-delay:.36s"/><circle class="pop" cx="226" cy="200" r="2.4" style="animation-delay:.42s"/><circle class="pop" cx="246" cy="180" r="2.8" style="animation-delay:.48s"/><circle class="pop" cx="268" cy="158" r="2.2" style="animation-delay:.54s"/><circle class="pop" cx="290" cy="146" r="3" style="animation-delay:.6s"/><circle class="pop" cx="312" cy="160" r="2.4" style="animation-delay:.66s"/><circle class="pop" cx="332" cy="180" r="2.8" style="animation-delay:.72s"/><circle class="pop" cx="354" cy="204" r="2.2" style="animation-delay:.78s"/><circle class="pop" cx="374" cy="228" r="2.6" style="animation-delay:.84s"/><circle class="pop" cx="398" cy="250" r="2.1" style="animation-delay:.9s"/><circle class="pop" cx="424" cy="266" r="2.9" style="animation-delay:.96s"/><circle class="pop" cx="462" cy="282" r="2.3" style="animation-delay:1.02s"/>
+                </g>
+                <g class="pop" style="animation-delay:1.08s"><circle cx="404" cy="112" r="6.2" fill="var(--salmon)"/><circle cx="404" cy="112" r="2" fill="var(--paper-hi)" fill-opacity=".9"/><path d="M404 118V302" stroke="var(--salmon)" stroke-width="1" stroke-dasharray="2 5" opacity=".7"/></g>
+                <g font-family="var(--mono)" font-size="9.5" fill="var(--salmon-deep)"><text x="58" y="98">&alpha; / 2</text><text x="470" y="98">&alpha; / 2</text><text x="412" y="106">x</text></g>
+                <g font-family="var(--mono)" font-size="9.5" fill="var(--muted)"><text x="40" y="354">COLONY MARKS: SAMPLE OBSERVATIONS</text><text x="340" y="354">DASHED: TWO-SIDED CRITICAL VALUES</text></g>
+              </svg>
+            </div>
+            <figcaption class="fig__cap" data-zh="<b>图 1.</b> 正态密度与双侧拒绝域（&alpha; = 0.05）。曲线下方的菌落标记是样本观测；浅红区域为两条临界线外的拒绝尾。所有图版均可由图 3 的实时引擎重新计算。">
+              <b>Figure 1.</b> A normal density with two-sided rejection tails at &alpha; = 0.05. Colony marks under the curve are sample observations; coral areas mark the rejection region outside the dashed critical values. The live version of every figure is recomputed by the compiled library on the Figure Lab.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue-strip" aria-label="Issue figures">
+        <div class="issue-strip__cell"><span class="v"><!--gen:continuous-->12<!--/gen--></span><span class="l" data-zh="连续分布族">Continuous distributions</span></div>
+        <div class="issue-strip__cell"><span class="v"><!--gen:discrete-->6<!--/gen--></span><span class="l" data-zh="离散分布族">Discrete distributions</span></div>
+        <div class="issue-strip__cell"><span class="v"><!--gen:packages-->9<!--/gen--></span><span class="l" data-zh="同一模块内的包">Packages in one module</span></div>
+        <div class="issue-strip__cell"><span class="v"><!--gen:api_items-->426<!--/gen--></span><span class="l" data-zh="公开声明">Public declarations</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scope">
+    <div class="sheet">
+      <div class="secmark"><span class="num">&sect; 1</span><h2 data-zh="范围与方法">Scope &amp; methods</h2><span class="aside" data-zh="统计推断 &middot; 零 I/O 核心">Statistical inference &middot; zero-I/O core</span></div>
+      <div class="scope-grid">
+        <div class="prose">
+          <p data-zh="moonstat 是面向科学统计推断的纯 MoonBit 库：连续与离散概率分布、描述统计、置信区间、参数与非参数假设检验、效应量与功效、Bootstrap / Jackknife / 置换重抽样，以及带显著性读数的广义线性模型与经典时间序列。">
+            moonstat is a pure MoonBit library for scientific statistical inference: continuous and discrete distributions, descriptive statistics, confidence intervals, parametric and nonparametric tests, effect sizes and power, bootstrap / jackknife / permutation resampling, generalized linear models with significance readouts, and classical time series.
+          </p>
+          <p data-zh="核心包不接触磁盘、网络或时钟；所有数值例程都接受开放 trait（<code>ContinuousDist</code>、<code>DiscreteDist</code>、<code>Family</code>、<code>Link</code>），因此可以接入自定义分布族与模型族，而不必改动主库。">
+            The core packages touch no disk, network, or clock. Numerical routines accept open traits (<code>ContinuousDist</code>, <code>DiscreteDist</code>, <code>Family</code>, <code>Link</code>), so custom families and link functions plug in without editing the library.
+          </p>
+          <p data-zh="参数校验以 <code>Refused</code> 错误返回：样本过短、形状不匹配、矩阵奇异或迭代未收敛都会明确报错，而不是悄悄返回一个看似合理的数字。">
+            Every precondition fails loudly through <code>Refused</code>: short samples, mismatched shapes, singular systems, and non-converged iterations raise a typed error instead of quietly returning a plausible-looking number.
+          </p>
+          <div class="drop-quote">
+            <q data-zh="“先量不确定性，再下结论。”">Measure the uncertainty before naming the conclusion.</q>
+            <cite data-zh="编者按 &middot; 方法说明">Editorial note &middot; Methods</cite>
+          </div>
+        </div>
+        <div>
+          <div class="tablewrap scroll">
+            <table class="booktabs">
+              <caption data-zh="<b>表 1.</b> 模块内各包的职责与入口。"><b>Table 1.</b> Packages in the module and their responsibilities.</caption>
+              <thead><tr><th>Package</th><th data-zh="职责">Responsibility</th><th class="num" data-zh="入口">Entry</th></tr></thead>
+              <tbody>
+                <tr><td><code>moonstat</code></td><td data-zh="根门面：重导出主要 API 与类型">Root facade re-exporting the main API and types</td><td class="num"><a href="./api.html#pkg-moonstat">API</a></td></tr>
+                <tr><td><code>moonstat/spec</code></td><td data-zh="错误、结果记录、开放 trait 与描述统计">Errors, result records, open traits, descriptive statistics</td><td class="num"><a href="./api.html#pkg-spec">API</a></td></tr>
+                <tr><td><code>moonstat/dist</code></td><td data-zh="12 个连续与 6 个离散分布的密度、分位数、MLE、抽样">12 continuous and 6 discrete distributions</td><td class="num"><a href="./api.html#pkg-dist">API</a></td></tr>
+                <tr><td><code>moonstat/infer</code></td><td data-zh="置信区间、效应量、功效与样本量">Confidence intervals, effect sizes, power</td><td class="num"><a href="./api.html#pkg-infer">API</a></td></tr>
+                <tr><td><code>moonstat/hyp</code></td><td data-zh="t / z / F / 卡方 / 方差分析 / 非参与多重校正">t, z, F, chi-square, ANOVA, rank tests, multiplicity</td><td class="num"><a href="./api.html#pkg-hyp">API</a></td></tr>
+                <tr><td><code>moonstat/resample</code></td><td data-zh="Bootstrap / Jackknife / 置换检验">Bootstrap, jackknife, permutation</td><td class="num"><a href="./api.html#pkg-resample">API</a></td></tr>
+                <tr><td><code>moonstat/glm</code></td><td data-zh="OLS / WLS / 稳健标准误 / IRLS GLM 与 DataFrame 适配">OLS, WLS, robust SEs, IRLS GLM, DataFrame</td><td class="num"><a href="./api.html#pkg-glm">API</a></td></tr>
+                <tr><td><code>moonstat/ts</code></td><td data-zh="ACF / PACF / 分解 / ETS / ARIMA / ADF">ACF, PACF, decomposition, ETS, ARIMA, ADF</td><td class="num"><a href="./api.html#pkg-ts">API</a></td></tr>
+                <tr><td><code>moonstat/laws</code></td><td data-zh="可执行形式化规约，经证明流水线检验">Executable specifications checked by proofs</td><td class="num"><a href="./api.html#pkg-laws">API</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="methods">
+    <div class="sheet">
+      <div class="secmark"><span class="num">&sect; 2</span><h2 data-zh="本期方法">Methods in this issue</h2><span class="aside" data-zh="六个环节 &middot; 一套记法">Six steps &middot; one notation</span></div>
+      <div class="masthead-article">
+        <div class="methods-list">
+          <div class="method-row"><span class="idx">01</span><h3 data-zh="概率分布">Probability distributions</h3><span class="ref">dist</span><p data-zh="Normal、Student t、卡方、F、Beta、Gamma、Exponential、Uniform、Log-normal、Weibull、Cauchy、Laplace，以及六种离散分布；统一暴露密度/质量、cdf、sf、ppf、解析矩、MLE 与随机抽样。">Normal, Student t, chi-square, F, Beta, Gamma, Exponential, Uniform, Log-normal, Weibull, Cauchy, Laplace and six discrete families, with density or mass, cdf, sf, ppf, analytic moments, MLE and sampling.</p></div>
+          <div class="method-row"><span class="idx">02</span><h3 data-zh="估计与区间">Estimation &amp; intervals</h3><span class="ref">infer</span><p data-zh="均值、均值差、比例与方差的置信区间，Cohen&rsquo;s d / Hedges&rsquo; g / Glass&rsquo;s &Delta;、Cram&eacute;r&rsquo;s V、&eta;&sup2; / &omega;&sup2;，以及 z 检验功效与样本量规划。">Confidence intervals for means, mean differences, proportions and variances; Cohen&rsquo;s d, Hedges&rsquo; g, Glass&rsquo;s &Delta;, Cram&eacute;r&rsquo;s V, &eta;&sup2; and &omega;&sup2;; plus power and sample-size planning.</p></div>
+          <div class="method-row"><span class="idx">03</span><h3 data-zh="假设检验">Hypothesis tests</h3><span class="ref">hyp</span><p data-zh="单样本、Welch 与合并方差双样本、配对 t、z、F、卡方拟合优度与列联表、Jarque-Bera、KS、Mann-Whitney、Wilcoxon、Kruskal-Wallis、方差分析、相关性检验，以及 Bonferroni / Holm / BH 校正。">One-sample, Welch and pooled two-sample, paired t, z, F, chi-square goodness-of-fit and independence, Jarque-Bera, KS, Mann-Whitney, Wilcoxon, Kruskal-Wallis, ANOVA, correlation tests, and Bonferroni / Holm / BH adjustment.</p></div>
+          <div class="method-row"><span class="idx">04</span><h3 data-zh="重抽样">Resampling</h3><span class="ref">resample</span><p data-zh="百分位、基本与 BCa 三种 Bootstrap 置信区间，留一 Jackknife 偏差与标准误，以及可定制的置换检验。">Percentile, basic and BCa bootstrap intervals, leave-one-out jackknife bias and standard error, and permutation tests driven by a supplied statistic.</p></div>
+          <div class="method-row"><span class="idx">05</span><h3 data-zh="模型与预测">Models &amp; forecasts</h3><span class="ref">glm &middot; ts</span><p data-zh="OLS / WLS 与 HC0&ndash;HC3 稳健协方差；Gaussian、Binomial、Poisson、Gamma 族配 Identity、Log、Logit、Probit、Inverse 连接函数的 IRLS 拟合；ACF / PACF、Ljung-Box、季节分解、SES / Holt、AR / ARIMA 与 ADF 检验。">OLS and WLS with HC0&ndash;HC3 covariance; IRLS fits for Gaussian, binomial, Poisson and gamma families with identity, log, logit, probit and inverse links; ACF / PACF, Ljung-Box, seasonal decomposition, SES / Holt, AR / ARIMA and the ADF test.</p></div>
+        </div>
+        <div>
+          <div class="fig">
+            <div class="fig__head"><span><b>Listing 1</b> &mdash; A first readout</span><span>MoonBit &middot; four targets</span></div>
+            <div class="codeblock" style="margin:8px 0 0; border:0; background:transparent; box-shadow:none">
+              <div class="codeblock__bar"><span>Normal tail &amp; quantile</span><button class="codeblock__copy" type="button" data-copy-target="#listing-1-code">Copy</button></div>
+              <pre class="code" id="listing-1-code" data-lang="mbt"><code>let normal = @moonstat.Normal::new(mu=2.0, sigma=1.5)
+let upper = normal.sf(3.5)
+let q975 = normal.ppf(0.975)
+println("P(X &gt; 3.5) = " + upper.to_string())
+println("97.5% quantile = " + q975.to_string())</code></pre>
+            </div>
+            <div class="outputblock">
+              <div class="outputblock__bar">Output</div>
+              <pre class="output">P(X &gt; 3.5) = 0.15865525393145713
+97.5% quantile = 4.939945976810081</pre>
+            </div>
+            <figcaption class="fig__cap" data-zh="<b>清单 1.</b> 首个计算：生存概率与 97.5% 分位数。指南的每一段代码都经过真实编译并贴出实际输出。"> <b>Listing 1.</b> A first readout: survival probability and the 97.5% quantile. Every listing in the guide compiles and is followed by its real output.</figcaption>
+          </div>
+          <div class="btnrow" style="margin-top:14px"><a class="btn" href="./guide.html"><span data-zh="继续阅读递进式指南">Continue to the guide</span> <span aria-hidden="true">&rarr;</span></a><a class="btn btn--ghost" href="./api.html"><span data-zh="查看完整 API">Browse the reference</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="figures">
+    <div class="sheet">
+      <div class="secmark"><span class="num">&sect; 3</span><h2 data-zh="选图">Selected figures</h2><span class="aside" data-zh="用真实库引擎在浏览器重算 &rarr;">Recomputed live in the browser &rarr;</span></div>
+      <div class="figure-grid">
+        <figure class="fig fig--teaser">
+          <div class="fig__head"><span><b>Figure 2</b> &mdash; Rejection tails</span><span>&alpha; = 0.05</span></div>
+          <div class="fig__art">
+            <svg viewBox="0 0 360 190" role="img" aria-label="Normal density with shaded two-sided tails and dashed critical thresholds.">
+              <g stroke="var(--rule)" stroke-width="1" opacity=".6"><path d="M20 156H340M20 112H340M20 68H340M20 24V156"/></g>
+              <path d="M20 156H340" stroke="var(--ink)" stroke-width="1.1"/>
+              <path d="M20 156 C76 156 96 34 180 34 C264 34 284 156 340 156 Z" fill="var(--tint-navy)"/>
+              <path d="M20 156 C44 156 56 142 64 128 L64 156 Z" fill="var(--salmon)" opacity=".25"/>
+              <path d="M340 156 C316 156 304 142 296 128 L296 156 Z" fill="var(--salmon)" opacity=".25"/>
+              <path d="M20 156 C76 156 96 34 180 34 C264 34 284 156 340 156" fill="none" stroke="var(--navy)" stroke-width="2.2"/>
+              <path d="M64 156V128M296 156V128" stroke="var(--salmon)" stroke-width="1.2" stroke-dasharray="3 4"/>
+              <g font-family="var(--mono)" font-size="9" fill="var(--muted)"><text x="16" y="172">&minus;3&sigma;</text><text x="52" y="118" fill="var(--salmon-deep)">&minus;1.96</text><text x="172" y="172">&mu;</text><text x="280" y="118" fill="var(--salmon-deep)">+1.96</text><text x="314" y="172">+3&sigma;</text></g>
+            </svg>
+          </div>
+          <figcaption class="fig__cap"><b>Figure 2.</b> <span data-zh="双侧检验把显著性水平平分到两条拒绝尾；图版用它展示任意分布曲线与临界值的关系。">A two-sided test splits its significance level across two rejection tails; the plate draws any family together with its critical thresholds.</span></figcaption>
+        </figure>
+        <figure class="fig fig--teaser">
+          <div class="fig__head"><span><b>Figure 3</b> &mdash; Effect-size gel</span><span>|d| lanes</span></div>
+          <div class="fig__art">
+            <svg viewBox="0 0 360 190" role="img" aria-label="Gel electrophoresis lanes showing effect-size bands.">
+              <rect x="20" y="18" width="320" height="142" fill="var(--tint-navy)" opacity=".45"/>
+              <path d="M20 44H340" stroke="var(--rule-strong)" stroke-width="1"/>
+              <g font-family="var(--mono)" font-size="8.5" fill="var(--muted)"><text x="34" y="38">A</text><text x="98" y="38">B</text><text x="162" y="38">C</text><text x="226" y="38">D</text><text x="286" y="38">E</text></g>
+              <g fill="var(--navy)"><rect x="34" y="76" width="54" height="7" rx="3"/><rect x="98" y="62" width="54" height="7" rx="3"/><rect x="162" y="88" width="54" height="7" rx="3"/><rect x="226" y="54" width="54" height="7" rx="3"/><rect x="290" y="70" width="42" height="7" rx="3"/></g>
+              <g fill="var(--salmon)"><rect x="34" y="76" width="14" height="7" rx="3"/><rect x="98" y="62" width="16" height="7" rx="3"/><rect x="162" y="88" width="12" height="7" rx="3"/><rect x="226" y="54" width="18" height="7" rx="3"/><rect x="290" y="70" width="15" height="7" rx="3"/></g>
+              <g fill="var(--teal)"><rect x="48" y="76" width="40" height="7" rx="3" opacity=".85"/><rect x="114" y="62" width="38" height="7" rx="3" opacity=".85"/><rect x="174" y="88" width="42" height="7" rx="3" opacity=".85"/><rect x="244" y="54" width="36" height="7" rx="3" opacity=".85"/><rect x="305" y="70" width="27" height="7" rx="3" opacity=".85"/></g>
+              <g font-family="var(--mono)" font-size="8.5" fill="var(--muted)"><text x="20" y="178">SMALL</text><text x="152" y="178">MEDIUM</text><text x="294" y="178">LARGE</text><path d="M20 168H340" stroke="var(--rule)"/></g>
+            </svg>
+          </div>
+          <figcaption class="fig__cap"><b>Figure 3.</b> <span data-zh="标准化效应量以凝胶条带呈现：条带宽度与位置分别对应样本比较中的效应大小与显著性阈值。">Standardized effect sizes printed as densitometry bands; band position and width track magnitude and the small / medium / large thresholds.</span></figcaption>
+        </figure>
+        <figure class="fig fig--teaser">
+          <div class="fig__head"><span><b>Figure 4</b> &mdash; Fit and residuals</span><span>OLS / GLM</span></div>
+          <div class="fig__art">
+            <svg viewBox="0 0 360 190" role="img" aria-label="Scatter plot with an ordinary least squares line and residual stems.">
+              <g stroke="var(--rule)" stroke-width="1" opacity=".6"><path d="M22 154H338M22 110H338M22 66H338M22 26V154"/></g>
+              <path d="M22 154H338" stroke="var(--ink)" stroke-width="1.1"/>
+              <path d="M42 136 C130 120 214 84 320 54" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
+              <g stroke="var(--rule)" stroke-width="1"><path d="M62 130V137"/><path d="M106 116V121"/><path d="M148 98V111"/><path d="M188 92V101"/><path d="M232 76V90"/><path d="M274 66V74"/><path d="M306 58V65"/></g>
+              <g fill="var(--navy)"><circle cx="62" cy="130" r="3.4"/><circle cx="106" cy="116" r="3.4"/><circle cx="148" cy="98" r="3.4"/><circle cx="188" cy="92" r="3.4"/><circle cx="232" cy="76" r="3.4"/><circle cx="274" cy="66" r="3.4"/><circle cx="306" cy="58" r="3.4"/></g>
+              <g font-family="var(--mono)" font-size="9" fill="var(--muted)"><text x="22" y="174">x</text><text x="282" y="46" fill="var(--teal-deep)">fitted</text></g>
+            </svg>
+          </div>
+          <figcaption class="fig__cap"><b>Figure 4.</b> <span data-zh="回归拟合线、观测点与残差竖线；图版会同步展示系数标准误、t 值与 p 值。">Regression line, observations, and residual stems; the plate reports coefficient standard errors, t statistics, and p-values alongside.</span></figcaption>
+        </figure>
+      </div>
+      <div class="btnrow" style="margin-top:22px">
+        <a class="btn btn--primary" href="./lab.html"><span data-zh="打开实时图版实验台">Open the live figure lab</span> <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost" href="https://github.com/moonbitstack/moonstat" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&nearr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="sheet colophon__grid">
+    <div class="colophon__brand">
+      <img src="assets/logo.svg" alt="" width="56" height="38">
+      <div><h3 style="margin-bottom:3px">moonstat</h3><p data-zh="概率分布、置信区间、假设检验、重抽样、广义线性模型与时间序列分析。">Probability distributions, confidence intervals, hypothesis tests, resampling, generalized linear models, and time series analysis.</p></div>
+    </div>
+    <div><h3 data-zh="本卷">This issue</h3><ul><li><a href="./index.html#top">Overview</a></li><li><a href="./guide.html">Guide</a></li><li><a href="./api.html">Reference</a></li><li><a href="./lab.html">Figure lab</a></li></ul></div>
+    <div><h3 data-zh="外部入口">Elsewhere</h3><ul><li><a href="https://github.com/moonbitstack/moonstat" target="_blank" rel="noopener">GitHub repository &nearr;</a></li><li><a href="https://mooncakes.io/docs/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io docs &nearr;</a></li><li><a href="https://mooncakes.io/skills/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io skill &nearr;</a></li><li><a href="https://github.com/moonbitstack/moonstat/blob/master/docs/skills/moonstat/SKILL.md" target="_blank" rel="noopener">Agent skill &nearr;</a></li></ul></div>
+  </div>
+  <div class="sheet colophon__base"><span>Journal of Statistical Inference &middot; Software Article</span><span>moonstat <!--gen:version-->0.1.1<!--/gen--> &middot; <!--gen:packages-->9<!--/gen--> packages &middot; MoonBit</span></div>
+</footer>
+</body>
+</html>

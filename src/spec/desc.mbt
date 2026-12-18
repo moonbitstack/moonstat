@@ -110,7 +110,7 @@ pub fn skewness(xs : ArrayView[Double]) -> Double raise Refused {
 }
 
 ///|
-/// Excess kurtosis (0.0 for Normal distribution, matching SciPy `fisher=True`).
+/// Excess kurtosis (fourth standardized central moment minus 3).
 pub fn kurtosis(xs : ArrayView[Double]) -> Double raise Refused {
   check_finite_array(xs, 4)
   let n = xs.length().to_double()
@@ -176,7 +176,7 @@ pub fn correlation(
 }
 
 ///|
-/// Compute 1-based average ranks with tie averaging (matching `scipy.stats.rankdata`).
+/// Compute 1-based average ranks with tie averaging.
 pub fn ranks(xs : ArrayView[Double]) -> Array[Double] raise Refused {
   check_finite_array(xs, 1)
   let n = xs.length()

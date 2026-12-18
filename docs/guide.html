@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide &mdash; moonstat</title>
+<meta name="description" content="A progressive guide to moonstat: distributions, intervals, hypothesis tests, resampling, GLM, and time series in MoonBit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 64'%3E%3Cpath d='M8 45C22 45 24 15 46 15C68 15 70 45 84 45' fill='none' stroke='%233C5488' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='66' cy='29' r='6' fill='%23E64B35'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#guide-body">Skip to the guide</a>
+<header class="masthead">
+  <div class="masthead__meta">
+    <div class="sheet masthead__strip">
+      <span class="journal-name">Journal of Statistical Inference</span>
+      <span class="journal-meta">Vol. 0.1 &middot; Software Article &middot; moonstat <!--gen:version-->0.1.1<!--/gen--></span>
+    </div>
+  </div>
+  <div class="masthead__bar">
+    <div class="sheet masthead__inner">
+      <a class="brand" href="./index.html" aria-label="moonstat overview"><img src="assets/logo.svg" alt="" width="48" height="32"><span class="brand__text"><span class="brand__word">moonstat</span><span class="brand__sub" data-zh="统计推断 &middot; MoonBit">statistical inference &middot; moonbit</span></span></a>
+      <nav class="mainnav" aria-label="Primary" data-zh-aria-label="主导航">
+        <a href="./index.html"><span class="sec">&sect;1</span><span data-zh="概览">Overview</span></a>
+        <a href="./guide.html" aria-current="page"><span class="sec">&sect;2</span><span data-zh="指南">Guide</span></a>
+        <a href="./api.html"><span class="sec">&sect;3</span><span data-zh="参考">Reference</span></a>
+        <a href="./lab.html"><span class="sec">&sect;4</span><span data-zh="图版实验台">Figure lab</span></a>
+      </nav>
+      <div class="tools">
+        <div class="langtoggle" role="group" aria-label="Language" data-zh-aria-label="语言"><button type="button" data-lang-set="en">EN</button><button type="button" data-lang-set="zh">&#20013;</button></div>
+        <div class="menu">
+          <button class="toolbtn" id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="theme-panel">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M16 4l-1.4 1.4M5.4 14.6L4 16"/></svg>
+            <span class="toolbtn__label" data-zh="阅览室">Reading room</span>
+          </button>
+          <div class="popover" id="theme-panel" hidden>
+            <div class="popover__head"><span data-zh="阅览室">Reading room</span><small data-zh="纸色与照明">Paper &amp; lighting</small></div>
+            <div class="theme-grid" role="radiogroup" aria-label="Theme" data-zh-aria-label="主题">
+              <button class="opt" type="button" role="radio" aria-checked="true" data-theme-opt="system"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1"/><path d="M7 16.5h6M10 13.5v3M6 8h8"/></svg><span><span data-zh="跟随系统">Follow system</span><small data-zh="匹配系统明暗">Match OS preference</small></span></button>
+              <button class="opt" type="button" role="radio" aria-checked="false" data-theme-opt="light"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3"/></svg><span><span data-zh="日间纸本">Light paper</span><small data-zh="暖色抽印纸">Warm offprint stock</small></span></button>
+              <button class="opt" type="button" role="radio" aria-checked="false" data-theme-opt="dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16.2 12.2A7.2 7.2 0 0 1 7.8 3.8a7.4 7.4 0 1 0 8.4 8.4z"/></svg><span><span data-zh="微缩胶片">Dark room</span><small data-zh="银盐底片阅读室">Microfilm reading room</small></span></button>
+              <button class="opt" type="button" role="radio" aria-checked="false" data-theme-opt="scheduled"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.5V10l3 2"/></svg><span><span data-zh="时段">Scheduled</span><small data-zh="07:00–19:00 日间">07:00–19:00 light</small></span></button>
+            </div>
+            <div class="tzblock"><label for="tz-input"><span data-zh="时区">Time zone</span><span data-zh="用于定时换主题">for scheduled theme</span></label><div class="tzcombo"><input id="tz-input" type="text" autocomplete="off" spellcheck="false" aria-label="IANA time zone" data-zh-aria-label="IANA 时区" aria-controls="tz-list"></div><ul class="tzlist scroll" id="tz-list" role="listbox" aria-label="IANA time zones" data-zh-aria-label="IANA 时区列表"></ul></div>
+          </div>
+        </div>
+        <a class="repo-link" href="https://github.com/moonbitstack/moonstat" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.1-.9-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4a3.1 3.1 0 0 1 .8-2.1c-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.6v2.3c0 .2.1.5.5.4A8 8 0 0 0 8 .2z"/></svg><span data-zh="仓库">Repository</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="pagehead">
+    <div class="sheet pagehead__grid">
+      <div>
+        <div class="kicker" data-zh="&sect; 2 &middot; 递进式指南">&sect; 2 &middot; Progressive guide</div>
+        <h1 class="display" data-zh="从单个样本，<br>走到一条<em>预测</em>。">From one sample<br>to a <em>forecast</em>.</h1>
+        <p class="standfirst" data-zh="七个段落，依次走过分布、区间、检验、重抽样、模型与时间序列。每段代码都针对当前源码真实编译，紧跟其后的输出来自实际运行。">
+          Seven short sections walk through distributions, intervals, tests, resampling, models, and time series. Every listing is compiled against the current source, and each output block is copied from a real run.
+        </p>
+        <div class="byline"><span><b>Reading time</b> ~14 min</span><span data-zh="前置：已安装 MoonBit 工具链">Requires: MoonBit toolchain</span><span data-zh="全部代码可在四目标运行">Four targets &middot; one API</span></div>
+      </div>
+      <div class="pagehead__side">
+        <div class="abstract">
+          <div class="abstract__label"><span data-zh="阅读约定">Conventions</span><span data-zh="先看这里">Start here</span></div>
+          <p data-zh="所有函数都从根包 <code>@moonstat</code> 导入；可选参数以具名形式传入（如 <code>level=0.95</code>）。可能失败的调用返回 <code>raise @moonstat.Refused</code>，消息会指出具体约束。示例中的数组类型为 <code>Array[Double]</code>。">Everything is imported from the root package <code>@moonstat</code>; optional arguments are passed by name (for example <code>level=0.95</code>). Fallible calls raise <code>@moonstat.Refused</code> with a message naming the constraint. Sample arrays are <code>Array[Double]</code>.</p>
+        </div>
+        <div class="pagehead__meta">
+          <span class="chip"><i style="background:var(--navy)"></i>wasm</span>
+          <span class="chip"><i style="background:var(--cyan)"></i>wasm-gc</span>
+          <span class="chip"><i style="background:var(--teal)"></i>js</span>
+          <span class="chip"><i style="background:var(--salmon)"></i>native</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet guide-layout">
+    <aside class="toc" aria-label="Contents" data-zh-aria-label="目录">
+      <h2 data-zh="目录">Contents</h2>
+      <ol>
+        <li><a href="#setup" data-zh="安装与首次读数">Install and first readout</a></li>
+        <li><a href="#distributions" data-zh="分布与描述统计">Distributions &amp; summaries</a></li>
+        <li><a href="#intervals" data-zh="置信区间与效应量">Intervals &amp; effect sizes</a></li>
+        <li><a href="#tests" data-zh="假设检验与多重校正">Tests &amp; multiplicity</a></li>
+        <li><a href="#resampling" data-zh="重抽样">Resampling</a></li>
+        <li><a href="#models" data-zh="线性与广义线性模型">Linear &amp; generalized models</a></li>
+        <li><a href="#timeseries" data-zh="时间序列">Time series</a></li>
+      </ol>
+      <p class="toc__note" data-zh="需要完整签名与参数说明时，转到 <a href='./api.html'>API 参考</a>；想动手拖动参数，打开 <a href='./lab.html'>图版实验台</a>。">For full signatures and parameter notes, see the <a href="./api.html">API reference</a>; to drag parameters by hand, open the <a href="./lab.html">Figure Lab</a>.</p>
+    </aside>
+
+    <article class="guide-body" id="guide-body">
+      <section class="guide-sec" id="setup">
+        <div class="guide-sec__head"><span class="num">01</span><h2 data-zh="安装与首次读数">Install and first readout</h2><span class="dur" data-zh="添加依赖 &middot; 导入根包 &middot; 两个分位数">Add the package &middot; import the root facade &middot; two quantiles</span></div>
+        <p class="lead" data-zh="把 moonstat 加入项目，然后只导入根包即可使用全部主要接口。先构造一个正态分布，读取上尾概率与 97.5% 分位数。">Add moonstat to a MoonBit project and import the root facade; the main API is then available under <code>@moonstat</code>. Start by constructing a normal distribution and reading a survival probability and a quantile.</p>
+        <div class="codeblock">
+          <div class="codeblock__bar"><span>Shell</span><button class="codeblock__copy" type="button" data-copy-target="#g-setup-sh">Copy</button></div>
+          <pre class="code" id="g-setup-sh" data-lang="bash" data-nocheck><code>moon add moonbitstack/moonstat</code></pre>
+        </div>
+        <div class="codeblock">
+          <div class="codeblock__bar"><span>moon.pkg</span><button class="codeblock__copy" type="button" data-copy-target="#g-setup-pkg">Copy</button></div>
+          <pre class="code" id="g-setup-pkg" data-lang="mbt"><code>import {
+  "moonbitstack/moonstat",
+}</code></pre>
+        </div>
+        <div class="codeblock">
+          <div class="codeblock__bar"><span>Listing 1.1 &middot; MoonBit</span><button class="codeblock__copy" type="button" data-copy-target="#g-code-1">Copy</button></div>
+          <pre class="code" id="g-code-1" data-lang="mbt"><code>let normal = @moonstat.Normal::new(mu=2.0, sigma=1.5)
+let upper = normal.sf(3.5)
+let q975 = normal.ppf(0.975)
+println("P(X &gt; 3.5) = " + upper.to_string())
+println("97.5% quantile = " + q975.to_string())</code></pre>
+        </div>
+        <div class="outputblock"><div class="outputblock__bar">Output</div><pre class="output">P(X &gt; 3.5) = 0.15865525393145713
+97.5% quantile = 4.939945976810081</pre></div>
+        <div class="callout"><b data-zh="提示">Note</b><span data-zh="<code>sf(x)</code> 是生存函数 P(X &gt; x)，数值上比 <code>1 - cdf(x)</code> 更稳；<code>ppf(q)</code> 是分位数反函数，参数越界会抛出 <code>Refused</code>。"><code>sf(x)</code> is the survival function P(X &gt; x) and avoids cancellation in the far tail; <code>ppf(q)</code> is the inverse CDF and raises <code>Refused</code> when the probability is out of range.</span></div>
+      </section>
+
+      <section class="guide-sec" id="distributions">
+        <div class="guide-sec__head"><span class="num">02</span><h2 data-zh="分布与描述统计">Distributions &amp; descriptive statistics</h2><span class="dur" data-zh="描述统计 &middot; 连续与离散分布">Descriptive statistics &middot; continuous and discrete families</span></div>
+        <p class="lead" data-zh="描述统计直接接受 <code>ArrayView[Double]</code>，因此数组与切片都可传入。<code>Normal::mle</code>、<code>Exponential::mle</code> 可直接从样本估计参数；离散分布则提供 <code>pmf</code> 与整数分位数。">Descriptive functions take <code>ArrayView[Double]</code>, so both arrays and views work directly. Continuous families also expose MLE constructors, while discrete families provide <code>pmf</code> and integer quantiles.</p>
+        <div class="codeblock">
+          <div class="codeblock__bar"><span>Listing 2.1 &middot; MoonBit</span><button class="codeblock__copy" type="button" data-copy-target="#g-code-2">Copy</button></div>
+          <pre class="code" id="g-code-2" data-lang="mbt"><code>let heights : Array[Double] = [
+  171.2, 168.4, 175.6, 170.1, 169.8, 173.3, 172.5, 167.9, 174.2, 171.0,
+]
+println(
+  "mean = " +
+  @moonstat.mean(heights).to_string() +
+  ", sd = " +
+  @moonstat.std(heights, ddof=1).to_string() +
+  ", median = " +
+  @moonstat.median(heights).to_string(),
+)
+println(
+  "IQR = " +
+  @moonstat.iqr(heights).to_string() +
+  ", skewness = " +
+  @moonstat.skewness(heights).to_string(),
+)
+let student = @moonstat.StudentT::new(8.0)
+println("t(8) 0.975 quantile = " + student.ppf(0.975).to_string())
+let pois = @moonstat.Poisson::new(3.0)
+println("Poisson(3) P(X = 2) = " + pois.pmf(2).to_string())</code></pre>
+        </div>
+        <div class="outputblock"><div class="outputblock__bar">Output</div><pre class="output">mean = 171.40000000000003, sd = 2.4944382578492905, median = 171.1
+IQR = 3.2250000000000227, skewness = 0.21121310348077157
+t(8) 0.975 quantile = 2.3060041352042617
+Poisson(3) P(X = 2) = 0.22404180765538567</pre></div>
+        <div class="callout"><b data-zh="分布族">Families</b><span data-zh="连续：Normal、StudentT、ChiSquared、FDist、Beta、Gamma、Exponential、Uniform、LogNormal、Weibull、Cauchy、Laplace。离散：Bernoulli、Binomial、Poisson、Geometric、NegBinomial、Hypergeometric。所有分布都实现 <code>ContinuousDist</code> 或 <code>DiscreteDist</code> 开放 trait。">Continuous: Normal, StudentT, ChiSquared, FDist, Beta, Gamma, Exponential, Uniform, LogNormal, Weibull, Cauchy, Laplace. Discrete: Bernoulli, Binomial, Poisson, Geometric, NegBinomial, Hypergeometric. Each type implements the open <code>ContinuousDist</code> or <code>DiscreteDist</code> trait.</span></div>
+      </section>
+
+      <section class="guide-sec" id="intervals">
+        <div class="guide-sec__head"><span class="num">03</span><h2 data-zh="置信区间与效应量">Confidence intervals &amp; effect sizes</h2><span class="dur" data-zh="均值 / 均值差 &middot; 标准化效应量">Mean and mean difference &middot; standardized effect</span></div>
+        <p class="lead" data-zh="区间函数返回 <code>ConfInt</code>（上下界、水平、点估计）。均值区间基于 Student t 分布，均值差默认使用 Welch 自由度修正；效应量独立计算，便于和区间一起报告。">Interval functions return a <code>ConfInt</code> with bounds, level, and point estimate. The mean interval uses the Student t quantile, the difference interval defaults to Welch degrees of freedom, and effect sizes are computed separately so they can be reported beside the interval.</p>
+        <div class="codeblock">
+          <div class="codeblock__bar"><span>Listing 3.1 &middot; MoonBit</span><button class="codeblock__copy" type="button" data-copy-target="#g-code-3">Copy</button></div>
+          <pre class="code" id="g-code-3" data-lang="mbt"><code>let a : Array[Double] = [
+  12.1, 13.4, 12.8, 14.0, 13.2, 12.6, 13.9, 13.1,
+]
+let b : Array[Double] = [
+  10.4, 11.2, 10.8, 11.9, 10.6, 11.5, 10.9, 11.1,
+]
+let ci = @moonstat.mean_ci(a, level=0.95)
+let diff = @moonstat.mean_diff_ci(a, b, level=0.95)
+println(
+  "mean A = " +
+  ci.estimate.to_string() +
+  " in [" +
+  ci.lower.to_string() +
+  ", " +
+  ci.upper.to_string() +
+  "]",
+)
+println(
+  "mean A - B = " +
+  diff.estimate.to_string() +
+  " in [" +
+  diff.lower.to_string() +
+  ", " +
+  diff.upper.to_string() +
+  "]",
+)
+println("Cohen's d = " + @moonstat.cohens_d(a, b).to_string())</code></pre>
+        </div>
+        <div class="outputblock"><div class="outputblock__bar">Output</div><pre class="output">mean A = 13.1375 in [12.601370010070493, 13.673629989929506]
+mean A - B = 2.0874999999999986 in [1.4727416277356484, 2.7022583722643487]
+Cohen's d = 3.6662524907329477</pre></div>
+        <p data-zh="此外还提供 <code>mean_z_ci</code>（已知总体标准差）、<code>variance_ci</code>、<code>proportion_ci</code>（Wilson / Clopper&ndash;Pearson / Wald）、<code>hedges_g</code>、<code>glass_delta</code>、<code>cramers_v</code>、<code>eta_squared</code>、<code>omega_squared</code>，以及 z 检验功效与样本量规划。">Also available: <code>mean_z_ci</code> with a known population standard deviation, <code>variance_ci</code>, <code>proportion_ci</code> (Wilson, Clopper&ndash;Pearson, Wald), <code>hedges_g</code>, <code>glass_delta</code>, <code>cramers_v</code>, <code>eta_squared</code>, <code>omega_squared</code>, and z-test power and sample-size planning.</p>
+      </section>
+
+      <section class="guide-sec" id="tests">
+        <div class="guide-sec__head"><span class="num">04</span><h2 data-zh="假设检验与多重校正">Hypothesis tests &amp; multiplicity</h2><span class="dur" data-zh="参数 / 非参数 &middot; 方差分析 &middot; p 值校正">Parametric / rank tests &middot; ANOVA &middot; p-value adjustment</span></div>
+        <p class="lead" data-zh="每个检验都返回统一的 <code>TestResult</code>：检验名、统计量、p 值，以及可选的自由度、伴随区间和效应量。需要同时检验多个假设时，用 <code>adjust_pvalues</code> 做 Bonferroni、Holm 或 Benjamini-Hochberg 校正。">Every test returns the same <code>TestResult</code>: test name, statistic, p-value, and optional degrees of freedom, companion interval, and effect size. For families of hypotheses, <code>adjust_pvalues</code> applies Bonferroni, Holm, or Benjamini-Hochberg correction.</p>
+        <div class="codeblock">
+          <div class="codeblock__bar"><span>Listing 4.1 &middot; MoonBit</span><button class="codeblock__copy" type="button" data-copy-target="#g-code-4">Copy</button></div>
+          <pre class="code" id="g-code-4" data-lang="mbt"><code>let welch = @moonstat.t_test_ind(a, b)
+println(
+  welch.test_name +
+  ": t = " +
+  welch.stat.to_string() +
+  ", p = " +
+  welch.p_value.to_string(),
+)
+let mw = @moonstat.mann_whitney_u(a, b)
+println(
+  mw.test_name +
+  ": U = " +
+  mw.stat.to_string() +
+  ", p = " +
+  mw.p_value.to_string(),
+)
+let r = @moonstat.pearson_r(a, b)
+println(
+  r.test_name +
+  ": r = " +
+  r.stat.to_string() +
+  ", p = " +
+  r.p_value.to_string(),
+)
+let pvals : Array[Double] = [0.001, 0.012, 0.040, 0.210]
+let holm = @moonstat.adjust_pvalues(pvals, method_=Holm)
+println("Holm adjusted p[2] = " + holm[2].to_string())
+let groups : Array[Array[Double]] = [a, b, [12.0, 11.4, 11.8, 12.6]]
+let anova = @moonstat.anova_oneway(groups)
+println(
+  anova.test_name +
+  ": F = " +
+  anova.stat.to_string() +
+  ", p = " +
+  anova.p_value.to_string(),
+)</code></pre>
+        </div>
+        <div class="outputblock"><div class="outputblock__bar">Output</div><pre class="output">t_test_ind: t = 7.332504981465895, p = 0.0000055800443601317085
+mann_whitney_u: U = 64, p = 0.0009391056991171905
+pearson_r: r = 0.5237806703840959, p = 0.18274923706773194
+Holm adjusted p[2] = 0.08
+anova_oneway: F = 28.12051524462299, p = 0.000004058850354704546</pre></div>
+        <p data-zh="完整清单还包括 <code>t_test_1samp</code>、<code>t_test_paired</code>、<code>z_test_1samp</code>、<code>f_test_var</code>、<code>chi2_gof</code>、<code>chi2_contingency</code>、<code>jarque_bera</code>、<code>ks_1samp</code>、<code>ks_2samp</code>、<code>wilcoxon_signed_rank</code>、<code>kruskal_wallis</code>、<code>spearman_rho</code> 与 <code>kendall_tau</code>。">The full set also includes <code>t_test_1samp</code>, <code>t_test_paired</code>, <code>z_test_1samp</code>, <code>f_test_var</code>, <code>chi2_gof</code>, <code>chi2_contingency</code>, <code>jarque_bera</code>, <code>ks_1samp</code>, <code>ks_2samp</code>, <code>wilcoxon_signed_rank</code>, <code>kruskal_wallis</code>, <code>spearman_rho</code>, and <code>kendall_tau</code>.</p>
+      </section>
+
+      <section class="guide-sec" id="resampling">
+        <div class="guide-sec__head"><span class="num">05</span><h2 data-zh="重抽样">Resampling</h2><span class="dur" data-zh="Bootstrap 区间 &middot; 置换检验 &middot; 可复现种子">Bootstrap interval &middot; permutation test &middot; seeded RNG</span></div>
+        <p class="lead" data-zh="重抽样函数接受任何统计量闭包与 <code>@moonrand</code> 随机源。传入固定种子即可复现每次重抽样的结果；<code>bootstrap_ci</code> 支持百分位、基本与 BCa 三种区间，<code>jackknife</code> 返回留一估计的偏差与标准误。">Resampling routines take any statistic closure and a <code>@moonrand</code> generator. A fixed seed reproduces every resample; <code>bootstrap_ci</code> supports percentile, basic, and BCa intervals, while <code>jackknife</code> returns leave-one-out bias and standard error.</p>
+        <div class="codeblock">
+          <div class="codeblock__bar"><span>Listing 5.1 &middot; MoonBit</span><button class="codeblock__copy" type="button" data-copy-target="#g-code-5">Copy</button></div>
+          <pre class="code" id="g-code-5" data-lang="mbt"><code>let rng = @moonrand.seeded(b"guide-bootstrap")
+let boot = @moonstat.bootstrap_ci(
+  a,
+  fn(v) raise @moonstat.Refused { @moonstat.mean(v) },
+  rng,
+  n_resamples=2000,
+)
+println(
+  "bootstrap mean in [" +
+  boot.lower.to_string() +
+  ", " +
+  boot.upper.to_string() +
+  "]",
+)
+let perm = @moonstat.permutation_test(
+  a,
+  b,
+  fn(x, y) raise @moonstat.Refused { @moonstat.mean(x) - @moonstat.mean(y) },
+  rng,
+  n_resamples=2000,
+)
+println(perm.test_name + ": p = " + perm.p_value.to_string())</code></pre>
+        </div>
+        <div class="outputblock"><div class="outputblock__bar">Output</div><pre class="output">bootstrap mean in [12.737499999999999, 13.55]
+permutation_test: p = 0.0004997501249375312</pre></div>
+        <div class="callout"><b data-zh="可复现">Reproducible</b><span data-zh="随机源由 <code>@moonrand</code> 提供，与库共享同一套可种子化实现；同一份数据与种子在四个目标上得到完全相同的区间与 p 值。">Randomness comes from <code>@moonrand</code>, the shared seedable generator used across the ecosystem; identical data and seeds give identical intervals and p-values on all four targets.</span></div>
+      </section>
+
+      <section class="guide-sec" id="models">
+        <div class="guide-sec__head"><span class="num">06</span><h2 data-zh="线性与广义线性模型">Linear &amp; generalized linear models</h2><span class="dur" data-zh="OLS / WLS &middot; 稳健标准误 &middot; IRLS GLM">OLS / WLS &middot; robust standard errors &middot; IRLS GLM</span></div>
+        <p class="lead" data-zh="设计矩阵按行传入，每行首列放截距即可。OLS / WLS 支持 HC0、HC1、HC3 稳健协方差；<code>fit_glm</code> 通过族与连接函数的任意组合进行 IRLS 迭代，返回系数、标准误、Wald p 值、偏差、AIC 与收敛状态。DataFrame 用户可直接使用 <code>ols_df</code> 与 <code>glm_df</code>。">Pass the design matrix row by row, including an intercept column when wanted. OLS and WLS support HC0, HC1, and HC3 robust covariance. <code>fit_glm</code> runs IRLS for any family and link combination and returns coefficients, standard errors, Wald p-values, deviance, AIC, and convergence status. Data-frame users can call <code>ols_df</code> and <code>glm_df</code> directly.</p>
+        <div class="codeblock">
+          <div class="codeblock__bar"><span>Listing 6.1 &middot; MoonBit</span><button class="codeblock__copy" type="button" data-copy-target="#g-code-6">Copy</button></div>
+          <pre class="code" id="g-code-6" data-lang="mbt"><code>let dose : Array[Double] = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]
+let response : Array[Double] = [
+  2.4, 3.1, 4.9, 5.8, 7.6, 8.1, 9.9, 11.2,
+]
+let design : Array[Array[Double]] = dose.map(fn(d) { [1.0, d] })
+let fit = @moonstat.ols(design, response, cov_type=HC3)
+println(
+  "OLS intercept = " +
+  fit.params[0].to_string() +
+  ", slope = " +
+  fit.params[1].to_string(),
+)
+println(
+  "HC3 slope se = " +
+  fit.se[1].to_string() +
+  ", p = " +
+  fit.p_values[1].to_string() +
+  ", R2 = " +
+  fit.r2.to_string(),
+)
+let counts : Array[Double] = [
+  3.0, 5.0, 4.0, 8.0, 9.0, 12.0, 14.0, 17.0,
+]
+let poisson_glm = @moonstat.fit_glm(
+  design,
+  counts,
+  @moonstat.PoissonFamily::new(),
+  @moonstat.LogLink::new(),
+)
+println(
+  "Poisson GLM converged = " +
+  poisson_glm.converged.to_string() +
+  ", iters = " +
+  poisson_glm.iters.to_string() +
+  ", log-slope = " +
+  poisson_glm.params[1].to_string() +
+  ", p = " +
+  poisson_glm.p_values[1].to_string(),
+)</code></pre>
+        </div>
+        <div class="outputblock"><div class="outputblock__bar">Output</div><pre class="output">OLS intercept = 0.8928571428571404, slope = 1.2738095238095242
+HC3 slope se = 0.051719469538126644, p = 2.9469921791758225e-7, R2 = 0.9917603074119119
+Poisson GLM converged = true, iters = 5, log-slope = 0.23523039921413266, p = 0.000026908835778272078</pre></div>
+        <p data-zh="可用族为 <code>Gaussian</code>、<code>BinomialFamily</code>、<code>PoissonFamily</code>、<code>GammaFamily</code>，可用连接函数为 <code>IdentityLink</code>、<code>LogLink</code>、<code>LogitLink</code>、<code>ProbitLink</code>、<code>InverseLink</code>。<code>LinearFit::predict</code> 与 <code>GlmFit::predict</code> 对新设计行给出预测。">Families: <code>Gaussian</code>, <code>BinomialFamily</code>, <code>PoissonFamily</code>, <code>GammaFamily</code>. Links: <code>IdentityLink</code>, <code>LogLink</code>, <code>LogitLink</code>, <code>ProbitLink</code>, <code>InverseLink</code>. <code>LinearFit::predict</code> and <code>GlmFit::predict</code> score new design rows.</p>
+      </section>
+
+      <section class="guide-sec" id="timeseries">
+        <div class="guide-sec__head"><span class="num">07</span><h2 data-zh="时间序列">Time series</h2><span class="dur" data-zh="自相关 &middot; Ljung-Box &middot; ARIMA 预测">Autocorrelation &middot; Ljung-Box &middot; ARIMA forecast</span></div>
+        <p class="lead" data-zh="时间序列工具覆盖自相关与偏自相关、Ljung-Box 白噪声检验、差分、经典季节分解、简单与 Holt 指数平滑、AR / ARIMA 拟合及 ADF 单位根检验。拟合对象保存预测所需的历史与状态，直接调用 <code>forecast(h)</code> 即可外推。">Time-series tools cover autocorrelation and partial autocorrelation, the Ljung-Box white-noise test, differencing, classical seasonal decomposition, simple and Holt exponential smoothing, AR/ARIMA fitting, and the ADF unit-root test. Fitted objects keep the history and state needed for forecasting through <code>forecast(h)</code>.</p>
+        <div class="codeblock">
+          <div class="codeblock__bar"><span>Listing 7.1 &middot; MoonBit</span><button class="codeblock__copy" type="button" data-copy-target="#g-code-7">Copy</button></div>
+          <pre class="code" id="g-code-7" data-lang="mbt"><code>let series : Array[Double] = [
+  10.0, 12.0, 13.0, 11.0, 14.0, 16.0, 17.0, 15.0, 18.0, 20.0, 21.0, 19.0,
+]
+let acf_vals = @moonstat.acf(series, nlags=3)
+println("ACF lag 1 = " + acf_vals[1].to_string())
+let lb = @moonstat.ljung_box(series, lags=3)
+println(
+  lb.test_name +
+  ": stat = " +
+  lb.stat.to_string() +
+  ", p = " +
+  lb.p_value.to_string(),
+)
+let arima = @moonstat.fit_arima(series, p=1, d=1)
+let forecast = arima.forecast(3)
+println(
+  "ARIMA(1,1) forecast: " +
+  forecast[0].to_string() +
+  ", " +
+  forecast[1].to_string() +
+  ", " +
+  forecast[2].to_string(),
+)</code></pre>
+        </div>
+        <div class="outputblock"><div class="outputblock__bar">Output</div><pre class="output">ACF lag 1 = 0.6940559440559441
+ljung_box: stat = 11.49844268890677, p = 0.009314505143581422
+ARIMA(1,1) forecast: 20.525951557093425, 21.112462733923206, 21.949274634906274</pre></div>
+        <div class="callout callout--salmon"><b data-zh="下一步">Next</b><span data-zh="尝试在<a href='./lab.html'>图版实验台</a>中实时修改样本与显著性水平，观察分布曲线、置信区间、检验 p 值与回归拟合如何一起变化。">Try changing the sample and significance level live in the <a href="./lab.html">Figure Lab</a> and watch the distribution curve, intervals, p-values, and regression fit respond together.</span></div>
+      </section>
+
+      <div class="guide-pager">
+        <a href="./index.html" data-zh="&larr; 返回概览">&larr; Overview</a>
+        <a href="./api.html" data-zh="API 参考 &rarr;">API reference &rarr;</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="sheet colophon__grid">
+    <div class="colophon__brand"><img src="assets/logo.svg" alt="" width="56" height="38"><div><h3 style="margin-bottom:3px">moonstat</h3><p data-zh="概率分布、置信区间、假设检验、重抽样、广义线性模型与时间序列分析。">Probability distributions, confidence intervals, hypothesis tests, resampling, generalized linear models, and time series analysis.</p></div></div>
+    <div><h3 data-zh="本卷">This issue</h3><ul><li><a href="./index.html#top">Overview</a></li><li><a href="./guide.html">Guide</a></li><li><a href="./api.html">Reference</a></li><li><a href="./lab.html">Figure lab</a></li></ul></div>
+    <div><h3 data-zh="外部入口">Elsewhere</h3><ul><li><a href="https://github.com/moonbitstack/moonstat" target="_blank" rel="noopener">GitHub repository &nearr;</a></li><li><a href="https://mooncakes.io/docs/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io docs &nearr;</a></li><li><a href="https://mooncakes.io/skills/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io skill &nearr;</a></li><li><a href="https://github.com/moonbitstack/moonstat/blob/master/docs/skills/moonstat/SKILL.md" target="_blank" rel="noopener">Agent skill &nearr;</a></li></ul></div>
+  </div>
+  <div class="sheet colophon__base"><span>Journal of Statistical Inference &middot; Software Article</span><span>moonstat <!--gen:version-->0.1.1<!--/gen--> &middot; <!--gen:packages-->9<!--/gen--> packages &middot; MoonBit</span></div>
+</footer>
+</body>
+</html>
