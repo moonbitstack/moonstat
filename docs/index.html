@@ -97,27 +97,53 @@
           <figure class="fig fig--hero">
             <div class="fig__head"><span><b>Figure 1</b> &mdash; Density and decision</span><span>Normal(&mu;, &sigma;) &middot; &alpha; = 0.05</span></div>
             <div class="fig__art">
-              <svg viewBox="0 0 560 372" role="img" aria-label="A normal density curve with coral hatched rejection tails, colony marks under the curve, and a data point on the right shoulder.">
+              <svg viewBox="0 0 560 372" role="img" aria-label="A standard normal density with small coral hatched rejection tails beyond the 1.96 sigma critical values, colony marks under the curve, and a highlighted sample point on the right shoulder.">
               <defs>
-                <clipPath id="tails-left"><rect x="40" y="30" width="99" height="296"/></clipPath>
-                <clipPath id="tails-right"><rect x="442" y="30" width="96" height="296"/></clipPath>
+                <path id="hero-area" d="M42.0 302 L42.0 299.3 L46.9 298.8 L51.8 298.2 L56.8 297.5 L61.7 296.7 L66.6 295.7 L71.5 294.7 L76.4 293.4 L81.4 292.0 L86.3 290.4 L91.2 288.6 L96.1 286.5 L101.0 284.2 L106.0 281.6 L110.9 278.8 L115.8 275.6 L120.7 272.1 L125.6 268.3 L130.6 264.1 L135.5 259.5 L140.4 254.6 L145.3 249.3 L150.2 243.6 L155.2 237.5 L160.1 231.1 L165.0 224.3 L169.9 217.1 L174.8 209.6 L179.8 201.8 L184.7 193.8 L189.6 185.5 L194.5 177.0 L199.4 168.4 L204.4 159.7 L209.3 151.0 L214.2 142.3 L219.1 133.8 L224.0 125.4 L229.0 117.3 L233.9 109.5 L238.8 102.0 L243.7 95.1 L248.6 88.6 L253.6 82.8 L258.5 77.6 L263.4 73.1 L268.3 69.4 L273.2 66.4 L278.2 64.3 L283.1 63.0 L288.0 62.6 L292.9 63.0 L297.8 64.3 L302.8 66.4 L307.7 69.4 L312.6 73.1 L317.5 77.6 L322.4 82.8 L327.4 88.6 L332.3 95.1 L337.2 102.0 L342.1 109.5 L347.0 117.3 L352.0 125.4 L356.9 133.8 L361.8 142.3 L366.7 151.0 L371.6 159.7 L376.6 168.4 L381.5 177.0 L386.4 185.5 L391.3 193.8 L396.2 201.8 L401.2 209.6 L406.1 217.1 L411.0 224.3 L415.9 231.1 L420.8 237.5 L425.8 243.6 L430.7 249.3 L435.6 254.6 L440.5 259.5 L445.4 264.1 L450.4 268.3 L455.3 272.1 L460.2 275.6 L465.1 278.8 L470.0 281.6 L475.0 284.2 L479.9 286.5 L484.8 288.6 L489.7 290.4 L494.6 292.0 L499.6 293.4 L504.5 294.7 L509.4 295.7 L514.3 296.7 L519.2 297.5 L524.2 298.2 L529.1 298.8 L534.0 299.3 L534.0 302 Z"/>
+                <clipPath id="tails-left"><rect x="40" y="30" width="87.3" height="272"/></clipPath>
+                <clipPath id="tails-right"><rect x="448.7" y="30" width="91.3" height="272"/></clipPath>
                 <linearGradient id="dotfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00A087" stop-opacity=".9"/><stop offset="1" stop-color="#3C5488" stop-opacity=".35"/></linearGradient>
-                <pattern id="hatch-tail" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--salmon)" stroke-width="1.5" opacity=".52"/></pattern>
+                <pattern id="hatch-tail" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--salmon)" stroke-width="1.5" opacity=".55"/></pattern>
               </defs>
-              <g stroke="var(--rule)" stroke-width="1" opacity=".72"><path d="M40 302H540M40 242H540M40 182H540M40 122H540M40 62H540M138 46V302M226 46V302M314 46V302M402 46V302M490 46V302"/></g>
+              <g stroke="var(--rule)" stroke-width="1" opacity=".72"><path d="M40 302H540M40 242H540M40 182H540M40 122H540M40 62H540M42 46V302M206 46V302M370 46V302M534 46V302"/></g>
               <path d="M40 302H540" stroke="var(--ink)" stroke-width="1.2"/>
               <g class="svg-axis" font-family="var(--mono)" font-size="13.5" fill="var(--muted)" text-anchor="end"><text x="34" y="66">.40</text><text x="34" y="126">.30</text><text x="34" y="186">.20</text><text x="34" y="246">.10</text><text x="34" y="306">0</text></g>
-              <g class="svg-axis" font-family="var(--mono)" font-size="13.5" fill="var(--muted)" text-anchor="middle"><text x="42" y="329">&minus;3&sigma;</text><text x="138" y="329" fill="var(--salmon-deep)">&minus;1.96</text><text x="288" y="329">&mu;</text><text x="442" y="329" fill="var(--salmon-deep)">+1.96</text><text x="538" y="329">+3&sigma;</text></g>
-              <path d="M42 302 C118 302 142 64 288 64 C434 64 458 302 536 302 Z" fill="var(--tint-navy)"/>
-              <g clip-path="url(#tails-left)"><path d="M42 302 C118 302 142 64 288 64 C434 64 458 302 536 302 Z" fill="var(--tint-salmon)"/><path d="M42 302 C118 302 142 64 288 64 C434 64 458 302 536 302 Z" fill="url(#hatch-tail)"/></g>
-              <g clip-path="url(#tails-right)"><path d="M42 302 C118 302 142 64 288 64 C434 64 458 302 536 302 Z" fill="var(--tint-salmon)"/><path d="M42 302 C118 302 142 64 288 64 C434 64 458 302 536 302 Z" fill="url(#hatch-tail)"/></g>
-              <path class="draw" d="M42 302 C118 302 142 64 288 64 C434 64 458 302 536 302" fill="none" stroke="var(--navy)" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M138 302V96M442 302V96" stroke="var(--salmon)" stroke-width="1.3" stroke-dasharray="3 4"/>
+              <g class="svg-axis" font-family="var(--mono)" font-size="13.5" fill="var(--muted)" text-anchor="middle"><text x="42" y="329">&minus;3&sigma;</text><text x="127.3" y="329" fill="var(--salmon-deep)">&minus;1.96</text><text x="288" y="329">&mu;</text><text x="448.7" y="329" fill="var(--salmon-deep)">+1.96</text><text x="534" y="329">+3&sigma;</text></g>
+              <use href="#hero-area" fill="var(--tint-navy)"/>
+              <g clip-path="url(#tails-left)"><use href="#hero-area" fill="var(--tint-salmon)"/><use href="#hero-area" fill="url(#hatch-tail)"/></g>
+              <g clip-path="url(#tails-right)"><use href="#hero-area" fill="var(--tint-salmon)"/><use href="#hero-area" fill="url(#hatch-tail)"/></g>
+              <path class="draw" d="M42.0 299.3 L46.9 298.8 L51.8 298.2 L56.8 297.5 L61.7 296.7 L66.6 295.7 L71.5 294.7 L76.4 293.4 L81.4 292.0 L86.3 290.4 L91.2 288.6 L96.1 286.5 L101.0 284.2 L106.0 281.6 L110.9 278.8 L115.8 275.6 L120.7 272.1 L125.6 268.3 L130.6 264.1 L135.5 259.5 L140.4 254.6 L145.3 249.3 L150.2 243.6 L155.2 237.5 L160.1 231.1 L165.0 224.3 L169.9 217.1 L174.8 209.6 L179.8 201.8 L184.7 193.8 L189.6 185.5 L194.5 177.0 L199.4 168.4 L204.4 159.7 L209.3 151.0 L214.2 142.3 L219.1 133.8 L224.0 125.4 L229.0 117.3 L233.9 109.5 L238.8 102.0 L243.7 95.1 L248.6 88.6 L253.6 82.8 L258.5 77.6 L263.4 73.1 L268.3 69.4 L273.2 66.4 L278.2 64.3 L283.1 63.0 L288.0 62.6 L292.9 63.0 L297.8 64.3 L302.8 66.4 L307.7 69.4 L312.6 73.1 L317.5 77.6 L322.4 82.8 L327.4 88.6 L332.3 95.1 L337.2 102.0 L342.1 109.5 L347.0 117.3 L352.0 125.4 L356.9 133.8 L361.8 142.3 L366.7 151.0 L371.6 159.7 L376.6 168.4 L381.5 177.0 L386.4 185.5 L391.3 193.8 L396.2 201.8 L401.2 209.6 L406.1 217.1 L411.0 224.3 L415.9 231.1 L420.8 237.5 L425.8 243.6 L430.7 249.3 L435.6 254.6 L440.5 259.5 L445.4 264.1 L450.4 268.3 L455.3 272.1 L460.2 275.6 L465.1 278.8 L470.0 281.6 L475.0 284.2 L479.9 286.5 L484.8 288.6 L489.7 290.4 L494.6 292.0 L499.6 293.4 L504.5 294.7 L509.4 295.7 L514.3 296.7 L519.2 297.5 L524.2 298.2 L529.1 298.8 L534.0 299.3" fill="none" stroke="var(--navy)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M127.3 302V96M448.7 302V96" stroke="var(--salmon)" stroke-width="1.3" stroke-dasharray="3 4"/>
               <g fill="url(#dotfade)">
-                <circle class="pop" cx="96" cy="284" r="3.1" style="animation-delay:.12s"/><circle class="pop" cx="120" cy="272" r="2.4" style="animation-delay:.18s"/><circle class="pop" cx="154" cy="258" r="2.9" style="animation-delay:.24s"/><circle class="pop" cx="182" cy="242" r="2.2" style="animation-delay:.3s"/><circle class="pop" cx="204" cy="224" r="3.3" style="animation-delay:.36s"/><circle class="pop" cx="226" cy="200" r="2.5" style="animation-delay:.42s"/><circle class="pop" cx="246" cy="180" r="2.9" style="animation-delay:.48s"/><circle class="pop" cx="268" cy="158" r="2.3" style="animation-delay:.54s"/><circle class="pop" cx="290" cy="146" r="3.1" style="animation-delay:.6s"/><circle class="pop" cx="312" cy="160" r="2.5" style="animation-delay:.66s"/><circle class="pop" cx="332" cy="180" r="2.9" style="animation-delay:.72s"/><circle class="pop" cx="354" cy="204" r="2.3" style="animation-delay:.78s"/><circle class="pop" cx="374" cy="228" r="2.7" style="animation-delay:.84s"/><circle class="pop" cx="398" cy="250" r="2.2" style="animation-delay:.9s"/><circle class="pop" cx="424" cy="266" r="3" style="animation-delay:.96s"/><circle class="pop" cx="462" cy="282" r="2.4" style="animation-delay:1.02s"/>
+                  <circle class="pop" cx="79.5" cy="294.2" r="3.0" style="animation-delay:0.10s"/>
+                  <circle class="pop" cx="115.9" cy="285.9" r="3.0" style="animation-delay:0.14s"/>
+                  <circle class="pop" cx="142.9" cy="283.0" r="2.7" style="animation-delay:0.18s"/>
+                  <circle class="pop" cx="160.6" cy="257.5" r="2.9" style="animation-delay:0.22s"/>
+                  <circle class="pop" cx="178.8" cy="214.5" r="2.4" style="animation-delay:0.26s"/>
+                  <circle class="pop" cx="200.0" cy="244.5" r="2.7" style="animation-delay:0.30s"/>
+                  <circle class="pop" cx="214.2" cy="159.9" r="2.6" style="animation-delay:0.34s"/>
+                  <circle class="pop" cx="224.0" cy="201.3" r="3.1" style="animation-delay:0.38s"/>
+                  <circle class="pop" cx="242.9" cy="186.6" r="3.0" style="animation-delay:0.42s"/>
+                  <circle class="pop" cx="255.9" cy="123.3" r="2.7" style="animation-delay:0.46s"/>
+                  <circle class="pop" cx="267.9" cy="135.6" r="2.4" style="animation-delay:0.50s"/>
+                  <circle class="pop" cx="275.0" cy="194.0" r="2.3" style="animation-delay:0.54s"/>
+                  <circle class="pop" cx="282.8" cy="144.0" r="2.5" style="animation-delay:0.58s"/>
+                  <circle class="pop" cx="296.6" cy="110.6" r="2.9" style="animation-delay:0.62s"/>
+                  <circle class="pop" cx="305.1" cy="101.5" r="2.2" style="animation-delay:0.66s"/>
+                  <circle class="pop" cx="317.7" cy="236.8" r="3.1" style="animation-delay:0.70s"/>
+                  <circle class="pop" cx="331.2" cy="162.2" r="2.9" style="animation-delay:0.74s"/>
+                  <circle class="pop" cx="338.5" cy="247.2" r="2.4" style="animation-delay:0.78s"/>
+                  <circle class="pop" cx="353.4" cy="212.3" r="2.6" style="animation-delay:0.82s"/>
+                  <circle class="pop" cx="363.5" cy="235.0" r="2.5" style="animation-delay:0.86s"/>
+                  <circle class="pop" cx="379.3" cy="223.6" r="2.9" style="animation-delay:0.90s"/>
+                  <circle class="pop" cx="418.0" cy="266.8" r="3.0" style="animation-delay:0.94s"/>
+                  <circle class="pop" cx="428.5" cy="258.6" r="2.6" style="animation-delay:0.98s"/>
+                  <circle class="pop" cx="459.1" cy="285.9" r="2.4" style="animation-delay:1.02s"/>
+                  <circle class="pop" cx="475.7" cy="295.7" r="2.9" style="animation-delay:1.06s"/>
+                  <circle class="pop" cx="497.7" cy="296.0" r="2.9" style="animation-delay:1.10s"/>
               </g>
-              <g class="pop" style="animation-delay:1.08s"><circle cx="404" cy="112" r="6.5" fill="var(--salmon)"/><circle cx="404" cy="112" r="2.1" fill="var(--paper-hi)" fill-opacity=".92"/><path d="M404 118V302" stroke="var(--salmon)" stroke-width="1.1" stroke-dasharray="2 5" opacity=".75"/></g>
-              <g class="svg-alpha" font-family="var(--mono)" font-size="13.5" fill="var(--salmon-deep)"><text x="58" y="86">&alpha; / 2</text><text x="514" y="86" text-anchor="end">&alpha; / 2</text><text x="414" y="104" fill="var(--ink)">x</text></g>
+              <g class="pop" style="animation-delay:1.36s"><circle cx="398.7" cy="205.8" r="6.5" fill="var(--salmon)"/><circle cx="398.7" cy="205.8" r="2.1" fill="var(--paper-hi)" fill-opacity=".92"/><path d="M398.7 211.8V302" stroke="var(--salmon)" stroke-width="1.1" stroke-dasharray="2 5" opacity=".75"/></g>
+              <g class="svg-alpha" font-family="var(--mono)" font-size="13.5" fill="var(--salmon-deep)"><text x="119.3" y="88" text-anchor="end">&alpha; / 2</text><text x="456.7" y="88">&alpha; / 2</text><text x="408.7" y="197.8" fill="var(--ink)">x</text></g>
               <g class="svg-note" font-family="var(--mono)" font-size="12" fill="var(--muted)" letter-spacing=".04em"><text x="40" y="358">COLONY MARKS &#8212; SAMPLE OBSERVATIONS</text><text x="540" y="358" text-anchor="end">DASHED &#8212; CRITICAL VALUES</text></g>
             </svg>
             </div>
@@ -221,21 +247,22 @@ println("97.5% quantile = " + q975.to_string())</code></pre>
         <figure class="fig fig--teaser">
           <div class="fig__head"><span><b>Figure 2</b> &mdash; Rejection tails</span><span>&alpha; = 0.05</span></div>
           <div class="fig__art">
-            <svg viewBox="0 0 360 190" role="img" aria-label="Normal density with coral hatched two-sided tails and dashed critical thresholds.">
+            <svg viewBox="0 0 360 190" role="img" aria-label="Standard normal density with small coral hatched two-sided rejection tails beyond the dashed 1.96 sigma critical values.">
               <defs>
-                <clipPath id="tails2-left"><rect x="22" y="20" width="42" height="140"/></clipPath>
-                <clipPath id="tails2-right"><rect x="296" y="20" width="42" height="140"/></clipPath>
-                <pattern id="hatch-tail2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--salmon)" stroke-width="1.4" opacity=".55"/></pattern>
+                <path id="tails2-area" d="M22.0 156 L22.0 154.5 L26.0 154.2 L29.9 153.7 L33.9 153.2 L37.8 152.6 L41.8 151.8 L45.7 150.9 L49.7 149.8 L53.6 148.6 L57.5 147.2 L61.5 145.5 L65.5 143.6 L69.4 141.5 L73.4 139.1 L77.3 136.3 L81.2 133.3 L85.2 129.9 L89.2 126.3 L93.1 122.2 L97.1 117.9 L101.0 113.2 L105.0 108.3 L108.9 103.1 L112.8 97.6 L116.8 91.9 L120.8 86.1 L124.7 80.1 L128.7 74.1 L132.6 68.2 L136.5 62.3 L140.5 56.6 L144.4 51.1 L148.4 46.0 L152.3 41.3 L156.3 37.0 L160.2 33.2 L164.2 30.1 L168.2 27.6 L172.1 25.8 L176.0 24.7 L180.0 24.3 L183.9 24.7 L187.9 25.8 L191.8 27.6 L195.8 30.1 L199.8 33.2 L203.7 37.0 L207.7 41.3 L211.6 46.0 L215.5 51.1 L219.5 56.6 L223.4 62.3 L227.4 68.2 L231.3 74.1 L235.3 80.1 L239.2 86.1 L243.2 91.9 L247.1 97.6 L251.1 103.1 L255.0 108.3 L259.0 113.2 L262.9 117.9 L266.9 122.2 L270.8 126.3 L274.8 129.9 L278.8 133.3 L282.7 136.3 L286.6 139.1 L290.6 141.5 L294.5 143.6 L298.5 145.5 L302.4 147.2 L306.4 148.6 L310.3 149.8 L314.3 150.9 L318.2 151.8 L322.2 152.6 L326.1 153.2 L330.1 153.7 L334.0 154.2 L338.0 154.5 L338.0 156 Z"/>
+                <clipPath id="tails2-left"><rect x="20" y="24" width="56.8" height="132"/></clipPath>
+                <clipPath id="tails2-right"><rect x="283.2" y="24" width="56.8" height="132"/></clipPath>
+                <pattern id="hatch-tail2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--salmon)" stroke-width="1.4" opacity=".6"/></pattern>
               </defs>
               <g stroke="var(--rule)" stroke-width="1" opacity=".65"><path d="M22 156H338M22 112H338M22 68H338"/><path d="M22 24V156"/></g>
               <path d="M22 156H338" stroke="var(--ink)" stroke-width="1.2"/>
-              <path d="M22 156 C78 156 98 34 180 34 C262 34 282 156 338 156 Z" fill="var(--tint-navy)"/>
-              <g clip-path="url(#tails2-left)"><path d="M22 156 C78 156 98 34 180 34 C262 34 282 156 338 156 Z" fill="var(--tint-salmon)"/><path d="M22 156 C78 156 98 34 180 34 C262 34 282 156 338 156 Z" fill="url(#hatch-tail2)"/></g>
-              <g clip-path="url(#tails2-right)"><path d="M22 156 C78 156 98 34 180 34 C262 34 282 156 338 156 Z" fill="var(--tint-salmon)"/><path d="M22 156 C78 156 98 34 180 34 C262 34 282 156 338 156 Z" fill="url(#hatch-tail2)"/></g>
-              <path d="M22 156 C78 156 98 34 180 34 C262 34 282 156 338 156" fill="none" stroke="var(--navy)" stroke-width="2.4"/>
-              <path d="M64 156V126M296 156V126" stroke="var(--salmon)" stroke-width="1.3" stroke-dasharray="3 4"/>
-              <g font-family="var(--mono)" font-size="11.5" fill="var(--muted)"><text x="22" y="176">&minus;3&sigma;</text><text x="180" y="176" text-anchor="middle">&mu;</text><text x="338" y="176" text-anchor="end">+3&sigma;</text></g>
-              <g font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--salmon-deep)"><text x="46" y="96">&minus;1.96</text><text x="314" y="96" text-anchor="end">+1.96</text></g>
+              <use href="#tails2-area" fill="var(--tint-navy)"/>
+              <g clip-path="url(#tails2-left)"><use href="#tails2-area" fill="var(--tint-salmon)"/><use href="#tails2-area" fill="url(#hatch-tail2)"/></g>
+              <g clip-path="url(#tails2-right)"><use href="#tails2-area" fill="var(--tint-salmon)"/><use href="#tails2-area" fill="url(#hatch-tail2)"/></g>
+              <path d="M22.0 154.5 L26.0 154.2 L29.9 153.7 L33.9 153.2 L37.8 152.6 L41.8 151.8 L45.7 150.9 L49.7 149.8 L53.6 148.6 L57.5 147.2 L61.5 145.5 L65.5 143.6 L69.4 141.5 L73.4 139.1 L77.3 136.3 L81.2 133.3 L85.2 129.9 L89.2 126.3 L93.1 122.2 L97.1 117.9 L101.0 113.2 L105.0 108.3 L108.9 103.1 L112.8 97.6 L116.8 91.9 L120.8 86.1 L124.7 80.1 L128.7 74.1 L132.6 68.2 L136.5 62.3 L140.5 56.6 L144.4 51.1 L148.4 46.0 L152.3 41.3 L156.3 37.0 L160.2 33.2 L164.2 30.1 L168.2 27.6 L172.1 25.8 L176.0 24.7 L180.0 24.3 L183.9 24.7 L187.9 25.8 L191.8 27.6 L195.8 30.1 L199.8 33.2 L203.7 37.0 L207.7 41.3 L211.6 46.0 L215.5 51.1 L219.5 56.6 L223.4 62.3 L227.4 68.2 L231.3 74.1 L235.3 80.1 L239.2 86.1 L243.2 91.9 L247.1 97.6 L251.1 103.1 L255.0 108.3 L259.0 113.2 L262.9 117.9 L266.9 122.2 L270.8 126.3 L274.8 129.9 L278.8 133.3 L282.7 136.3 L286.6 139.1 L290.6 141.5 L294.5 143.6 L298.5 145.5 L302.4 147.2 L306.4 148.6 L310.3 149.8 L314.3 150.9 L318.2 151.8 L322.2 152.6 L326.1 153.2 L330.1 153.7 L334.0 154.2 L338.0 154.5" fill="none" stroke="var(--navy)" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M76.8 156V128M283.2 156V128" stroke="var(--salmon)" stroke-width="1.3" stroke-dasharray="3 4"/>
+              <g font-family="var(--mono)" font-size="11.5" fill="var(--salmon-deep)" font-weight="600" text-anchor="middle"><text x="76.8" y="176">&minus;1.96</text><text x="283.2" y="176">+1.96</text></g>
+              <g font-family="var(--mono)" font-size="11.5" fill="var(--muted)" text-anchor="middle"><text x="180" y="176">&mu;</text></g>
             </svg>
           </div>
           <figcaption class="fig__cap"><b>Figure 2.</b> <span data-zh="双侧检验把显著性水平平分到两条拒绝尾；图版用它展示任意分布曲线与临界值的关系。">A two-sided test splits its significance level across two rejection tails; the plate draws any family together with its critical thresholds.</span></figcaption>
