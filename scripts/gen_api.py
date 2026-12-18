@@ -574,7 +574,7 @@ def render_item(item, docs):
         '<div class="api-item__sig">',
         f'<span class="api-item__kind">{kind_label}</span>',
         f"<code>{esc(sig)}</code>",
-        f'<a class="anchor" href="#{anchor}" aria-label="Link to {esc(sym)}">#</a>',
+        f'<a class="anchor" href="#{anchor}" aria-label="Permalink to {esc(sym)}" title="Permalink">&para;</a>',
         "</div>",
     ]
     if desc:
@@ -718,7 +718,7 @@ def page_intro(pkg_count, item_count, version):
           <div class="theme-grid" role="radiogroup" aria-label="Theme">
             <button class="opt" type="button" role="radio" aria-checked="true" data-theme-opt="system"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1"/><path d="M7 16.5h6M10 13.5v3M6 8h8"/></svg><span><span data-zh="跟随系统">Follow system</span><small data-zh="跟随系统明暗">Match OS preference</small></span></button>
             <button class="opt" type="button" role="radio" aria-checked="false" data-theme-opt="light"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3"/></svg><span><span data-zh="日间纸本">Light paper</span><small data-zh="暖色抽印纸">Warm offprint stock</small></span></button>
-            <button class="opt" type="button" role="radio" aria-checked="false" data-theme-opt="dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16.2 12.2A7.2 7.2 0 0 1 7.8 3.8a7.4 7.4 0 1 0 8.4 8.4z"/></svg><span><span data-zh="微缩胶片">Dark room</span><small data-zh="银盐底片阅读室">Microfilm reading room</small></span></button>
+            <button class="opt" type="button" role="radio" aria-checked="false" data-theme-opt="dark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16.2 12.2A7.2 7.2 0 0 1 7.8 3.8a7.4 7.4 0 1 0 8.4 8.4z"/></svg><span><span data-zh="微缩胶片">Dark room</span><small data-zh="银盐底片阅读室">Microfilm viewer</small></span></button>
             <button class="opt" type="button" role="radio" aria-checked="false" data-theme-opt="scheduled"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.5V10l3 2"/></svg><span><span data-zh="时段">Scheduled</span><small data-zh="07:00–19:00 日间">07:00–19:00 light</small></span></button>
           </div>
           <div class="tzblock"><label for="tz-input"><span data-zh="时区">Time zone</span><span data-zh="用于定时换主题">for scheduled theme</span></label><div class="tzcombo"><input id="tz-input" type="text" autocomplete="off" spellcheck="false" aria-label="IANA time zone" aria-controls="tz-list"></div><ul class="tzlist scroll" id="tz-list" role="listbox" aria-label="IANA time zones"></ul></div>
@@ -744,7 +744,8 @@ def page_intro(pkg_count, item_count, version):
         <div class="api-tools">
           <label class="api-search" for="api-search">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.2"/><path d="M12.5 12.5L17 17"/></svg>
-            <input id="api-search" type="search" placeholder="Filter symbols, signatures, descriptions&hellip;" data-zh-placeholder="筛选符号、签名或说明…" autocomplete="off" spellcheck="false" aria-label="Filter API entries">
+            <input id="api-search" type="search" placeholder="Filter symbols or phrases&hellip;" data-zh-placeholder="筛选符号或说明…" autocomplete="off" spellcheck="false" aria-label="Filter API entries">
+            <kbd class="api-kbd" aria-hidden="true">/</kbd>
           </label>
           <span class="api-count" id="api-count" data-zh="全部 {item_count} 条">All {item_count} entries</span>
         </div>
@@ -771,7 +772,7 @@ __PACKAGES__
 </main>
 <footer class="colophon">
   <div class="sheet colophon__grid">
-    <div class="colophon__brand"><img src="assets/logo.svg" alt="" width="56" height="38"><div><h3 style="margin-bottom:3px">moonstat</h3><p data-zh="概率分布、置信区间、假设检验、重抽样、广义线性模型与时间序列分析。">Probability distributions, confidence intervals, hypothesis tests, resampling, generalized linear models, and time series analysis.</p></div></div>
+    <div class="colophon__brand"><img src="assets/logo.svg" alt="" width="56" height="38"><div><h3 style="margin-bottom:3px">moonstat</h3><p data-zh="概率分布、置信区间、假设检验、重抽样、广义线性模型与时间序列分析。">Probability distributions, confidence intervals, hypothesis tests, resampling, generalized linear models, and time series analysis.</p><p class="colophon__type">Set in Source Serif 4 &amp; IBM Plex Mono.</p></div></div>
     <div><h3 data-zh="本卷">This issue</h3><ul><li><a href="./index.html#top">Overview</a></li><li><a href="./guide.html">Guide</a></li><li><a href="./api.html">Reference</a></li><li><a href="./lab.html">Figure lab</a></li></ul></div>
     <div><h3 data-zh="外部入口">Elsewhere</h3><ul><li><a href="https://github.com/moonbitstack/moonstat" target="_blank" rel="noopener">GitHub repository &nearr;</a></li><li><a href="https://mooncakes.io/docs/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io docs &nearr;</a></li><li><a href="https://mooncakes.io/skills/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io skill &nearr;</a></li><li><a href="./api.html#pkg-moonstat">Root facade</a></li></ul></div>
   </div>

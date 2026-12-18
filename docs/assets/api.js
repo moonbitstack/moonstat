@@ -41,18 +41,31 @@
       input.blur();
     }
   });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target;
+    const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea") return;
+    event.preventDefault();
+    input.focus();
+    input.select();
+  });
   document.addEventListener("moonstat:lang", applyFilter);
   applyFilter();
 
   const links = Array.from(document.querySelectorAll(".api-side a[data-pkg-link]"));
-  if (window.IntersectionObserver && pkgs.length) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const key = entry.target.id.replace("pkg-", "");
-        links.forEach((a) => a.classList.toggle("active", a.getAttribute("data-pkg-link") === key));
-      });
-    }, { rootMargin: "-18% 0px -72% 0px", threshold: 0 });
-    pkgs.forEach((pkg) => observer.observe(pkg));
+  if (links.length) {
+    const activate = (key) => {
+      links.forEach((a) => a.classList.toggle("active", a.getAttribute("data-pkg-link") === key));
+    };
+    activate(links[0].getAttribute("data-pkg-link"));
+    if (window.IntersectionObserver && pkgs.length) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) activate(entry.target.id.replace("pkg-", ""));
+        });
+      }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });
+      pkgs.forEach((pkg) => observer.observe(pkg));
+    }
   }
 })();

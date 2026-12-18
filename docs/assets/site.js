@@ -141,7 +141,8 @@
         area.remove();
       }
       const old = button.textContent;
-      button.textContent = ok ? "Copied" : "Select code";
+      const zh = currentLang === "zh";
+      button.textContent = ok ? (zh ? "已复制" : "Copied") : (zh ? "请选择代码" : "Select code");
       window.setTimeout(() => { button.textContent = old; }, 1400);
     });
   });
@@ -402,13 +403,16 @@
   const tocLinks = Array.from(document.querySelectorAll(".toc a[href^='#']"));
   if (tocLinks.length) {
     const targets = tocLinks.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+    const setActive = (id) => {
+      tocLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+    };
+    if (targets.length) setActive(targets[0].id);
     if (window.IntersectionObserver && targets.length) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          tocLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+          if (entry.isIntersecting) setActive(entry.target.id);
         });
-      }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });
+      }, { rootMargin: "-22% 0px -68% 0px", threshold: 0 });
       targets.forEach((t) => observer.observe(t));
     }
   }

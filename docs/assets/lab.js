@@ -28,9 +28,10 @@ const t = (en, zh) => (isZh() ? zh : en);
 const fmt = (value, digits = 4) => {
   if (typeof value !== "number" || !Number.isFinite(value)) return "—";
   const a = Math.abs(value);
-  if (a !== 0 && (a < 1e-4 || a >= 1e6)) return value.toExponential(2);
+  if (a !== 0 && (a < 1e-4 || a >= 1e6)) return value.toExponential(2).replace(/^-/, "\u2212");
   const fixed = value.toFixed(digits);
-  return fixed.indexOf(".") === -1 ? fixed : fixed.replace(/\.?0+$/, "");
+  const trimmed = fixed.indexOf(".") === -1 ? fixed : fixed.replace(/\.?0+$/, "");
+  return trimmed.replace(/^-/, "\u2212");
 };
 const fmtP = (p) => {
   if (typeof p !== "number" || !Number.isFinite(p)) return "—";
@@ -41,6 +42,32 @@ const fmtSigned = (value, digits = 4) => {
   if (typeof value !== "number" || !Number.isFinite(value)) return "—";
   const s = fmt(value, digits);
   return value > 0 ? "+" + s : s;
+};
+
+/* Choose clean tick positions covering [lo, hi]. */
+const niceAxis = (lo, hi, target, options) => {
+  const span = hi - lo;
+  if (!(span > 0)) return { min: lo, max: hi === lo ? lo + 1 : hi, step: 1, ticks: [lo] };
+  const raw = span / target;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw) + 1e-9));
+  const norm = raw / mag;
+  let nice = options[options.length - 1];
+  for (const option of options) {
+    if (norm <= option + 1e-9) { nice = option; break; }
+  }
+  const step = nice * mag;
+  const min = Math.floor(lo / step + 1e-9) * step;
+  const max = Math.ceil(hi / step - 1e-9) * step;
+  const ticks = [];
+  const count = Math.round((max - min) / step);
+  for (let i = 0; i <= count; i++) ticks.push(Number((min + i * step).toFixed(10)));
+  return { min, max, step, ticks };
+};
+
+const tickDigits = (step) => {
+  if (step >= 1) return 0;
+  const digits = step.toPrecision(12).replace(/^0\./, "").replace(/0+$/, "");
+  return Math.min(6, digits.length);
 };
 
 const el = (tag, attrs, parent) => {
@@ -168,13 +195,13 @@ const drawDistribution = (dist, request) => {
   for (let i = 0; i <= 4; i++) {
     const gy = m.t + (ph * i) / 4;
     el("line", { x1: m.l, y1: gy, x2: m.l + pw, y2: gy, class: "gridline" }, svg);
-    const lab = el("text", { x: m.l - 8, y: gy + 3.5, "text-anchor": "end", class: "tick" }, svg);
+    const lab = el("text", { x: m.l - 8, y: gy + 3.5, "text-anchor": "end", class: "tick-num" }, svg);
     lab.textContent = fmt(ymax * (1 - i / 4), 2);
   }
   for (let i = 0; i <= 5; i++) {
     const gx = m.l + (pw * i) / 5;
     el("line", { x1: gx, y1: m.t, x2: gx, y2: m.t + ph, class: "gridline" }, svg);
-    const lab = el("text", { x: gx, y: m.t + ph + 20, "text-anchor": "middle", class: "tick" }, svg);
+    const lab = el("text", { x: gx, y: m.t + ph + 20, "text-anchor": "middle", class: "tick-num" }, svg);
     lab.textContent = fmt(xmin + ((xmax - xmin) * i) / 5, Math.abs(xmax - xmin) > 20 ? 0 : 2);
   }
   el("line", { x1: m.l, y1: m.t + ph, x2: m.l + pw, y2: m.t + ph, class: "axis" }, svg);
@@ -191,8 +218,8 @@ const drawDistribution = (dist, request) => {
   let peak = 0;
   ys.forEach((v, i) => { if (v > ys[peak]) peak = i; });
   el("circle", { cx: x(xs[peak]), cy: y(ys[peak]), r: 3.2, class: "pt" }, svg);
-  const peakLabel = el("text", { x: Math.min(x(xs[peak]) + 12, W - 90), y: Math.max(y(ys[peak]) - 8, 14), class: "tick" }, svg);
-  peakLabel.textContent = "x = " + fmt(xs[peak], 2) + "  f = " + fmt(ys[peak], 3);
+  const peakLabel = el("text", { x: Math.min(x(xs[peak]) + 13, W - 96), y: Math.max(y(ys[peak]) - 9, 14), class: "tick-strong" }, svg);
+  peakLabel.textContent = "x = " + fmt(xs[peak], 2) + "  ·  f = " + fmt(ys[peak], 3);
   const axisLabel = el("text", { x: W - m.r, y: H - 10, "text-anchor": "end", class: "tick" }, svg);
   const paramText = FAMILIES[state.family].params.map((p) => p.label + " = " + fmt(Number(p.key === "p1" ? request.p1 : request.p2), 3)).join(", ");
   axisLabel.textContent = "x  ·  " + FAMILIES[state.family].label + "(" + paramText + ")";
@@ -205,7 +232,7 @@ const drawDistribution = (dist, request) => {
 const drawIntervals = (data) => {
   const svg = $("chart-ci");
   svg.innerHTML = "";
-  const W = 340, H = 190;
+  const W = 340, H = 196;
   const rows = [];
   if (data.ci.mean_a && data.ci.mean_a.ok) {
     rows.push({ label: t("Mean A", "A 均值"), ...data.ci.mean_a, color: "navy" });
@@ -218,36 +245,47 @@ const drawIntervals = (data) => {
     msg.textContent = t("Intervals unavailable", "区间不可用");
     return;
   }
-  const m = { l: 72, r: 12, t: 10, b: 34 };
-  const pw = W - m.l - m.r;
+  const m = { l: 14, r: 12, t: 8, b: 34 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
   let lo = Math.min(...rows.map((r) => r.lower), 0);
   let hi = Math.max(...rows.map((r) => r.upper), 0);
   if (lo === hi) { lo -= 1; hi += 1; }
-  const pad = (hi - lo) * 0.12;
+  const pad = (hi - lo) * 0.1;
   lo -= pad; hi += pad;
-  const x = (v) => m.l + ((v - lo) / (hi - lo)) * pw;
-  const rowH = (H - m.t - m.b) / rows.length;
-  for (let i = 0; i <= 3; i++) {
-    const gx = m.l + (pw * i) / 3;
-    el("line", { x1: gx, y1: m.t, x2: gx, y2: H - m.b, class: "gridline" }, svg);
-    const lab = el("text", { x: gx, y: H - m.b + 18, "text-anchor": "middle", class: "tick" }, svg);
-    lab.textContent = fmt(lo + ((hi - lo) * i) / 3, 2);
+  const axis = niceAxis(lo, hi, 3, [1, 2, 2.5, 5, 10]);
+  const x = (v) => m.l + ((v - axis.min) / (axis.max - axis.min)) * pw;
+  axis.ticks.forEach((tick) => {
+    const gx = x(tick);
+    el("line", { x1: gx, y1: m.t, x2: gx, y2: m.t + ph, class: "gridline" }, svg);
+    const lab = el("text", { x: gx, y: m.t + ph + 19, "text-anchor": "middle", class: "tick-num" }, svg);
+    lab.textContent = fmt(tick, tickDigits(axis.step));
+  });
+  if (axis.min < 0 && axis.max > 0) {
+    el("line", { x1: x(0), y1: m.t, x2: x(0), y2: m.t + ph, class: "zero" }, svg);
   }
-  if (lo < 0 && hi > 0) {
-    el("line", { x1: x(0), y1: m.t, x2: x(0), y2: H - m.b, class: "zero" }, svg);
-  }
-  el("line", { x1: m.l, y1: H - m.b, x2: m.l + pw, y2: H - m.b, class: "axis" }, svg);
+  el("line", { x1: m.l, y1: m.t + ph, x2: m.l + pw, y2: m.t + ph, class: "axis" }, svg);
+  const rowH = ph / rows.length;
   rows.forEach((row, index) => {
-    const cy = m.t + rowH * (index + 0.55);
-    const label = el("text", { x: m.l - 8, y: cy + 3.5, "text-anchor": "end", class: "tick" }, svg);
+    const top = m.t + rowH * index;
+    const cy = top + rowH * 0.68;
+    const label = el("text", { x: m.l, y: top + 15, class: "tick-strong" }, svg);
     label.textContent = row.label;
-    const stroke = row.color === "salmon" ? "var(--salmon)" : "var(--cyan-deep)";
+    const value = el("text", { x: W - m.r, y: top + 15, "text-anchor": "end", class: "tick-strong" }, svg);
+    const ciDigits = (v) => (Math.abs(v) >= 100 ? 1 : 3);
+    value.textContent = fmt(row.estimate, ciDigits(row.estimate)) + "  [" + fmt(row.lower, ciDigits(row.lower)) + ", " + fmt(row.upper, ciDigits(row.upper)) + "]";
+    const salmon = row.color === "salmon";
+    el("rect", {
+      x: x(row.lower),
+      y: cy - 6,
+      width: Math.max(1.5, x(row.upper) - x(row.lower)),
+      height: 12,
+      class: salmon ? "ci-band ci-band--salmon" : "ci-band",
+    }, svg);
+    const stroke = salmon ? "var(--salmon)" : "var(--cyan-deep)";
     el("line", { x1: x(row.lower), y1: cy, x2: x(row.upper), y2: cy, class: "ci-line", stroke }, svg);
-    el("line", { x1: x(row.lower), y1: cy - 7, x2: x(row.lower), y2: cy + 7, class: "ci-cap", stroke }, svg);
-    el("line", { x1: x(row.upper), y1: cy - 7, x2: x(row.upper), y2: cy + 7, class: "ci-cap", stroke }, svg);
-    el("circle", { cx: x(row.estimate), cy, r: 3.4, class: "ci-dot", fill: row.color === "salmon" ? "var(--salmon)" : "var(--navy)" }, svg);
-    const value = el("text", { x: W - m.r, y: cy - 12, class: "tick", "text-anchor": "end" }, svg);
-    value.textContent = fmt(row.estimate, 3) + " [" + fmt(row.lower, 3) + ", " + fmt(row.upper, 3) + "]";
+    el("line", { x1: x(row.lower), y1: cy - 8, x2: x(row.lower), y2: cy + 8, class: "ci-cap", stroke }, svg);
+    el("line", { x1: x(row.upper), y1: cy - 8, x2: x(row.upper), y2: cy + 8, class: "ci-cap", stroke }, svg);
+    el("circle", { cx: x(row.estimate), cy, r: 4, class: "ci-dot", fill: salmon ? "var(--salmon)" : "var(--navy)" }, svg);
   });
 };
 
@@ -299,9 +337,7 @@ const renderTests = (data) => {
     const statCell = htmlEl("td", { class: "num" }, tr);
     statCell.textContent = fmt(test.stat, 3);
     if (test.df !== null && test.df !== undefined) {
-      const small = htmlEl("span", { class: "small", text: "df " + fmt(test.df, 2) }, statCell);
-      small.style.display = "block";
-      small.style.fontSize = "9px";
+      htmlEl("span", { class: "mini-sub", text: "df " + fmt(test.df, 2) }, statCell);
     }
     htmlEl("td", { class: "num", text: fmtP(test.p_value) }, tr);
     htmlEl("td", { class: "num", text: test.effect === null || test.effect === undefined ? "—" : fmt(test.effect, 3) }, tr);
@@ -330,28 +366,30 @@ const drawGlm = (data) => {
   const xs = glm.x;
   const obs = xs.map((x, i) => glm.fitted[i] + glm.residuals[i]);
   const fitted = glm.fitted;
-  const m = { l: 56, r: 22, t: 22, b: 42 };
+  const m = { l: 56, r: 24, t: 22, b: 44 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
   let xmin = Math.min(...xs), xmax = Math.max(...xs);
   let ymin = Math.min(...obs, ...fitted), ymax = Math.max(...obs, ...fitted);
   if (xmin === xmax) { xmin -= 1; xmax += 1; }
   if (ymin === ymax) { ymin -= 1; ymax += 1; }
   const xpad = (xmax - xmin) * 0.06, ypad = (ymax - ymin) * 0.14;
-  xmin -= xpad; xmax += xpad; ymin -= ypad; ymax += ypad;
-  const x = (v) => m.l + ((v - xmin) / (xmax - xmin)) * pw;
-  const y = (v) => m.t + ph - ((v - ymin) / (ymax - ymin)) * ph;
-  for (let i = 0; i <= 4; i++) {
-    const gy = m.t + (ph * i) / 4;
+  const yAxis = niceAxis(ymin - ypad, ymax + ypad, 5, [1, 2, 2.5, 5, 10]);
+  const xAxis = niceAxis(xmin - xpad, xmax + xpad, 8, [1, 2, 5, 10]);
+  const x = (v) => m.l + ((v - xAxis.min) / (xAxis.max - xAxis.min)) * pw;
+  const y = (v) => m.t + ph - ((v - yAxis.min) / (yAxis.max - yAxis.min)) * ph;
+  const yDigits = tickDigits(yAxis.step);
+  yAxis.ticks.forEach((tick) => {
+    const gy = y(tick);
     el("line", { x1: m.l, y1: gy, x2: m.l + pw, y2: gy, class: "gridline" }, svg);
-    const lab = el("text", { x: m.l - 8, y: gy + 3.5, "text-anchor": "end", class: "tick" }, svg);
-    lab.textContent = fmt(ymax - ((ymax - ymin) * i) / 4, 2);
-  }
-  for (let i = 0; i <= 5; i++) {
-    const gx = m.l + (pw * i) / 5;
+    const lab = el("text", { x: m.l - 8, y: gy + 3.5, "text-anchor": "end", class: "tick-num" }, svg);
+    lab.textContent = fmt(tick, yDigits);
+  });
+  xAxis.ticks.forEach((tick) => {
+    const gx = x(tick);
     el("line", { x1: gx, y1: m.t, x2: gx, y2: m.t + ph, class: "gridline" }, svg);
-    const lab = el("text", { x: gx, y: m.t + ph + 18, "text-anchor": "middle", class: "tick" }, svg);
-    lab.textContent = fmt(xmin + ((xmax - xmin) * i) / 5, 0);
-  }
+    const lab = el("text", { x: gx, y: m.t + ph + 19, "text-anchor": "middle", class: "tick-num" }, svg);
+    lab.textContent = fmt(tick, 0);
+  });
   el("line", { x1: m.l, y1: m.t + ph, x2: m.l + pw, y2: m.t + ph, class: "axis" }, svg);
   el("line", { x1: m.l, y1: m.t, x2: m.l, y2: m.t + ph, class: "axis" }, svg);
   xs.forEach((v, i) => {
@@ -363,9 +401,9 @@ const drawGlm = (data) => {
   });
   el("path", { d: line, class: "fit-line" }, svg);
   xs.forEach((v, i) => {
-    el("circle", { cx: x(v), cy: y(obs[i]), r: 3.4, class: "pt" }, svg);
+    el("circle", { cx: x(v), cy: y(obs[i]), r: 3.6, class: "pt" }, svg);
   });
-  const axisNote = el("text", { x: W - m.r, y: H - 10, "text-anchor": "end", class: "tick" }, svg);
+  const axisNote = el("text", { x: W - m.r, y: H - 9, "text-anchor": "end", class: "tick" }, svg);
   axisNote.textContent = t("y = Specimen A  ·  x = row index 1…n", "y = 样本 A  ·  x = 行号 1…n");
   $("panel-d-meta").textContent = "R² = " + fmt(glm.r2, 3) + " · adj " + fmt(glm.r2_adj, 3);
 
@@ -407,6 +445,11 @@ const renderAll = (data, request) => {
   if (raw) raw.textContent = JSON.stringify(data, null, 2);
 };
 
+const readyStatus = (data) => {
+  const points = data && data.dist && data.dist.xs ? data.dist.xs.length : 0;
+  return t("Live engine · ", "实时引擎 · ") + String(points) + t(" curve points", " 个曲线采样点");
+};
+
 const execute = () => {
   if (!state.engine) return;
   const built = buildRequest();
@@ -426,7 +469,7 @@ const execute = () => {
     state.lastData = data;
     state.lastRequest = built.request;
     renderAll(data, built.request);
-    setStatus("ready", t("Computed live by the compiled MoonBit engine · ", "由编译后的 MoonBit 引擎实时计算 · ") + String(data.dist && data.dist.xs ? data.dist.xs.length : 0) + t(" curve points", " 个曲线采样点"));
+    setStatus("ready", readyStatus(data));
   } catch (err) {
     setStatus("error", t("Engine call failed: ", "引擎调用失败：") + (err && err.message ? err.message : String(err)));
   }
@@ -449,8 +492,8 @@ const initLab = async () => {
   });
   document.addEventListener("moonstat:lang", () => {
     if (state.lastData) renderAll(state.lastData, state.lastRequest);
-    if (state.engine) {
-      setStatus("ready", t("Computed live by the compiled MoonBit engine · ", "由编译后的 MoonBit 引擎实时计算 · ") + String(state.lastData && state.lastData.dist && state.lastData.dist.xs ? state.lastData.dist.xs.length : 0) + t(" curve points", " 个曲线采样点"));
+    if (state.engine && state.lastData) {
+      setStatus("ready", readyStatus(state.lastData));
     }
   });
   setStatus("loading", t("Loading compiled engine…", "正在加载编译引擎…"));
