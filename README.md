@@ -169,6 +169,10 @@ the trait. No registry or central table needs editing.
 intervals, Bonferroni-adjusted alpha, bootstrap sample counts, and degrees of
 freedom. They state the contract in a form suitable for formal proof tools.
 
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants.
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
