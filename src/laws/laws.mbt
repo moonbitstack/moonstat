@@ -56,3 +56,50 @@ pub fn bootstrap_sample_count_bounded(
     n_boot
   }
 }
+
+///|
+pub fn confusion_total_conserved(
+  tp : Int32,
+  fp : Int32,
+  fn_ : Int32,
+  tn : Int32,
+) -> Int32 where {
+  proof_require: tp >= 0 &&
+  fp >= 0 &&
+  fn_ >= 0 &&
+  tn >= 0 &&
+  tp <= 100000 &&
+  fp <= 100000 &&
+  fn_ <= 100000 &&
+  tn <= 100000,
+  proof_ensure: total => total >= 0 && total == tp + fp + fn_ + tn,
+} {
+  tp + fp + fn_ + tn
+}
+
+///|
+pub fn iqm_trim_bounds(
+  n : Int32,
+) -> Int32 where {
+  proof_require: n >= 4 && n <= 1000000,
+  proof_ensure: kept => kept >= 2 && kept <= n,
+} {
+  let trim = n / 4
+  n - 2 * trim
+}
+
+///|
+pub fn survival_at_risk_monotone(
+  n_at_risk : Int32,
+  n_events : Int32,
+) -> Int32 where {
+  proof_require: n_at_risk >= 1 &&
+  n_events >= 0 &&
+  n_events <= n_at_risk &&
+  n_at_risk <= 1000000,
+  proof_ensure: rem => {
+    rem >= 0 && rem <= n_at_risk && rem + n_events == n_at_risk
+  },
+} {
+  n_at_risk - n_events
+}

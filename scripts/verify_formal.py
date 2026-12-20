@@ -84,6 +84,24 @@ def run_z3_proofs() -> None:
 
     prove_z3("Pooled variance convex combination bounds", pooled_var_bounds)
 
+    # 5. Binary Brier score is always in [0, 1]
+    def brier_bounds(s: z3.Solver) -> None:
+        y, p = z3.Reals("y p")
+        s.add(z3.Or(y == 0, y == 1), p >= 0, p <= 1)
+        b = (p - y) * (p - y)
+        s.add(z3.Or(b < 0, b > 1))
+
+    prove_z3("Brier score bounded in [0, 1]", brier_bounds)
+
+    # 6. Kaplan-Meier step survival remains monotone non-increasing in [0, 1]
+    def km_step_bounds(s: z3.Solver) -> None:
+        s_prev, d, r = z3.Reals("s_prev d r")
+        s.add(s_prev >= 0, s_prev <= 1, r >= 1, d >= 0, d <= r)
+        s_next = s_prev * (1 - d / r)
+        s.add(z3.Or(s_next < 0, s_next > s_prev, s_next > 1))
+
+    prove_z3("Kaplan-Meier step survival monotone in [0, 1]", km_step_bounds)
+
 
 def run_sympy_proofs() -> None:
     mu = sp.Symbol("mu", positive=True)
@@ -114,6 +132,17 @@ def run_sympy_proofs() -> None:
     prove_sympy("Exponential CDF(PPF(q)) == q", (1 - sp.exp(-rate * exp_ppf)) - q_unit)
     wb_ppf = scale * (-sp.log(1 - q_unit)) ** (1 / k)
     prove_sympy("Weibull CDF(PPF(q)) == q", (1 - sp.exp(-(wb_ppf / scale) ** k)) - q_unit)
+
+    # PowerLink derivative d/dmu mu^p == p * mu^(p - 1)
+    pwr = sp.Symbol("pwr", real=True)
+    prove_sympy("d/dmu PowerLink(mu) == p * mu^(p - 1)", sp.diff(mu ** pwr, mu) - pwr * mu ** (pwr - 1))
+
+    # Jensen-Shannon divergence symmetry JS(p, q) == JS(q, p)
+    pa, qa = sp.symbols("pa qa", positive=True)
+    m = (pa + qa) / 2
+    js_pq = (pa * sp.log(pa / m) + qa * sp.log(qa / m)) / 2
+    js_qp = (qa * sp.log(qa / m) + pa * sp.log(pa / m)) / 2
+    prove_sympy("Jensen-Shannon divergence symmetry", js_pq - js_qp)
 
 
 def main() -> int:

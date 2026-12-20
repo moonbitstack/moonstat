@@ -1,0 +1,97 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonstat/metrics"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonstat/spec",
+  "moonbitstack/moonvec",
+}
+
+// Values
+pub fn accuracy(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
+
+pub fn brier_score(ArrayView[Int32], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn cohen_kappa(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
+
+pub fn concordance_index(ArrayView[Double], ArrayView[Bool], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn confusion_matrix(ArrayView[Int32], ArrayView[Int32]) -> ConfusionMatrix raise @spec.Refused
+
+pub fn ece(ArrayView[Int32], ArrayView[Double], n_bins? : Int32) -> Double raise @spec.Refused
+
+pub fn f1_score(ArrayView[Int32], ArrayView[Int32], average? : AverageKind, pos_label? : Int32) -> Double raise @spec.Refused
+
+pub fn hits_at_k(ArrayView[Int32], k? : Int32) -> Double raise @spec.Refused
+
+pub fn huber_loss(ArrayView[Double], ArrayView[Double], delta? : Double) -> Double raise @spec.Refused
+
+pub fn iqm(ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn iqm_bootstrap_ci(Array[Array[Double]], level? : Double, n_boot? : Int32, seed? : UInt64) -> IqmResult raise @spec.Refused
+
+pub fn log_loss(ArrayView[Int32], Array[Array[Double]], eps? : Double) -> Double raise @spec.Refused
+
+pub fn mae(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn map_at_k(Array[Array[Double]], Array[Array[Double]], k? : Int32) -> Double raise @spec.Refused
+
+pub fn mape(ArrayView[Double], ArrayView[Double], eps? : Double) -> Double raise @spec.Refused
+
+pub fn mcc(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
+
+pub fn mrr(Array[Array[Double]], Array[Array[Double]]) -> Double raise @spec.Refused
+
+pub fn mse(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn mse_nd(@moonvec.NDArray, @moonvec.NDArray) -> Double raise @spec.Refused
+
+pub fn ndcg_at_k(ArrayView[Double], ArrayView[Double], k? : Int32, exp_gain? : Bool) -> Double raise @spec.Refused
+
+pub fn pinball_loss(ArrayView[Double], ArrayView[Double], quantile? : Double) -> Double raise @spec.Refused
+
+pub fn pr_auc(ArrayView[Int32], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn precision(ArrayView[Int32], ArrayView[Int32], average? : AverageKind, pos_label? : Int32) -> Double raise @spec.Refused
+
+pub fn r2_nd(@moonvec.NDArray, @moonvec.NDArray) -> Double raise @spec.Refused
+
+pub fn r2_score(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn recall(ArrayView[Int32], ArrayView[Int32], average? : AverageKind, pos_label? : Int32) -> Double raise @spec.Refused
+
+pub fn rmse(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn roc_auc_binary(ArrayView[Int32], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn roc_auc_multiclass(ArrayView[Int32], Array[Array[Double]], ovr? : Bool) -> Double raise @spec.Refused
+
+pub fn top_k_accuracy(ArrayView[Int32], Array[Array[Double]], k? : Int32) -> Double raise @spec.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AverageKind {
+  Binary
+  Macro
+  Micro
+  Weighted
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ConfusionMatrix {
+  labels : Array[Int32]
+  counts : Array[Array[Int32]]
+  total : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IqmResult {
+  iqm : Double
+  ci : @spec.ConfInt
+}
+
+// Type aliases
+
+// Traits

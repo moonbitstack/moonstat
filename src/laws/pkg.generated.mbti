@@ -8,7 +8,13 @@ pub fn bootstrap_sample_count_bounded(Int32, Int32) -> Int32
 
 pub fn confidence_interval_ordered(Int32, Int32) -> Bool
 
+pub fn confusion_total_conserved(Int32, Int32, Int32, Int32) -> Int32
+
 pub fn degrees_of_freedom_positive(Int32, Int32) -> Int32
+
+pub fn iqm_trim_bounds(Int32) -> Int32
+
+pub fn survival_at_risk_monotone(Int32, Int32) -> Int32
 
 // Errors
 

@@ -8,9 +8,17 @@ import {
 }
 
 // Values
+pub fn fit_cox_ph(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -> CoxPhFit raise @spec.Refused
+
 pub fn fit_glm(Array[Array[Double]], ArrayView[Double], &@spec.Family, &@spec.Link, max_iter? : Int32, tol? : Double) -> GlmFit raise @spec.Refused
 
+pub fn fit_weibull_aft(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -> WeibullAftFit raise @spec.Refused
+
 pub fn glm_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], &@spec.Family, &@spec.Link, add_intercept? : Bool) -> GlmFit raise @spec.Refused
+
+pub fn kaplan_meier(ArrayView[Double], ArrayView[Bool]) -> KaplanMeierFit raise @spec.Refused
+
+pub fn nelson_aalen(ArrayView[Double], ArrayView[Bool]) -> NelsonAalenFit raise @spec.Refused
 
 pub fn ols(Array[Array[Double]], ArrayView[Double], cov_type? : CovType) -> LinearFit raise @spec.Refused
 
@@ -33,6 +41,19 @@ pub(all) enum CovType {
   HC1
   HC3
 }
+
+#derive(Eq, @debug.Debug)
+pub struct CoxPhFit {
+  params : Array[Double]
+  se : Array[Double]
+  z_stats : Array[Double]
+  p_values : Array[Double]
+  log_lik : Double
+  concordance : Double
+  converged : Bool
+  iters : Int32
+}
+pub fn CoxPhFit::predict_risk(Self, Array[Array[Double]]) -> Array[Double] raise @spec.Refused
 
 pub(all) struct GammaFamily {
 }
@@ -69,6 +90,17 @@ pub fn InverseLink::new() -> Self
 pub impl @spec.Link for InverseLink
 
 #derive(Eq, @debug.Debug)
+pub struct KaplanMeierFit {
+  times : Array[Double]
+  survival : Array[Double]
+  se : Array[Double]
+  n_at_risk : Array[Int32]
+  n_events : Array[Int32]
+}
+pub fn KaplanMeierFit::median_survival(Self) -> Double?
+pub fn KaplanMeierFit::survival_at(Self, Double) -> Double
+
+#derive(Eq, @debug.Debug)
 pub struct LinearFit {
   params : Array[Double]
   se : Array[Double]
@@ -94,15 +126,43 @@ pub(all) struct LogitLink {
 pub fn LogitLink::new() -> Self
 pub impl @spec.Link for LogitLink
 
+#derive(Eq, @debug.Debug)
+pub struct NelsonAalenFit {
+  times : Array[Double]
+  cum_hazard : Array[Double]
+  se : Array[Double]
+}
+
 pub(all) struct PoissonFamily {
 }
 pub fn PoissonFamily::new() -> Self
 pub impl @spec.Family for PoissonFamily
 
+pub(all) struct PowerLink {
+  power : Double
+}
+pub fn PowerLink::new(Double) -> Self raise @spec.Refused
+pub impl @spec.Link for PowerLink
+
 pub(all) struct ProbitLink {
 }
 pub fn ProbitLink::new() -> Self
 pub impl @spec.Link for ProbitLink
+
+pub(all) struct TweedieFamily {
+  var_power : Double
+}
+pub fn TweedieFamily::new(var_power? : Double) -> Self raise @spec.Refused
+pub impl @spec.Family for TweedieFamily
+
+#derive(Eq, @debug.Debug)
+pub struct WeibullAftFit {
+  params : Array[Double]
+  scale : Double
+  log_lik : Double
+  converged : Bool
+  iters : Int32
+}
 
 // Type aliases
 

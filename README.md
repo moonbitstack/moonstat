@@ -66,6 +66,7 @@ test {
 | `moonbitstack/moonstat/resample` | Percentile, basic and BCa bootstrap intervals; jackknife; permutation tests |
 | `moonbitstack/moonstat/glm` | OLS and WLS with classical or HC0/HC1/HC3 covariance; IRLS generalized linear models; `DataFrame` adapters |
 | `moonbitstack/moonstat/ts` | ACF/PACF, Ljung-Box, differencing, seasonal decomposition, exponential smoothing, AR/ARIMA, ADF test |
+| `moonbitstack/moonstat/metrics` | Regression (`mse`, `rmse`, `mae`, `mape`, `huber_loss`, `pinball_loss`, `r2_score`), classification (`confusion_matrix`, `precision`/`recall`/`f1_score`, `roc_auc_binary`/`multiclass`, `pr_auc`, `log_loss`, `brier_score`, `ece`, `mcc`, `cohen_kappa`, `top_k_accuracy`), ranking (`ndcg_at_k`, `map_at_k`, `mrr`, `hits_at_k`), survival (`concordance_index`), and RL/benchmark `iqm_bootstrap_ci` |
 | `moonbitstack/moonstat/laws` | Executable specification laws for proof-oriented checking |
 
 ## Distributions
@@ -138,8 +139,24 @@ test {
 statistics, p-values, fitted values, residuals, R-squared, AIC, and BIC.
 `fit_glm` runs IRLS for any `Family` and `Link` pair:
 
-- Families: `Gaussian`, `BinomialFamily`, `PoissonFamily`, `GammaFamily`
-- Links: `IdentityLink`, `LogLink`, `LogitLink`, `ProbitLink`, `InverseLink`
+- Families: `Gaussian`, `BinomialFamily`, `PoissonFamily`, `GammaFamily`, `TweedieFamily`
+- Links: `IdentityLink`, `LogLink`, `LogitLink`, `ProbitLink`, `InverseLink`, `PowerLink`
+
+Survival analysis provides `kaplan_meier`, `nelson_aalen`, `fit_cox_ph`, and `fit_weibull_aft`. Drift and two-sample survival tests provide `log_rank_test`, `psi`, and `js_divergence`.
+
+```moonbit
+test {
+  let yt : Array[Double] = [3.0, -0.5, 2.0, 7.0]
+  let yp : Array[Double] = [2.5, 0.0, 2.0, 8.0]
+  assert_true((@moonstat.mse(yt[:], yp[:]) - 0.375).abs() < 1.0e-12)
+
+  let km = @moonstat.kaplan_meier([1.0, 2.0, 3.0, 4.0][:], [true, false, true, true][:])
+  assert_eq(km.median_survival(), Some(3.0))
+
+  let js = @moonstat.js_divergence([0.2, 0.3, 0.5][:], [0.1, 0.4, 0.5][:])
+  assert_true(js >= 0.0 && js <= 1.0)
+}
+```
 
 `ols_df` and `glm_df` consume a `@moondata.DataFrame` column selection directly.
 `LinearFit::predict` and `GlmFit::predict` score new design rows, and

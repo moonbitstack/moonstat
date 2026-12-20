@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 PAGES = ["index.html", "guide.html", "api.html", "lab.html"]
-PACKAGES = ["moonstat", "spec", "dist", "infer", "hyp", "resample", "glm", "ts", "laws"]
+PACKAGES = ["moonstat", "spec", "dist", "infer", "hyp", "resample", "glm", "ts", "metrics", "laws"]
 
 problems = []
 
@@ -197,7 +197,7 @@ def check_generated_markers():
     version = re.search(r'^version\s*=\s*"([^"]+)"', mod, re.M).group(1)
     expected = {
         "version": version,
-        "packages": "9",
+        "packages": str(len(PACKAGES)),
         "continuous": "12",
         "discrete": "6",
     }
@@ -280,7 +280,7 @@ def main():
         for item in problems:
             print(" - " + item)
         return 1
-    print(f"site checks passed: {len(PAGES)} pages, 9 packages, API completeness verified")
+    print(f"site checks passed: {len(PAGES)} pages, {len(PACKAGES)} packages, API completeness verified")
     return 0
 
 

@@ -19,6 +19,8 @@ pub fn f_test_var(ArrayView[Double], ArrayView[Double], alternative? : @spec.Alt
 
 pub fn jarque_bera(ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
 
+pub fn js_divergence(ArrayView[Double], ArrayView[Double], base? : Double) -> Double raise @spec.Refused
+
 pub fn kendall_tau(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
 
 pub fn kruskal_wallis(Array[Array[Double]]) -> @spec.TestResult raise @spec.Refused
@@ -27,9 +29,13 @@ pub fn ks_1samp(ArrayView[Double], &@spec.ContinuousDist) -> @spec.TestResult ra
 
 pub fn ks_2samp(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
 
+pub fn log_rank_test(ArrayView[Double], ArrayView[Bool], ArrayView[Double], ArrayView[Bool]) -> @spec.TestResult raise @spec.Refused
+
 pub fn mann_whitney_u(ArrayView[Double], ArrayView[Double], alternative? : @spec.Alternative, use_continuity? : Bool) -> @spec.TestResult raise @spec.Refused
 
 pub fn pearson_r(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn psi(ArrayView[Double], ArrayView[Double], bins? : Int32, eps? : Double) -> Double raise @spec.Refused
 
 pub fn spearman_rho(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
 

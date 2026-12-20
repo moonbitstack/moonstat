@@ -16,7 +16,7 @@
 <body>
 <a class="skip" href="#api-main">Skip to the reference</a>
 <header class="masthead">
-  <div class="masthead__meta"><div class="sheet masthead__strip"><span class="journal-name">Journal of Statistical Inference</span><span class="journal-meta">Vol. 0.1 &middot; Software Article &middot; moonstat <!--gen:version-->0.1.2<!--/gen--></span></div></div>
+  <div class="masthead__meta"><div class="sheet masthead__strip"><span class="journal-name">Journal of Statistical Inference</span><span class="journal-meta">Vol. 0.1 &middot; Software Article &middot; moonstat <!--gen:version-->0.2.0<!--/gen--></span></div></div>
   <div class="masthead__bar"><div class="sheet masthead__inner">
     <a class="brand" href="./index.html" aria-label="moonstat overview"><img src="assets/logo.svg" alt="" width="48" height="32"><span class="brand__text"><span class="brand__word">moonstat</span><span class="brand__sub">statistical inference &middot; moonbit</span></span></a>
     <nav class="mainnav" aria-label="Primary">
@@ -58,7 +58,7 @@
       <div class="pagehead__side">
         <div class="abstract">
           <div class="abstract__label"><span>Index card</span><span>API reference</span></div>
-          <p data-zh="本页共收录 426 条公开声明，分布于 9 个包。左侧按包索引导航；在检索框输入函数名、类型名或说明文字可即时筛选。" data-en="This page indexes 426 public declarations across 9 packages. Use the package rail on the left and type a symbol or phrase into the search field to filter entries immediately.">This page indexes 426 public declarations across 9 packages. Use the package rail on the left and type a symbol or phrase into the search field to filter entries immediately.</p>
+          <p data-zh="本页共收录 528 条公开声明，分布于 10 个包。左侧按包索引导航；在检索框输入函数名、类型名或说明文字可即时筛选。" data-en="This page indexes 528 public declarations across 10 packages. Use the package rail on the left and type a symbol or phrase into the search field to filter entries immediately.">This page indexes 528 public declarations across 10 packages. Use the package rail on the left and type a symbol or phrase into the search field to filter entries immediately.</p>
         </div>
         <div class="api-tools">
           <label class="api-search" for="api-search">
@@ -66,7 +66,7 @@
             <input id="api-search" type="search" placeholder="Filter symbols or phrases&hellip;" data-zh-placeholder="筛选符号或说明…" autocomplete="off" spellcheck="false" aria-label="Filter API entries">
             <kbd class="api-kbd" aria-hidden="true">/</kbd>
           </label>
-          <span class="api-count" id="api-count" data-zh="全部 426 条">All 426 entries</span>
+          <span class="api-count" id="api-count" data-zh="全部 528 条">All 528 entries</span>
         </div>
       </div>
     </div>
@@ -83,6 +83,7 @@
         <li><a href="#pkg-resample" data-pkg-link="resample">moonstat/resample<small>Bootstrap confidence intervals, jackknife estimates, and permutation tests.</small></a></li>
         <li><a href="#pkg-glm" data-pkg-link="glm">moonstat/glm<small>Ordinary and weighted least squares, robust covariance estimators, and IRLS generalized linear models.</small></a></li>
         <li><a href="#pkg-ts" data-pkg-link="ts">moonstat/ts<small>Autocorrelation, decomposition, exponential smoothing, AR/ARIMA models, and unit-root testing.</small></a></li>
+        <li><a href="#pkg-metrics" data-pkg-link="metrics">moonstat/metrics<small>Regression, classification, calibration, ranking, link-prediction, survival concordance, and IQM evaluation metrics.</small></a></li>
         <li><a href="#pkg-laws" data-pkg-link="laws">moonstat/laws<small>Executable specification functions checked by the formal proof pipeline.</small></a></li>      </ol>
     </aside>
     <div class="api-main" id="api-groups">
@@ -95,7 +96,7 @@
 <p>Root facade that re-exports the main statistical API, distributions, tests, models, and time-series tools.</p>
 </div>
 <div class="api-group">
-<div class="api-group__label">Re-exports &middot; 47 items</div>
+<div class="api-group__label">Re-exports &middot; 56 items</div>
 <div class="reexport-grid">
 <article class="api-item api-item--re-export" id="api-moonstat-alternative" data-search="alternative pub using @spec {type alternative} root-facade re-export of type `alternative` from `moonbitstack/moonstat/spec`.">
 <div class="api-item__sig">
@@ -120,6 +121,14 @@
 <a class="anchor" href="#api-moonstat-arimafit" aria-label="Permalink to ArimaFit" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Root-facade re-export of type <code>ArimaFit</code> from <code>moonbitstack/moonstat/ts</code>.</p>
+</article>
+<article class="api-item api-item--re-export" id="api-moonstat-averagekind" data-search="averagekind pub using @metrics {type averagekind} root-facade re-export of type `averagekind` from `moonbitstack/moonstat/metrics`.">
+<div class="api-item__sig">
+<span class="api-item__kind">export</span>
+<code>pub using @metrics {type AverageKind}</code>
+<a class="anchor" href="#api-moonstat-averagekind" aria-label="Permalink to AverageKind" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Root-facade re-export of type <code>AverageKind</code> from <code>moonbitstack/moonstat/metrics</code>.</p>
 </article>
 <article class="api-item api-item--re-export" id="api-moonstat-bernoulli" data-search="bernoulli pub using @dist {type bernoulli} root-facade re-export of type `bernoulli` from `moonbitstack/moonstat/dist`.">
 <div class="api-item__sig">
@@ -185,6 +194,14 @@
 </div>
 <p class="api-desc">Root-facade re-export of type <code>ConfInt</code> from <code>moonbitstack/moonstat/spec</code>.</p>
 </article>
+<article class="api-item api-item--re-export" id="api-moonstat-confusionmatrix" data-search="confusionmatrix pub using @metrics {type confusionmatrix} root-facade re-export of type `confusionmatrix` from `moonbitstack/moonstat/metrics`.">
+<div class="api-item__sig">
+<span class="api-item__kind">export</span>
+<code>pub using @metrics {type ConfusionMatrix}</code>
+<a class="anchor" href="#api-moonstat-confusionmatrix" aria-label="Permalink to ConfusionMatrix" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Root-facade re-export of type <code>ConfusionMatrix</code> from <code>moonbitstack/moonstat/metrics</code>.</p>
+</article>
 <article class="api-item api-item--re-export" id="api-moonstat-covtype" data-search="covtype pub using @glm {type covtype} root-facade re-export of type `covtype` from `moonbitstack/moonstat/glm`.">
 <div class="api-item__sig">
 <span class="api-item__kind">export</span>
@@ -192,6 +209,14 @@
 <a class="anchor" href="#api-moonstat-covtype" aria-label="Permalink to CovType" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Root-facade re-export of type <code>CovType</code> from <code>moonbitstack/moonstat/glm</code>.</p>
+</article>
+<article class="api-item api-item--re-export" id="api-moonstat-coxphfit" data-search="coxphfit pub using @glm {type coxphfit} root-facade re-export of type `coxphfit` from `moonbitstack/moonstat/glm`.">
+<div class="api-item__sig">
+<span class="api-item__kind">export</span>
+<code>pub using @glm {type CoxPhFit}</code>
+<a class="anchor" href="#api-moonstat-coxphfit" aria-label="Permalink to CoxPhFit" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Root-facade re-export of type <code>CoxPhFit</code> from <code>moonbitstack/moonstat/glm</code>.</p>
 </article>
 <article class="api-item api-item--re-export" id="api-moonstat-decomposekind" data-search="decomposekind pub using @ts {type decomposekind} root-facade re-export of type `decomposekind` from `moonbitstack/moonstat/ts`.">
 <div class="api-item__sig">
@@ -297,6 +322,14 @@
 </div>
 <p class="api-desc">Root-facade re-export of type <code>InverseLink</code> from <code>moonbitstack/moonstat/glm</code>.</p>
 </article>
+<article class="api-item api-item--re-export" id="api-moonstat-iqmresult" data-search="iqmresult pub using @metrics {type iqmresult} root-facade re-export of type `iqmresult` from `moonbitstack/moonstat/metrics`.">
+<div class="api-item__sig">
+<span class="api-item__kind">export</span>
+<code>pub using @metrics {type IqmResult}</code>
+<a class="anchor" href="#api-moonstat-iqmresult" aria-label="Permalink to IqmResult" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Root-facade re-export of type <code>IqmResult</code> from <code>moonbitstack/moonstat/metrics</code>.</p>
+</article>
 <article class="api-item api-item--re-export" id="api-moonstat-jackkniferesult" data-search="jackkniferesult pub using @resample {type jackkniferesult} root-facade re-export of type `jackkniferesult` from `moonbitstack/moonstat/resample`.">
 <div class="api-item__sig">
 <span class="api-item__kind">export</span>
@@ -304,6 +337,14 @@
 <a class="anchor" href="#api-moonstat-jackkniferesult" aria-label="Permalink to JackknifeResult" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Root-facade re-export of type <code>JackknifeResult</code> from <code>moonbitstack/moonstat/resample</code>.</p>
+</article>
+<article class="api-item api-item--re-export" id="api-moonstat-kaplanmeierfit" data-search="kaplanmeierfit pub using @glm {type kaplanmeierfit} root-facade re-export of type `kaplanmeierfit` from `moonbitstack/moonstat/glm`.">
+<div class="api-item__sig">
+<span class="api-item__kind">export</span>
+<code>pub using @glm {type KaplanMeierFit}</code>
+<a class="anchor" href="#api-moonstat-kaplanmeierfit" aria-label="Permalink to KaplanMeierFit" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Root-facade re-export of type <code>KaplanMeierFit</code> from <code>moonbitstack/moonstat/glm</code>.</p>
 </article>
 <article class="api-item api-item--re-export" id="api-moonstat-laplace" data-search="laplace pub using @dist {type laplace} root-facade re-export of type `laplace` from `moonbitstack/moonstat/dist`.">
 <div class="api-item__sig">
@@ -353,6 +394,14 @@
 </div>
 <p class="api-desc">Root-facade re-export of type <code>NegBinomial</code> from <code>moonbitstack/moonstat/dist</code>.</p>
 </article>
+<article class="api-item api-item--re-export" id="api-moonstat-nelsonaalenfit" data-search="nelsonaalenfit pub using @glm {type nelsonaalenfit} root-facade re-export of type `nelsonaalenfit` from `moonbitstack/moonstat/glm`.">
+<div class="api-item__sig">
+<span class="api-item__kind">export</span>
+<code>pub using @glm {type NelsonAalenFit}</code>
+<a class="anchor" href="#api-moonstat-nelsonaalenfit" aria-label="Permalink to NelsonAalenFit" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Root-facade re-export of type <code>NelsonAalenFit</code> from <code>moonbitstack/moonstat/glm</code>.</p>
+</article>
 <article class="api-item api-item--re-export" id="api-moonstat-normal" data-search="normal pub using @dist {type normal} root-facade re-export of type `normal` from `moonbitstack/moonstat/dist`.">
 <div class="api-item__sig">
 <span class="api-item__kind">export</span>
@@ -384,6 +433,14 @@
 <a class="anchor" href="#api-moonstat-poissonfamily" aria-label="Permalink to PoissonFamily" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Root-facade re-export of type <code>PoissonFamily</code> from <code>moonbitstack/moonstat/glm</code>.</p>
+</article>
+<article class="api-item api-item--re-export" id="api-moonstat-powerlink" data-search="powerlink pub using @glm {type powerlink} root-facade re-export of type `powerlink` from `moonbitstack/moonstat/glm`.">
+<div class="api-item__sig">
+<span class="api-item__kind">export</span>
+<code>pub using @glm {type PowerLink}</code>
+<a class="anchor" href="#api-moonstat-powerlink" aria-label="Permalink to PowerLink" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Root-facade re-export of type <code>PowerLink</code> from <code>moonbitstack/moonstat/glm</code>.</p>
 </article>
 <article class="api-item api-item--re-export" id="api-moonstat-probitlink" data-search="probitlink pub using @glm {type probitlink} root-facade re-export of type `probitlink` from `moonbitstack/moonstat/glm`.">
 <div class="api-item__sig">
@@ -425,6 +482,14 @@
 </div>
 <p class="api-desc">Root-facade re-export of type <code>TestResult</code> from <code>moonbitstack/moonstat/spec</code>.</p>
 </article>
+<article class="api-item api-item--re-export" id="api-moonstat-tweediefamily" data-search="tweediefamily pub using @glm {type tweediefamily} root-facade re-export of type `tweediefamily` from `moonbitstack/moonstat/glm`.">
+<div class="api-item__sig">
+<span class="api-item__kind">export</span>
+<code>pub using @glm {type TweedieFamily}</code>
+<a class="anchor" href="#api-moonstat-tweediefamily" aria-label="Permalink to TweedieFamily" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Root-facade re-export of type <code>TweedieFamily</code> from <code>moonbitstack/moonstat/glm</code>.</p>
+</article>
 <article class="api-item api-item--re-export" id="api-moonstat-uniform" data-search="uniform pub using @dist {type uniform} root-facade re-export of type `uniform` from `moonbitstack/moonstat/dist`.">
 <div class="api-item__sig">
 <span class="api-item__kind">export</span>
@@ -440,6 +505,14 @@
 <a class="anchor" href="#api-moonstat-weibull" aria-label="Permalink to Weibull" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Root-facade re-export of type <code>Weibull</code> from <code>moonbitstack/moonstat/dist</code>.</p>
+</article>
+<article class="api-item api-item--re-export" id="api-moonstat-weibullaftfit" data-search="weibullaftfit pub using @glm {type weibullaftfit} root-facade re-export of type `weibullaftfit` from `moonbitstack/moonstat/glm`.">
+<div class="api-item__sig">
+<span class="api-item__kind">export</span>
+<code>pub using @glm {type WeibullAftFit}</code>
+<a class="anchor" href="#api-moonstat-weibullaftfit" aria-label="Permalink to WeibullAftFit" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Root-facade re-export of type <code>WeibullAftFit</code> from <code>moonbitstack/moonstat/glm</code>.</p>
 </article>
 <article class="api-item api-item--re-export" id="api-moonstat-continuousdist" data-search="continuousdist pub using @spec {trait continuousdist} root-facade re-export of trait `continuousdist` from `moonbitstack/moonstat/spec`.">
 <div class="api-item__sig">
@@ -476,6 +549,14 @@
 </div></div>
 <div class="api-group">
 <div class="api-group__label">Functions</div>
+<article class="api-item api-item--function" id="api-moonstat-accuracy" data-search="accuracy pub fn accuracy(arrayview[int32], arrayview[int32]) -&gt; double raise @spec.refused fraction of exact label matches between `y_true` and `y_pred`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn accuracy(ArrayView[Int32], ArrayView[Int32]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-accuracy" aria-label="Permalink to accuracy" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Fraction of exact label matches between <code>y_true</code> and <code>y_pred</code>.</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-acf" data-search="acf pub fn acf(arrayview[double], nlags? : int32) -&gt; array[double] raise @spec.refused sample autocorrelation function up to `nlags` lags.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -516,6 +597,14 @@
 </div>
 <p class="api-desc">Bootstrap confidence interval for a statistic using percentile, basic, or BCa resampling.</p>
 </article>
+<article class="api-item api-item--function" id="api-moonstat-brier-score" data-search="brier_score pub fn brier_score(arrayview[int32], arrayview[double]) -&gt; double raise @spec.refused binary brier score (mean squared error of predicted probabilities against `{0, 1}`).">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn brier_score(ArrayView[Int32], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-brier-score" aria-label="Permalink to brier_score" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Binary Brier score (mean squared error of predicted probabilities against <code>{0, 1}</code>).</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-chi2-contingency" data-search="chi2_contingency pub fn chi2_contingency(array[array[double]], correction? : bool) -&gt; @spec.testresult raise @spec.refused pearson chi-square test of independence on a contingency table with optional yates correction.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -532,6 +621,14 @@
 </div>
 <p class="api-desc">Chi-square goodness-of-fit test for observed counts against equal or supplied expected counts.</p>
 </article>
+<article class="api-item api-item--function" id="api-moonstat-cohen-kappa" data-search="cohen_kappa pub fn cohen_kappa(arrayview[int32], arrayview[int32]) -&gt; double raise @spec.refused cohen's kappa inter-rater agreement statistic adjusted for chance.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn cohen_kappa(ArrayView[Int32], ArrayView[Int32]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-cohen-kappa" aria-label="Permalink to cohen_kappa" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Cohen's kappa inter-rater agreement statistic adjusted for chance.</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-cohens-d" data-search="cohens_d pub fn cohens_d(arrayview[double], arrayview[double]) -&gt; double raise @spec.refused cohen's d standardized mean difference using the pooled standard deviation.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -539,6 +636,22 @@
 <a class="anchor" href="#api-moonstat-cohens-d" aria-label="Permalink to cohens_d" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Cohen's d standardized mean difference using the pooled standard deviation.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-concordance-index" data-search="concordance_index pub fn concordance_index(arrayview[double], arrayview[bool], arrayview[double]) -&gt; double raise @spec.refused harrell's concordance index (c-index) for right-censored survival risk scores.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn concordance_index(ArrayView[Double], ArrayView[Bool], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-concordance-index" aria-label="Permalink to concordance_index" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Harrell's concordance index (C-index) for right-censored survival risk scores.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-confusion-matrix" data-search="confusion_matrix pub fn confusion_matrix(arrayview[int32], arrayview[int32]) -&gt; @metrics.confusionmatrix raise @spec.refused confusion matrix over sorted distinct class labels (`rows = true`, `cols = pred`).">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn confusion_matrix(ArrayView[Int32], ArrayView[Int32]) -&gt; @metrics.ConfusionMatrix raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-confusion-matrix" aria-label="Permalink to confusion_matrix" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Confusion matrix over sorted distinct class labels (<code>rows = true</code>, <code>cols = pred</code>).</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-correlation" data-search="correlation pub fn correlation(arrayview[double], arrayview[double]) -&gt; double raise @spec.refused pearson product-moment correlation coefficient of two equal-length series.">
 <div class="api-item__sig">
@@ -580,6 +693,14 @@
 </div>
 <p class="api-desc">Repeated first differences of a series, <code>order</code> times.</p>
 </article>
+<article class="api-item api-item--function" id="api-moonstat-ece" data-search="ece pub fn ece(arrayview[int32], arrayview[double], n_bins? : int32) -&gt; double raise @spec.refused expected calibration error across equal-width confidence bins in `[0, 1]`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn ece(ArrayView[Int32], ArrayView[Double], n_bins? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-ece" aria-label="Permalink to ece" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Expected calibration error across equal-width confidence bins in <code>[0, 1]</code>.</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-eta-squared" data-search="eta_squared pub fn eta_squared(double, double) -&gt; double raise @spec.refused eta-squared effect size from a test statistic and its degrees of freedom.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -587,6 +708,14 @@
 <a class="anchor" href="#api-moonstat-eta-squared" aria-label="Permalink to eta_squared" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Eta-squared effect size from a test statistic and its degrees of freedom.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-f1-score" data-search="f1_score pub fn f1_score(arrayview[int32], arrayview[int32], average? : @metrics.averagekind, pos_label? : int32) -&gt; double raise @spec.refused classification f1 score with `binary`, `macro`, `micro`, or `weighted` averaging.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn f1_score(ArrayView[Int32], ArrayView[Int32], average? : @metrics.AverageKind, pos_label? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-f1-score" aria-label="Permalink to f1_score" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Classification F1 score with <code>Binary</code>, <code>Macro</code>, <code>Micro</code>, or <code>Weighted</code> averaging.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-f-test-var" data-search="f_test_var pub fn f_test_var(arrayview[double], arrayview[double], alternative? : @spec.alternative) -&gt; @spec.testresult raise @spec.refused f test comparing the variances of two independent samples.">
 <div class="api-item__sig">
@@ -612,6 +741,14 @@
 </div>
 <p class="api-desc">Fits an ARIMA(p, d, 0) model by differencing <code>d</code> times and fitting an autoregressive model.</p>
 </article>
+<article class="api-item api-item--function" id="api-moonstat-fit-cox-ph" data-search="fit_cox_ph pub fn fit_cox_ph(array[array[double]], arrayview[double], arrayview[bool], max_iter? : int32, tol? : double) -&gt; @glm.coxphfit raise @spec.refused cox proportional hazards regression fitted via breslow partial-likelihood newton-raphson.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn fit_cox_ph(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -&gt; @glm.CoxPhFit raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-fit-cox-ph" aria-label="Permalink to fit_cox_ph" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Cox proportional hazards regression fitted via Breslow partial-likelihood Newton-Raphson.</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-fit-glm" data-search="fit_glm pub fn fit_glm(array[array[double]], arrayview[double], &amp;@spec.family, &amp;@spec.link, max_iter? : int32, tol? : double) -&gt; @glm.glmfit raise @spec.refused fits a generalized linear model by iteratively reweighted least squares for any family and link.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -619,6 +756,14 @@
 <a class="anchor" href="#api-moonstat-fit-glm" aria-label="Permalink to fit_glm" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Fits a generalized linear model by iteratively reweighted least squares for any family and link.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-fit-weibull-aft" data-search="fit_weibull_aft pub fn fit_weibull_aft(array[array[double]], arrayview[double], arrayview[bool], max_iter? : int32, tol? : double) -&gt; @glm.weibullaftfit raise @spec.refused right-censored weibull aft regression fitted via globally concave mle.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn fit_weibull_aft(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -&gt; @glm.WeibullAftFit raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-fit-weibull-aft" aria-label="Permalink to fit_weibull_aft" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Right-censored Weibull AFT regression fitted via globally concave MLE.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-glass-delta" data-search="glass_delta pub fn glass_delta(arrayview[double], arrayview[double]) -&gt; double raise @spec.refused glass's delta standardized mean difference using only the second sample's standard deviation.">
 <div class="api-item__sig">
@@ -644,6 +789,14 @@
 </div>
 <p class="api-desc">Hedges' g small-sample bias-corrected standardized mean difference.</p>
 </article>
+<article class="api-item api-item--function" id="api-moonstat-hits-at-k" data-search="hits_at_k pub fn hits_at_k(arrayview[int32], k? : int32) -&gt; double raise @spec.refused fraction of 1-based positive target ranks at or below `k`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn hits_at_k(ArrayView[Int32], k? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-hits-at-k" aria-label="Permalink to hits_at_k" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Fraction of 1-based positive target ranks at or below <code>k</code>.</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-holt" data-search="holt pub fn holt(arrayview[double], alpha? : double, beta? : double) -&gt; @ts.etsfit raise @spec.refused holt linear-trend exponential smoothing fitted by least squares.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -651,6 +804,30 @@
 <a class="anchor" href="#api-moonstat-holt" aria-label="Permalink to holt" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Holt linear-trend exponential smoothing fitted by least squares.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-huber-loss" data-search="huber_loss pub fn huber_loss(arrayview[double], arrayview[double], delta? : double) -&gt; double raise @spec.refused mean huber loss transitioning from quadratic to linear at `delta`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn huber_loss(ArrayView[Double], ArrayView[Double], delta? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-huber-loss" aria-label="Permalink to huber_loss" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean Huber loss transitioning from quadratic to linear at <code>delta</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-iqm" data-search="iqm pub fn iqm(arrayview[double]) -&gt; double raise @spec.refused interquartile mean (25%-trimmed mean) over finite scores.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn iqm(ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-iqm" aria-label="Permalink to iqm" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Interquartile mean (25%-trimmed mean) over finite scores.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-iqm-bootstrap-ci" data-search="iqm_bootstrap_ci pub fn iqm_bootstrap_ci(array[array[double]], level? : double, n_boot? : int32, seed? : uint64) -&gt; @metrics.iqmresult raise @spec.refused stratified bootstrap confidence interval for `iqm` across `[tasks][runs]` matrices.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn iqm_bootstrap_ci(Array[Array[Double]], level? : Double, n_boot? : Int32, seed? : UInt64) -&gt; @metrics.IqmResult raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-iqm-bootstrap-ci" aria-label="Permalink to iqm_bootstrap_ci" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Stratified bootstrap confidence interval for <code>iqm</code> across <code>[tasks][runs]</code> matrices.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-iqr" data-search="iqr pub fn iqr(arrayview[double]) -&gt; double raise @spec.refused interquartile range, `quantile(0.75) - quantile(0.25)`.">
 <div class="api-item__sig">
@@ -675,6 +852,22 @@
 <a class="anchor" href="#api-moonstat-jarque-bera" aria-label="Permalink to jarque_bera" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Jarque-Bera omnibus test of normality based on sample skewness and kurtosis.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-js-divergence" data-search="js_divergence pub fn js_divergence(arrayview[double], arrayview[double], base? : double) -&gt; double raise @spec.refused symmetric jensen-shannon divergence between two non-negative discrete distributions.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn js_divergence(ArrayView[Double], ArrayView[Double], base? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-js-divergence" aria-label="Permalink to js_divergence" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Symmetric Jensen-Shannon divergence between two non-negative discrete distributions.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-kaplan-meier" data-search="kaplan_meier pub fn kaplan_meier(arrayview[double], arrayview[bool]) -&gt; @glm.kaplanmeierfit raise @spec.refused non-parametric kaplan-meier survival curve with greenwood standard errors.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn kaplan_meier(ArrayView[Double], ArrayView[Bool]) -&gt; @glm.KaplanMeierFit raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-kaplan-meier" aria-label="Permalink to kaplan_meier" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Non-parametric Kaplan-Meier survival curve with Greenwood standard errors.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-kendall-tau" data-search="kendall_tau pub fn kendall_tau(arrayview[double], arrayview[double]) -&gt; @spec.testresult raise @spec.refused kendall's tau rank correlation test between two series.">
 <div class="api-item__sig">
@@ -724,6 +917,30 @@
 </div>
 <p class="api-desc">Ljung-Box portmanteau test for autocorrelation up to <code>lags</code> lags.</p>
 </article>
+<article class="api-item api-item--function" id="api-moonstat-log-loss" data-search="log_loss pub fn log_loss(arrayview[int32], array[array[double]], eps? : double) -&gt; double raise @spec.refused binary or multi-class cross-entropy log loss clipping probabilities to `[eps, 1 - eps]`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn log_loss(ArrayView[Int32], Array[Array[Double]], eps? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-log-loss" aria-label="Permalink to log_loss" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Binary or multi-class cross-entropy log loss clipping probabilities to <code>[eps, 1 - eps]</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-log-rank-test" data-search="log_rank_test pub fn log_rank_test(arrayview[double], arrayview[bool], arrayview[double], arrayview[bool]) -&gt; @spec.testresult raise @spec.refused two-sample mantel-haenszel log-rank test comparing right-censored survival curves.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn log_rank_test(ArrayView[Double], ArrayView[Bool], ArrayView[Double], ArrayView[Bool]) -&gt; @spec.TestResult raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-log-rank-test" aria-label="Permalink to log_rank_test" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Two-sample Mantel-Haenszel log-rank test comparing right-censored survival curves.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-mae" data-search="mae pub fn mae(arrayview[double], arrayview[double]) -&gt; double raise @spec.refused mean absolute error between observed and predicted arrays.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mae(ArrayView[Double], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-mae" aria-label="Permalink to mae" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean absolute error between observed and predicted arrays.</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-mann-whitney-u" data-search="mann_whitney_u pub fn mann_whitney_u(arrayview[double], arrayview[double], alternative? : @spec.alternative, use_continuity? : bool) -&gt; @spec.testresult raise @spec.refused mann-whitney u (wilcoxon rank-sum) test for two independent samples.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -731,6 +948,30 @@
 <a class="anchor" href="#api-moonstat-mann-whitney-u" aria-label="Permalink to mann_whitney_u" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Mann-Whitney U (Wilcoxon rank-sum) test for two independent samples.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-map-at-k" data-search="map_at_k pub fn map_at_k(array[array[double]], array[array[double]], k? : int32) -&gt; double raise @spec.refused mean average precision at cutoff `k` across ranked queries.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn map_at_k(Array[Array[Double]], Array[Array[Double]], k? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-map-at-k" aria-label="Permalink to map_at_k" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean Average Precision at cutoff <code>k</code> across ranked queries.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-mape" data-search="mape pub fn mape(arrayview[double], arrayview[double], eps? : double) -&gt; double raise @spec.refused mean absolute percentage error guarding zero denominators with `eps`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mape(ArrayView[Double], ArrayView[Double], eps? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-mape" aria-label="Permalink to mape" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean absolute percentage error guarding zero denominators with <code>eps</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-mcc" data-search="mcc pub fn mcc(arrayview[int32], arrayview[int32]) -&gt; double raise @spec.refused matthews correlation coefficient for binary and multi-class confusion matrices.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mcc(ArrayView[Int32], ArrayView[Int32]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-mcc" aria-label="Permalink to mcc" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Matthews correlation coefficient for binary and multi-class confusion matrices.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-mean" data-search="mean pub fn mean(arrayview[double]) -&gt; double raise @spec.refused arithmetic mean of the observations; requires at least one finite value.">
 <div class="api-item__sig">
@@ -771,6 +1012,46 @@
 <a class="anchor" href="#api-moonstat-median" aria-label="Permalink to median" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Median of the observations (the 0.5 quantile) using linear interpolation for even sample sizes.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-mrr" data-search="mrr pub fn mrr(array[array[double]], array[array[double]]) -&gt; double raise @spec.refused mean reciprocal rank across ranked queries.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mrr(Array[Array[Double]], Array[Array[Double]]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-mrr" aria-label="Permalink to mrr" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean Reciprocal Rank across ranked queries.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-mse" data-search="mse pub fn mse(arrayview[double], arrayview[double]) -&gt; double raise @spec.refused mean squared error between observed and predicted arrays.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mse(ArrayView[Double], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-mse" aria-label="Permalink to mse" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean squared error between observed and predicted arrays.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-mse-nd" data-search="mse_nd pub fn mse_nd(@moonvec.ndarray, @moonvec.ndarray) -&gt; double raise @spec.refused mean squared error over two matching `ndarray` tensors.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mse_nd(@moonvec.NDArray, @moonvec.NDArray) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-mse-nd" aria-label="Permalink to mse_nd" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean squared error over two matching <code>NDArray</code> tensors.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-ndcg-at-k" data-search="ndcg_at_k pub fn ndcg_at_k(arrayview[double], arrayview[double], k? : int32, exp_gain? : bool) -&gt; double raise @spec.refused normalized discounted cumulative gain at cutoff `k` with linear or exponential gain.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn ndcg_at_k(ArrayView[Double], ArrayView[Double], k? : Int32, exp_gain? : Bool) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-ndcg-at-k" aria-label="Permalink to ndcg_at_k" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Normalized Discounted Cumulative Gain at cutoff <code>k</code> with linear or exponential gain.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-nelson-aalen" data-search="nelson_aalen pub fn nelson_aalen(arrayview[double], arrayview[bool]) -&gt; @glm.nelsonaalenfit raise @spec.refused non-parametric nelson-aalen cumulative hazard estimate with aalen standard errors.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn nelson_aalen(ArrayView[Double], ArrayView[Bool]) -&gt; @glm.NelsonAalenFit raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-nelson-aalen" aria-label="Permalink to nelson_aalen" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Non-parametric Nelson-Aalen cumulative hazard estimate with Aalen standard errors.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-ols" data-search="ols pub fn ols(array[array[double]], arrayview[double], cov_type? : @glm.covtype) -&gt; @glm.linearfit raise @spec.refused ordinary least squares regression with classical or hc0/hc1/hc3 robust standard errors.">
 <div class="api-item__sig">
@@ -820,6 +1101,14 @@
 </div>
 <p class="api-desc">Permutation test for a supplied two-sample statistic under label exchange.</p>
 </article>
+<article class="api-item api-item--function" id="api-moonstat-pinball-loss" data-search="pinball_loss pub fn pinball_loss(arrayview[double], arrayview[double], quantile? : double) -&gt; double raise @spec.refused mean quantile (pinball) loss for target quantile in `(0, 1)`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn pinball_loss(ArrayView[Double], ArrayView[Double], quantile? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-pinball-loss" aria-label="Permalink to pinball_loss" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean quantile (pinball) loss for target quantile in <code>(0, 1)</code>.</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-power-z-test" data-search="power_z_test pub fn power_z_test(double, int32, alpha? : double, alternative? : @spec.alternative) -&gt; double raise @spec.refused statistical power of a one- or two-sided z test for an effect size, sample size, and alpha.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -827,6 +1116,22 @@
 <a class="anchor" href="#api-moonstat-power-z-test" aria-label="Permalink to power_z_test" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Statistical power of a one- or two-sided z test for an effect size, sample size, and alpha.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-pr-auc" data-search="pr_auc pub fn pr_auc(arrayview[int32], arrayview[double]) -&gt; double raise @spec.refused average precision (step-integrated precision-recall auc) for binary labels.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn pr_auc(ArrayView[Int32], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-pr-auc" aria-label="Permalink to pr_auc" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Average precision (step-integrated precision-recall AUC) for binary labels.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-precision" data-search="precision pub fn precision(arrayview[int32], arrayview[int32], average? : @metrics.averagekind, pos_label? : int32) -&gt; double raise @spec.refused classification precision with `binary`, `macro`, `micro`, or `weighted` averaging.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn precision(ArrayView[Int32], ArrayView[Int32], average? : @metrics.AverageKind, pos_label? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-precision" aria-label="Permalink to precision" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Classification precision with <code>Binary</code>, <code>Macro</code>, <code>Micro</code>, or <code>Weighted</code> averaging.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-proportion-ci" data-search="proportion_ci pub fn proportion_ci(int32, int32, level? : double, method_? : @infer.propmethod) -&gt; @spec.confint raise @spec.refused confidence interval for a binomial proportion using wilson, clopper-pearson, or wald construction.">
 <div class="api-item__sig">
@@ -836,6 +1141,14 @@
 </div>
 <p class="api-desc">Confidence interval for a binomial proportion using Wilson, Clopper-Pearson, or Wald construction.</p>
 </article>
+<article class="api-item api-item--function" id="api-moonstat-psi" data-search="psi pub fn psi(arrayview[double], arrayview[double], bins? : int32, eps? : double) -&gt; double raise @spec.refused population stability index measuring quantile-binned distribution drift.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn psi(ArrayView[Double], ArrayView[Double], bins? : Int32, eps? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-psi" aria-label="Permalink to psi" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Population Stability Index measuring quantile-binned distribution drift.</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-quantile" data-search="quantile pub fn quantile(arrayview[double], double) -&gt; double raise @spec.refused linear-interpolated sample quantile at probability `q` in `[0, 1]`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -844,6 +1157,22 @@
 </div>
 <p class="api-desc">Linear-interpolated sample quantile at probability <code>q</code> in <code>[0, 1]</code>.</p>
 </article>
+<article class="api-item api-item--function" id="api-moonstat-r2-nd" data-search="r2_nd pub fn r2_nd(@moonvec.ndarray, @moonvec.ndarray) -&gt; double raise @spec.refused coefficient of determination (r-squared) over two matching `ndarray` tensors.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn r2_nd(@moonvec.NDArray, @moonvec.NDArray) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-r2-nd" aria-label="Permalink to r2_nd" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Coefficient of determination (R-squared) over two matching <code>NDArray</code> tensors.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-r2-score" data-search="r2_score pub fn r2_score(arrayview[double], arrayview[double]) -&gt; double raise @spec.refused coefficient of determination (r-squared) between observed and predicted values.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn r2_score(ArrayView[Double], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-r2-score" aria-label="Permalink to r2_score" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Coefficient of determination (R-squared) between observed and predicted values.</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-ranks" data-search="ranks pub fn ranks(arrayview[double]) -&gt; array[double] raise @spec.refused one-based average ranks with tie averaging.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -851,6 +1180,38 @@
 <a class="anchor" href="#api-moonstat-ranks" aria-label="Permalink to ranks" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">One-based average ranks with tie averaging.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-recall" data-search="recall pub fn recall(arrayview[int32], arrayview[int32], average? : @metrics.averagekind, pos_label? : int32) -&gt; double raise @spec.refused classification recall with `binary`, `macro`, `micro`, or `weighted` averaging.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn recall(ArrayView[Int32], ArrayView[Int32], average? : @metrics.AverageKind, pos_label? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-recall" aria-label="Permalink to recall" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Classification recall with <code>Binary</code>, <code>Macro</code>, <code>Micro</code>, or <code>Weighted</code> averaging.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-rmse" data-search="rmse pub fn rmse(arrayview[double], arrayview[double]) -&gt; double raise @spec.refused root mean squared error between observed and predicted arrays.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn rmse(ArrayView[Double], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-rmse" aria-label="Permalink to rmse" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Root mean squared error between observed and predicted arrays.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-roc-auc-binary" data-search="roc_auc_binary pub fn roc_auc_binary(arrayview[int32], arrayview[double]) -&gt; double raise @spec.refused exact binary roc-auc using average-rank mann-whitney u equivalence with tie handling.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn roc_auc_binary(ArrayView[Int32], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-roc-auc-binary" aria-label="Permalink to roc_auc_binary" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Exact binary ROC-AUC using average-rank Mann-Whitney U equivalence with tie handling.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-roc-auc-multiclass" data-search="roc_auc_multiclass pub fn roc_auc_multiclass(arrayview[int32], array[array[double]], ovr? : bool) -&gt; double raise @spec.refused macro-averaged multi-class roc-auc using one-vs-rest or one-vs-one.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn roc_auc_multiclass(ArrayView[Int32], Array[Array[Double]], ovr? : Bool) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-roc-auc-multiclass" aria-label="Permalink to roc_auc_multiclass" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Macro-averaged multi-class ROC-AUC using One-vs-Rest or One-vs-One.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-sample-size-z-test" data-search="sample_size_z_test pub fn sample_size_z_test(double, power? : double, alpha? : double, alternative? : @spec.alternative) -&gt; int32 raise @spec.refused minimum sample size required to reach the requested power in a z test.">
 <div class="api-item__sig">
@@ -915,6 +1276,14 @@
 <a class="anchor" href="#api-moonstat-t-test-paired" aria-label="Permalink to t_test_paired" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Paired t test on matched observations, equivalent to a one-sample test of the differences.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-top-k-accuracy" data-search="top_k_accuracy pub fn top_k_accuracy(arrayview[int32], array[array[double]], k? : int32) -&gt; double raise @spec.refused fraction of samples whose true label falls within the top `k` scored classes.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn top_k_accuracy(ArrayView[Int32], Array[Array[Double]], k? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-top-k-accuracy" aria-label="Permalink to top_k_accuracy" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Fraction of samples whose true label falls within the top <code>k</code> scored classes.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-variance" data-search="variance pub fn variance(arrayview[double], ddof? : int32) -&gt; double raise @spec.refused sample variance of the observations; `ddof` selects the divisor `n - ddof` (default 1).">
 <div class="api-item__sig">
@@ -3095,6 +3464,14 @@
 </div>
 <p class="api-desc">Jarque-Bera omnibus test of normality based on sample skewness and kurtosis.</p>
 </article>
+<article class="api-item api-item--function" id="api-hyp-js-divergence" data-search="js_divergence pub fn js_divergence(arrayview[double], arrayview[double], base? : double) -&gt; double raise @spec.refused symmetric jensen-shannon divergence between two non-negative discrete distributions. bounded in `[0, 1]` when `base = 2.0`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn js_divergence(ArrayView[Double], ArrayView[Double], base? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-hyp-js-divergence" aria-label="Permalink to js_divergence" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Symmetric Jensen-Shannon divergence between two non-negative discrete distributions. Bounded in <code>[0, 1]</code> when <code>base = 2.0</code>.</p>
+</article>
 <article class="api-item api-item--function" id="api-hyp-kendall-tau" data-search="kendall_tau pub fn kendall_tau(arrayview[double], arrayview[double]) -&gt; @spec.testresult raise @spec.refused kendall's tau rank correlation test between two series.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3127,6 +3504,14 @@
 </div>
 <p class="api-desc">Two-sample Kolmogorov-Smirnov test comparing two empirical distributions.</p>
 </article>
+<article class="api-item api-item--function" id="api-hyp-log-rank-test" data-search="log_rank_test pub fn log_rank_test(arrayview[double], arrayview[bool], arrayview[double], arrayview[bool]) -&gt; @spec.testresult raise @spec.refused two-sample mantel-haenszel log-rank test comparing right-censored survival curves.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn log_rank_test(ArrayView[Double], ArrayView[Bool], ArrayView[Double], ArrayView[Bool]) -&gt; @spec.TestResult raise @spec.Refused</code>
+<a class="anchor" href="#api-hyp-log-rank-test" aria-label="Permalink to log_rank_test" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Two-sample Mantel-Haenszel log-rank test comparing right-censored survival curves.</p>
+</article>
 <article class="api-item api-item--function" id="api-hyp-mann-whitney-u" data-search="mann_whitney_u pub fn mann_whitney_u(arrayview[double], arrayview[double], alternative? : @spec.alternative, use_continuity? : bool) -&gt; @spec.testresult raise @spec.refused mann-whitney u (wilcoxon rank-sum) test for two independent samples.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3142,6 +3527,14 @@
 <a class="anchor" href="#api-hyp-pearson-r" aria-label="Permalink to pearson_r" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Significance test for Pearson correlation between two series.</p>
+</article>
+<article class="api-item api-item--function" id="api-hyp-psi" data-search="psi pub fn psi(arrayview[double], arrayview[double], bins? : int32, eps? : double) -&gt; double raise @spec.refused population stability index measuring distribution drift between `expected` and `actual`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn psi(ArrayView[Double], ArrayView[Double], bins? : Int32, eps? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-hyp-psi" aria-label="Permalink to psi" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Population Stability Index measuring distribution drift between <code>expected</code> and <code>actual</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-hyp-spearman-rho" data-search="spearman_rho pub fn spearman_rho(arrayview[double], arrayview[double]) -&gt; @spec.testresult raise @spec.refused spearman rank correlation test between two series.">
 <div class="api-item__sig">
@@ -3284,6 +3677,14 @@
 </div>
 <div class="api-group">
 <div class="api-group__label">Functions</div>
+<article class="api-item api-item--function" id="api-glm-fit-cox-ph" data-search="fit_cox_ph pub fn fit_cox_ph(array[array[double]], arrayview[double], arrayview[bool], max_iter? : int32, tol? : double) -&gt; coxphfit raise @spec.refused fit a cox proportional hazards model by newton-raphson with backtracking line search.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn fit_cox_ph(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -&gt; CoxPhFit raise @spec.Refused</code>
+<a class="anchor" href="#api-glm-fit-cox-ph" aria-label="Permalink to fit_cox_ph" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Fit a Cox proportional hazards model by Newton-Raphson with backtracking line search.</p>
+</article>
 <article class="api-item api-item--function" id="api-glm-fit-glm" data-search="fit_glm pub fn fit_glm(array[array[double]], arrayview[double], &amp;@spec.family, &amp;@spec.link, max_iter? : int32, tol? : double) -&gt; glmfit raise @spec.refused fits a generalized linear model by iteratively reweighted least squares for any family and link.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3292,6 +3693,14 @@
 </div>
 <p class="api-desc">Fits a generalized linear model by iteratively reweighted least squares for any family and link.</p>
 </article>
+<article class="api-item api-item--function" id="api-glm-fit-weibull-aft" data-search="fit_weibull_aft pub fn fit_weibull_aft(array[array[double]], arrayview[double], arrayview[bool], max_iter? : int32, tol? : double) -&gt; weibullaftfit raise @spec.refused fit a right-censored weibull aft model using the globally concave `(gamma, lambda)` parameterization.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn fit_weibull_aft(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -&gt; WeibullAftFit raise @spec.Refused</code>
+<a class="anchor" href="#api-glm-fit-weibull-aft" aria-label="Permalink to fit_weibull_aft" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Fit a right-censored Weibull AFT model using the globally concave <code>(gamma, lambda)</code> parameterization.</p>
+</article>
 <article class="api-item api-item--function" id="api-glm-glm-df" data-search="glm_df pub fn glm_df(@col.dataframe, y_col~ : string, x_cols~ : array[string], &amp;@spec.family, &amp;@spec.link, add_intercept? : bool) -&gt; glmfit raise @spec.refused generalized linear model on a `dataframe` with the given family and link.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3299,6 +3708,22 @@
 <a class="anchor" href="#api-glm-glm-df" aria-label="Permalink to glm_df" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Generalized linear model on a <code>DataFrame</code> with the given family and link.</p>
+</article>
+<article class="api-item api-item--function" id="api-glm-kaplan-meier" data-search="kaplan_meier pub fn kaplan_meier(arrayview[double], arrayview[bool]) -&gt; kaplanmeierfit raise @spec.refused estimate the kaplan-meier product-limit survival curve for right-censored observations.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn kaplan_meier(ArrayView[Double], ArrayView[Bool]) -&gt; KaplanMeierFit raise @spec.Refused</code>
+<a class="anchor" href="#api-glm-kaplan-meier" aria-label="Permalink to kaplan_meier" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Estimate the Kaplan-Meier product-limit survival curve for right-censored observations.</p>
+</article>
+<article class="api-item api-item--function" id="api-glm-nelson-aalen" data-search="nelson_aalen pub fn nelson_aalen(arrayview[double], arrayview[bool]) -&gt; nelsonaalenfit raise @spec.refused estimate the nelson-aalen cumulative hazard function for right-censored observations.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn nelson_aalen(ArrayView[Double], ArrayView[Bool]) -&gt; NelsonAalenFit raise @spec.Refused</code>
+<a class="anchor" href="#api-glm-nelson-aalen" aria-label="Permalink to nelson_aalen" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Estimate the Nelson-Aalen cumulative hazard function for right-censored observations.</p>
 </article>
 <article class="api-item api-item--function" id="api-glm-ols" data-search="ols pub fn ols(array[array[double]], arrayview[double], cov_type? : covtype) -&gt; linearfit raise @spec.refused ordinary least squares regression with classical or hc0/hc1/hc3 robust standard errors.">
 <div class="api-item__sig">
@@ -3326,7 +3751,7 @@
 </article>
 </div>
 <div class="api-group">
-<div class="api-group__label">Types &amp; methods &middot; 12 types</div>
+<div class="api-group__label">Types &amp; methods &middot; 18 types</div>
 <article class="api-item api-item--struct" id="api-glm-binomialfamily" data-search="binomialfamily pub(all) struct binomialfamily { binomial glm family for proportions and binary responses, typically paired with `logitlink` or `probitlink`.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -3365,6 +3790,33 @@
 <li><code>HC3</code> &mdash; Leverage-weighted HC3 covariance for stronger leverage adjustment.</li>
 </ul>
 <p class="api-desc"><span class="api-item__kind">derive</span> #derive(Eq, @debug.Debug)</p>
+</article>
+<article class="api-item api-item--struct" id="api-glm-coxphfit" data-search="coxphfit pub struct coxphfit { fitted cox proportional hazards regression model estimated via breslow partial likelihood.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct CoxPhFit {</code>
+<a class="anchor" href="#api-glm-coxphfit" aria-label="Permalink to CoxPhFit" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Fitted Cox proportional hazards regression model estimated via Breslow partial likelihood.</p>
+<ul class="api-fields">
+<li><code>params : Array[Double]</code> &mdash; Field of <code>CoxPhFit</code>.</li>
+<li><code>se : Array[Double]</code> &mdash; Field of <code>CoxPhFit</code>.</li>
+<li><code>z_stats : Array[Double]</code> &mdash; Field of <code>CoxPhFit</code>.</li>
+<li><code>p_values : Array[Double]</code> &mdash; Field of <code>CoxPhFit</code>.</li>
+<li><code>log_lik : Double</code> &mdash; Field of <code>CoxPhFit</code>.</li>
+<li><code>concordance : Double</code> &mdash; Field of <code>CoxPhFit</code>.</li>
+<li><code>converged : Bool</code> &mdash; Field of <code>CoxPhFit</code>.</li>
+<li><code>iters : Int32</code> &mdash; Field of <code>CoxPhFit</code>.</li>
+</ul>
+<p class="api-desc"><span class="api-item__kind">derive</span> #derive(Eq, @debug.Debug)</p>
+</article>
+<article class="api-item api-item--method" id="api-glm-coxphfit-predict-risk" data-search="coxphfit::predict_risk pub fn coxphfit::predict_risk(self, array[array[double]]) -&gt; array[double] raise @spec.refused predict relative hazard scores `exp(x * beta)` for new covariate rows.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn CoxPhFit::predict_risk(Self, Array[Array[Double]]) -&gt; Array[Double] raise @spec.Refused</code>
+<a class="anchor" href="#api-glm-coxphfit-predict-risk" aria-label="Permalink to CoxPhFit::predict_risk" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Predict relative hazard scores <code>exp(X * beta)</code> for new covariate rows.</p>
 </article>
 <article class="api-item api-item--struct" id="api-glm-gammafamily" data-search="gammafamily pub(all) struct gammafamily { gamma glm family for positive continuous responses, typically paired with `inverselink` or `loglink`.">
 <div class="api-item__sig">
@@ -3490,6 +3942,38 @@
 </div>
 <p class="api-desc">Trait implementation attached to <code>InverseLink</code>.</p>
 </article>
+<article class="api-item api-item--struct" id="api-glm-kaplanmeierfit" data-search="kaplanmeierfit pub struct kaplanmeierfit { non-parametric kaplan-meier survival curve estimate with greenwood standard errors.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct KaplanMeierFit {</code>
+<a class="anchor" href="#api-glm-kaplanmeierfit" aria-label="Permalink to KaplanMeierFit" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Non-parametric Kaplan-Meier survival curve estimate with Greenwood standard errors.</p>
+<ul class="api-fields">
+<li><code>times : Array[Double]</code> &mdash; Field of <code>KaplanMeierFit</code>.</li>
+<li><code>survival : Array[Double]</code> &mdash; Field of <code>KaplanMeierFit</code>.</li>
+<li><code>se : Array[Double]</code> &mdash; Field of <code>KaplanMeierFit</code>.</li>
+<li><code>n_at_risk : Array[Int32]</code> &mdash; Field of <code>KaplanMeierFit</code>.</li>
+<li><code>n_events : Array[Int32]</code> &mdash; Field of <code>KaplanMeierFit</code>.</li>
+</ul>
+<p class="api-desc"><span class="api-item__kind">derive</span> #derive(Eq, @debug.Debug)</p>
+</article>
+<article class="api-item api-item--method" id="api-glm-kaplanmeierfit-median-survival" data-search="kaplanmeierfit::median_survival pub fn kaplanmeierfit::median_survival(self) -&gt; double? return the median survival time (earliest time with `s(t) &lt;= 0.5`), or `none` if unreached.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn KaplanMeierFit::median_survival(Self) -&gt; Double?</code>
+<a class="anchor" href="#api-glm-kaplanmeierfit-median-survival" aria-label="Permalink to KaplanMeierFit::median_survival" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Return the median survival time (earliest time with <code>S(t) &lt;= 0.5</code>), or <code>None</code> if unreached.</p>
+</article>
+<article class="api-item api-item--method" id="api-glm-kaplanmeierfit-survival-at" data-search="kaplanmeierfit::survival_at pub fn kaplanmeierfit::survival_at(self, double) -&gt; double evaluate the right-continuous kaplan-meier step survival probability at time `t`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn KaplanMeierFit::survival_at(Self, Double) -&gt; Double</code>
+<a class="anchor" href="#api-glm-kaplanmeierfit-survival-at" aria-label="Permalink to KaplanMeierFit::survival_at" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Evaluate the right-continuous Kaplan-Meier step survival probability at time <code>t</code>.</p>
+</article>
 <article class="api-item api-item--struct" id="api-glm-linearfit" data-search="linearfit pub struct linearfit { least-squares regression fit with coefficients, standard errors, tests, fitted values, residuals, and information criteria.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -3568,6 +4052,20 @@
 </div>
 <p class="api-desc">Trait implementation attached to <code>LogitLink</code>.</p>
 </article>
+<article class="api-item api-item--struct" id="api-glm-nelsonaalenfit" data-search="nelsonaalenfit pub struct nelsonaalenfit { non-parametric nelson-aalen cumulative hazard estimate with aalen standard errors.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct NelsonAalenFit {</code>
+<a class="anchor" href="#api-glm-nelsonaalenfit" aria-label="Permalink to NelsonAalenFit" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Non-parametric Nelson-Aalen cumulative hazard estimate with Aalen standard errors.</p>
+<ul class="api-fields">
+<li><code>times : Array[Double]</code> &mdash; Field of <code>NelsonAalenFit</code>.</li>
+<li><code>cum_hazard : Array[Double]</code> &mdash; Field of <code>NelsonAalenFit</code>.</li>
+<li><code>se : Array[Double]</code> &mdash; Field of <code>NelsonAalenFit</code>.</li>
+</ul>
+<p class="api-desc"><span class="api-item__kind">derive</span> #derive(Eq, @debug.Debug)</p>
+</article>
 <article class="api-item api-item--struct" id="api-glm-poissonfamily" data-search="poissonfamily pub(all) struct poissonfamily { poisson glm family for counts, typically paired with `loglink`.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -3592,6 +4090,33 @@
 </div>
 <p class="api-desc">Trait implementation attached to <code>PoissonFamily</code>.</p>
 </article>
+<article class="api-item api-item--struct" id="api-glm-powerlink" data-search="powerlink pub(all) struct powerlink { power link function `g(mu) = mu^power` (log link when `power == 0.0`).">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub(all) struct PowerLink {</code>
+<a class="anchor" href="#api-glm-powerlink" aria-label="Permalink to PowerLink" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Power link function <code>g(mu) = mu^power</code> (log link when <code>power == 0.0</code>).</p>
+<ul class="api-fields">
+<li><code>power : Double</code> &mdash; Field of <code>PowerLink</code>.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-glm-powerlink-new" data-search="powerlink::new pub fn powerlink::new(double) -&gt; self raise @spec.refused construct a `powerlink` with exponent `power`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn PowerLink::new(Double) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-glm-powerlink-new" aria-label="Permalink to PowerLink::new" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Construct a <code>PowerLink</code> with exponent <code>power</code>.</p>
+</article>
+<article class="api-item api-item--impl" id="api-glm-pub-impl-spec-link-for-powerlink" data-search="pub impl @spec.link for powerlink pub impl @spec.link for powerlink trait implementation attached to `powerlink`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @spec.Link for PowerLink</code>
+<a class="anchor" href="#api-glm-pub-impl-spec-link-for-powerlink" aria-label="Permalink to pub impl @spec.Link for PowerLink" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Trait implementation attached to <code>PowerLink</code>.</p>
+</article>
 <article class="api-item api-item--struct" id="api-glm-probitlink" data-search="probitlink pub(all) struct probitlink { probit link using the standard normal quantile with normal cdf inverse.">
 <div class="api-item__sig">
 <span class="api-item__kind">struct</span>
@@ -3615,6 +4140,49 @@
 <a class="anchor" href="#api-glm-pub-impl-spec-link-for-probitlink" aria-label="Permalink to pub impl @spec.Link for ProbitLink" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Trait implementation attached to <code>ProbitLink</code>.</p>
+</article>
+<article class="api-item api-item--struct" id="api-glm-tweediefamily" data-search="tweediefamily pub(all) struct tweediefamily { tweedie exponential dispersion family with variance function `v(mu) = mu^var_power`. supports gaussian (`0`), poisson (`1`), compound poisson-gamma (`1 &lt; p &lt; 2`), gamma (`2`), and inverse-gaussian (`3`).">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub(all) struct TweedieFamily {</code>
+<a class="anchor" href="#api-glm-tweediefamily" aria-label="Permalink to TweedieFamily" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Tweedie exponential dispersion family with variance function <code>V(mu) = mu^var_power</code>. Supports Gaussian (<code>0</code>), Poisson (<code>1</code>), compound Poisson-Gamma (<code>1 &lt; p &lt; 2</code>), Gamma (<code>2</code>), and Inverse-Gaussian (<code>3</code>).</p>
+<ul class="api-fields">
+<li><code>var_power : Double</code> &mdash; Field of <code>TweedieFamily</code>.</li>
+</ul>
+</article>
+<article class="api-item api-item--method" id="api-glm-tweediefamily-new" data-search="tweediefamily::new pub fn tweediefamily::new(var_power? : double) -&gt; self raise @spec.refused construct a `tweediefamily` with variance power `var_power` outside `(0, 1)`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn TweedieFamily::new(var_power? : Double) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-glm-tweediefamily-new" aria-label="Permalink to TweedieFamily::new" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Construct a <code>TweedieFamily</code> with variance power <code>var_power</code> outside <code>(0, 1)</code>.</p>
+</article>
+<article class="api-item api-item--impl" id="api-glm-pub-impl-spec-family-for-tweediefamily" data-search="pub impl @spec.family for tweediefamily pub impl @spec.family for tweediefamily trait implementation attached to `tweediefamily`.">
+<div class="api-item__sig">
+<span class="api-item__kind">impl</span>
+<code>pub impl @spec.Family for TweedieFamily</code>
+<a class="anchor" href="#api-glm-pub-impl-spec-family-for-tweediefamily" aria-label="Permalink to pub impl @spec.Family for TweedieFamily" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Trait implementation attached to <code>TweedieFamily</code>.</p>
+</article>
+<article class="api-item api-item--struct" id="api-glm-weibullaftfit" data-search="weibullaftfit pub struct weibullaftfit { fitted weibull accelerated failure time (aft) regression model via censored mle.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub struct WeibullAftFit {</code>
+<a class="anchor" href="#api-glm-weibullaftfit" aria-label="Permalink to WeibullAftFit" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Fitted Weibull Accelerated Failure Time (AFT) regression model via censored MLE.</p>
+<ul class="api-fields">
+<li><code>params : Array[Double]</code> &mdash; Field of <code>WeibullAftFit</code>.</li>
+<li><code>scale : Double</code> &mdash; Field of <code>WeibullAftFit</code>.</li>
+<li><code>log_lik : Double</code> &mdash; Field of <code>WeibullAftFit</code>.</li>
+<li><code>converged : Bool</code> &mdash; Field of <code>WeibullAftFit</code>.</li>
+<li><code>iters : Int32</code> &mdash; Field of <code>WeibullAftFit</code>.</li>
+</ul>
+<p class="api-desc"><span class="api-item__kind">derive</span> #derive(Eq, @debug.Debug)</p>
 </article>
 </div>
 </section>
@@ -3809,6 +4377,301 @@
 </article>
 </div>
 </section>
+<section class="api-pkg" id="pkg-metrics" data-pkg="moonstat/metrics" data-search="moonstat/metrics regression, classification, calibration, ranking, link-prediction, survival concordance, and iqm evaluation metrics.">
+<div class="api-pkg__head">
+<span class="path">package moonstat/metrics</span>
+<h2>metrics</h2>
+<p>Regression, classification, calibration, ranking, link-prediction, survival concordance, and IQM evaluation metrics.</p>
+</div>
+<div class="api-group">
+<div class="api-group__label">Functions</div>
+<article class="api-item api-item--function" id="api-metrics-accuracy" data-search="accuracy pub fn accuracy(arrayview[int32], arrayview[int32]) -&gt; double raise @spec.refused fraction of exact label matches between `y_true` and `y_pred`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn accuracy(ArrayView[Int32], ArrayView[Int32]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-accuracy" aria-label="Permalink to accuracy" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Fraction of exact label matches between <code>y_true</code> and <code>y_pred</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-brier-score" data-search="brier_score pub fn brier_score(arrayview[int32], arrayview[double]) -&gt; double raise @spec.refused binary brier score (mean squared error of predicted probabilities against `{0, 1}` targets).">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn brier_score(ArrayView[Int32], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-brier-score" aria-label="Permalink to brier_score" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Binary Brier score (mean squared error of predicted probabilities against <code>{0, 1}</code> targets).</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-cohen-kappa" data-search="cohen_kappa pub fn cohen_kappa(arrayview[int32], arrayview[int32]) -&gt; double raise @spec.refused cohen's kappa inter-rater agreement statistic adjusted for chance agreement.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn cohen_kappa(ArrayView[Int32], ArrayView[Int32]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-cohen-kappa" aria-label="Permalink to cohen_kappa" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Cohen's kappa inter-rater agreement statistic adjusted for chance agreement.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-concordance-index" data-search="concordance_index pub fn concordance_index(arrayview[double], arrayview[bool], arrayview[double]) -&gt; double raise @spec.refused harrell's concordance index (c-index) for right-censored survival risk predictions.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn concordance_index(ArrayView[Double], ArrayView[Bool], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-concordance-index" aria-label="Permalink to concordance_index" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Harrell's concordance index (C-index) for right-censored survival risk predictions.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-confusion-matrix" data-search="confusion_matrix pub fn confusion_matrix(arrayview[int32], arrayview[int32]) -&gt; confusionmatrix raise @spec.refused build a confusion matrix with rows indexing true labels and columns indexing predictions.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn confusion_matrix(ArrayView[Int32], ArrayView[Int32]) -&gt; ConfusionMatrix raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-confusion-matrix" aria-label="Permalink to confusion_matrix" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Build a confusion matrix with rows indexing true labels and columns indexing predictions.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-ece" data-search="ece pub fn ece(arrayview[int32], arrayview[double], n_bins? : int32) -&gt; double raise @spec.refused expected calibration error across `n_bins` equal-width confidence bins in `[0, 1]`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn ece(ArrayView[Int32], ArrayView[Double], n_bins? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-ece" aria-label="Permalink to ece" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Expected Calibration Error across <code>n_bins</code> equal-width confidence bins in <code>[0, 1]</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-f1-score" data-search="f1_score pub fn f1_score(arrayview[int32], arrayview[int32], average? : averagekind, pos_label? : int32) -&gt; double raise @spec.refused classification f1 score with `binary`, `macro`, `micro`, or `weighted` averaging.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn f1_score(ArrayView[Int32], ArrayView[Int32], average? : AverageKind, pos_label? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-f1-score" aria-label="Permalink to f1_score" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Classification F1 score with <code>Binary</code>, <code>Macro</code>, <code>Micro</code>, or <code>Weighted</code> averaging.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-hits-at-k" data-search="hits_at_k pub fn hits_at_k(arrayview[int32], k? : int32) -&gt; double raise @spec.refused fraction of 1-based positive target ranks that are `&lt;= k` (link prediction standard).">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn hits_at_k(ArrayView[Int32], k? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-hits-at-k" aria-label="Permalink to hits_at_k" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Fraction of 1-based positive target ranks that are <code>&lt;= k</code> (link prediction standard).</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-huber-loss" data-search="huber_loss pub fn huber_loss(arrayview[double], arrayview[double], delta? : double) -&gt; double raise @spec.refused mean huber loss transitioning from quadratic to linear at threshold `delta`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn huber_loss(ArrayView[Double], ArrayView[Double], delta? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-huber-loss" aria-label="Permalink to huber_loss" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean Huber loss transitioning from quadratic to linear at threshold <code>delta</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-iqm" data-search="iqm pub fn iqm(arrayview[double]) -&gt; double raise @spec.refused interquartile mean (25%-trimmed mean) over finite scores.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn iqm(ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-iqm" aria-label="Permalink to iqm" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Interquartile mean (25%-trimmed mean) over finite scores.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-iqm-bootstrap-ci" data-search="iqm_bootstrap_ci pub fn iqm_bootstrap_ci(array[array[double]], level? : double, n_boot? : int32, seed? : uint64) -&gt; iqmresult raise @spec.refused stratified bootstrap confidence interval for `iqm` across `[tasks][runs]` benchmark matrices.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn iqm_bootstrap_ci(Array[Array[Double]], level? : Double, n_boot? : Int32, seed? : UInt64) -&gt; IqmResult raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-iqm-bootstrap-ci" aria-label="Permalink to iqm_bootstrap_ci" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Stratified bootstrap confidence interval for <code>iqm</code> across <code>[tasks][runs]</code> benchmark matrices.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-log-loss" data-search="log_loss pub fn log_loss(arrayview[int32], array[array[double]], eps? : double) -&gt; double raise @spec.refused multi-class or binary cross-entropy log loss clipping probabilities to `[eps, 1 - eps]`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn log_loss(ArrayView[Int32], Array[Array[Double]], eps? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-log-loss" aria-label="Permalink to log_loss" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Multi-class or binary cross-entropy log loss clipping probabilities to <code>[eps, 1 - eps]</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-mae" data-search="mae pub fn mae(arrayview[double], arrayview[double]) -&gt; double raise @spec.refused mean absolute error between `y_true` and `y_pred`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mae(ArrayView[Double], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-mae" aria-label="Permalink to mae" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean absolute error between <code>y_true</code> and <code>y_pred</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-map-at-k" data-search="map_at_k pub fn map_at_k(array[array[double]], array[array[double]], k? : int32) -&gt; double raise @spec.refused mean average precision at cutoff `k` over a list of ranked queries.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn map_at_k(Array[Array[Double]], Array[Array[Double]], k? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-map-at-k" aria-label="Permalink to map_at_k" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean Average Precision at cutoff <code>k</code> over a list of ranked queries.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-mape" data-search="mape pub fn mape(arrayview[double], arrayview[double], eps? : double) -&gt; double raise @spec.refused mean absolute percentage error guarding zero denominators with `eps`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mape(ArrayView[Double], ArrayView[Double], eps? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-mape" aria-label="Permalink to mape" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean absolute percentage error guarding zero denominators with <code>eps</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-mcc" data-search="mcc pub fn mcc(arrayview[int32], arrayview[int32]) -&gt; double raise @spec.refused matthews correlation coefficient generalizing to binary and multi-class confusion matrices.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mcc(ArrayView[Int32], ArrayView[Int32]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-mcc" aria-label="Permalink to mcc" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Matthews correlation coefficient generalizing to binary and multi-class confusion matrices.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-mrr" data-search="mrr pub fn mrr(array[array[double]], array[array[double]]) -&gt; double raise @spec.refused mean reciprocal rank across ranked queries.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mrr(Array[Array[Double]], Array[Array[Double]]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-mrr" aria-label="Permalink to mrr" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean Reciprocal Rank across ranked queries.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-mse" data-search="mse pub fn mse(arrayview[double], arrayview[double]) -&gt; double raise @spec.refused mean squared error between `y_true` and `y_pred`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mse(ArrayView[Double], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-mse" aria-label="Permalink to mse" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean squared error between <code>y_true</code> and <code>y_pred</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-mse-nd" data-search="mse_nd pub fn mse_nd(@moonvec.ndarray, @moonvec.ndarray) -&gt; double raise @spec.refused mean squared error over two matching `@moonvec.ndarray` tensors.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn mse_nd(@moonvec.NDArray, @moonvec.NDArray) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-mse-nd" aria-label="Permalink to mse_nd" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean squared error over two matching <code>@moonvec.NDArray</code> tensors.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-ndcg-at-k" data-search="ndcg_at_k pub fn ndcg_at_k(arrayview[double], arrayview[double], k? : int32, exp_gain? : bool) -&gt; double raise @spec.refused normalized discounted cumulative gain at cutoff `k`. uses linear gain `rel` by default (`exp_gain=false`) or exponential gain `2^rel - 1` when `exp_gain=true`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn ndcg_at_k(ArrayView[Double], ArrayView[Double], k? : Int32, exp_gain? : Bool) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-ndcg-at-k" aria-label="Permalink to ndcg_at_k" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Normalized Discounted Cumulative Gain at cutoff <code>k</code>. Uses linear gain <code>rel</code> by default (<code>exp_gain=false</code>) or exponential gain <code>2^rel - 1</code> when <code>exp_gain=true</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-pinball-loss" data-search="pinball_loss pub fn pinball_loss(arrayview[double], arrayview[double], quantile? : double) -&gt; double raise @spec.refused mean quantile (pinball) loss for target `quantile` in `(0, 1)`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn pinball_loss(ArrayView[Double], ArrayView[Double], quantile? : Double) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-pinball-loss" aria-label="Permalink to pinball_loss" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Mean quantile (pinball) loss for target <code>quantile</code> in <code>(0, 1)</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-pr-auc" data-search="pr_auc pub fn pr_auc(arrayview[int32], arrayview[double]) -&gt; double raise @spec.refused average precision (step-integrated precision-recall auc) for binary labels `{0, 1}`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn pr_auc(ArrayView[Int32], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-pr-auc" aria-label="Permalink to pr_auc" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Average precision (step-integrated precision-recall AUC) for binary labels <code>{0, 1}</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-precision" data-search="precision pub fn precision(arrayview[int32], arrayview[int32], average? : averagekind, pos_label? : int32) -&gt; double raise @spec.refused classification precision with `binary`, `macro`, `micro`, or `weighted` averaging.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn precision(ArrayView[Int32], ArrayView[Int32], average? : AverageKind, pos_label? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-precision" aria-label="Permalink to precision" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Classification precision with <code>Binary</code>, <code>Macro</code>, <code>Micro</code>, or <code>Weighted</code> averaging.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-r2-nd" data-search="r2_nd pub fn r2_nd(@moonvec.ndarray, @moonvec.ndarray) -&gt; double raise @spec.refused coefficient of determination over two matching `@moonvec.ndarray` tensors.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn r2_nd(@moonvec.NDArray, @moonvec.NDArray) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-r2-nd" aria-label="Permalink to r2_nd" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Coefficient of determination over two matching <code>@moonvec.NDArray</code> tensors.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-r2-score" data-search="r2_score pub fn r2_score(arrayview[double], arrayview[double]) -&gt; double raise @spec.refused coefficient of determination (r^2); returns `1.0` when both arrays are identical and constant.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn r2_score(ArrayView[Double], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-r2-score" aria-label="Permalink to r2_score" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Coefficient of determination (R^2); returns <code>1.0</code> when both arrays are identical and constant.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-recall" data-search="recall pub fn recall(arrayview[int32], arrayview[int32], average? : averagekind, pos_label? : int32) -&gt; double raise @spec.refused classification recall with `binary`, `macro`, `micro`, or `weighted` averaging.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn recall(ArrayView[Int32], ArrayView[Int32], average? : AverageKind, pos_label? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-recall" aria-label="Permalink to recall" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Classification recall with <code>Binary</code>, <code>Macro</code>, <code>Micro</code>, or <code>Weighted</code> averaging.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-rmse" data-search="rmse pub fn rmse(arrayview[double], arrayview[double]) -&gt; double raise @spec.refused root mean squared error between `y_true` and `y_pred`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn rmse(ArrayView[Double], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-rmse" aria-label="Permalink to rmse" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Root mean squared error between <code>y_true</code> and <code>y_pred</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-roc-auc-binary" data-search="roc_auc_binary pub fn roc_auc_binary(arrayview[int32], arrayview[double]) -&gt; double raise @spec.refused exact binary roc-auc using average-rank mann-whitney u equivalence with tie handling.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn roc_auc_binary(ArrayView[Int32], ArrayView[Double]) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-roc-auc-binary" aria-label="Permalink to roc_auc_binary" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Exact binary ROC-AUC using average-rank Mann-Whitney U equivalence with tie handling.</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-roc-auc-multiclass" data-search="roc_auc_multiclass pub fn roc_auc_multiclass(arrayview[int32], array[array[double]], ovr? : bool) -&gt; double raise @spec.refused macro-averaged multi-class roc-auc using one-vs-rest (`ovr=true`) or one-vs-one (`ovr=false`).">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn roc_auc_multiclass(ArrayView[Int32], Array[Array[Double]], ovr? : Bool) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-roc-auc-multiclass" aria-label="Permalink to roc_auc_multiclass" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Macro-averaged multi-class ROC-AUC using One-vs-Rest (<code>ovr=true</code>) or One-vs-One (<code>ovr=false</code>).</p>
+</article>
+<article class="api-item api-item--function" id="api-metrics-top-k-accuracy" data-search="top_k_accuracy pub fn top_k_accuracy(arrayview[int32], array[array[double]], k? : int32) -&gt; double raise @spec.refused fraction of samples whose true label falls within the top `k` highest-scoring classes.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn top_k_accuracy(ArrayView[Int32], Array[Array[Double]], k? : Int32) -&gt; Double raise @spec.Refused</code>
+<a class="anchor" href="#api-metrics-top-k-accuracy" aria-label="Permalink to top_k_accuracy" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Fraction of samples whose true label falls within the top <code>k</code> highest-scoring classes.</p>
+</article>
+</div>
+<div class="api-group">
+<div class="api-group__label">Types &amp; methods &middot; 3 types</div>
+<article class="api-item api-item--enum" id="api-metrics-averagekind" data-search="averagekind pub(all) enum averagekind { averaging strategy for multi-class classification metrics.">
+<div class="api-item__sig">
+<span class="api-item__kind">enum</span>
+<code>pub(all) enum AverageKind {</code>
+<a class="anchor" href="#api-metrics-averagekind" aria-label="Permalink to AverageKind" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Averaging strategy for multi-class classification metrics.</p>
+<ul class="api-fields">
+<li><code>Binary</code> &mdash; Variant of <code>AverageKind</code>.</li>
+<li><code>Macro</code> &mdash; Variant of <code>AverageKind</code>.</li>
+<li><code>Micro</code> &mdash; Variant of <code>AverageKind</code>.</li>
+<li><code>Weighted</code> &mdash; Variant of <code>AverageKind</code>.</li>
+</ul>
+<p class="api-desc"><span class="api-item__kind">derive</span> #derive(Eq, @debug.Debug)</p>
+</article>
+<article class="api-item api-item--struct" id="api-metrics-confusionmatrix" data-search="confusionmatrix pub(all) struct confusionmatrix { confusion matrix over sorted distinct class labels (`rows = true`, `cols = pred`).">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub(all) struct ConfusionMatrix {</code>
+<a class="anchor" href="#api-metrics-confusionmatrix" aria-label="Permalink to ConfusionMatrix" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Confusion matrix over sorted distinct class labels (<code>rows = true</code>, <code>cols = pred</code>).</p>
+<ul class="api-fields">
+<li><code>labels : Array[Int32]</code> &mdash; Field of <code>ConfusionMatrix</code>.</li>
+<li><code>counts : Array[Array[Int32]]</code> &mdash; Field of <code>ConfusionMatrix</code>.</li>
+<li><code>total : Int32</code> &mdash; Field of <code>ConfusionMatrix</code>.</li>
+</ul>
+<p class="api-desc"><span class="api-item__kind">derive</span> #derive(Eq, @debug.Debug)</p>
+</article>
+<article class="api-item api-item--struct" id="api-metrics-iqmresult" data-search="iqmresult pub(all) struct iqmresult { interquartile mean summary paired with its stratified bootstrap confidence interval.">
+<div class="api-item__sig">
+<span class="api-item__kind">struct</span>
+<code>pub(all) struct IqmResult {</code>
+<a class="anchor" href="#api-metrics-iqmresult" aria-label="Permalink to IqmResult" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Interquartile mean summary paired with its stratified bootstrap confidence interval.</p>
+<ul class="api-fields">
+<li><code>iqm : Double</code> &mdash; Field of <code>IqmResult</code>.</li>
+<li><code>ci : @spec.ConfInt</code> &mdash; Field of <code>IqmResult</code>.</li>
+</ul>
+<p class="api-desc"><span class="api-item__kind">derive</span> #derive(Eq, @debug.Debug)</p>
+</article>
+</div>
+</section>
 <section class="api-pkg" id="pkg-laws" data-pkg="moonstat/laws" data-search="moonstat/laws executable specification functions checked by the formal proof pipeline.">
 <div class="api-pkg__head">
 <span class="path">package moonstat/laws</span>
@@ -3841,6 +4704,14 @@
 </div>
 <p class="api-desc">Specification: a confidence interval keeps its lower bound at or below its upper bound.</p>
 </article>
+<article class="api-item api-item--function" id="api-laws-confusion-total-conserved" data-search="confusion_total_conserved pub fn confusion_total_conserved(int32, int32, int32, int32) -&gt; int32 specification: confusion-matrix cell counts sum to the total sample count.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn confusion_total_conserved(Int32, Int32, Int32, Int32) -&gt; Int32</code>
+<a class="anchor" href="#api-laws-confusion-total-conserved" aria-label="Permalink to confusion_total_conserved" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Specification: confusion-matrix cell counts sum to the total sample count.</p>
+</article>
 <article class="api-item api-item--function" id="api-laws-degrees-of-freedom-positive" data-search="degrees_of_freedom_positive pub fn degrees_of_freedom_positive(int32, int32) -&gt; int32 specification: residual degrees of freedom remain positive for a valid design.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -3848,6 +4719,22 @@
 <a class="anchor" href="#api-laws-degrees-of-freedom-positive" aria-label="Permalink to degrees_of_freedom_positive" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Specification: residual degrees of freedom remain positive for a valid design.</p>
+</article>
+<article class="api-item api-item--function" id="api-laws-iqm-trim-bounds" data-search="iqm_trim_bounds pub fn iqm_trim_bounds(int32) -&gt; int32 specification: the 25% interquartile trim keeps between two and `n` observations.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn iqm_trim_bounds(Int32) -&gt; Int32</code>
+<a class="anchor" href="#api-laws-iqm-trim-bounds" aria-label="Permalink to iqm_trim_bounds" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Specification: the 25% interquartile trim keeps between two and <code>n</code> observations.</p>
+</article>
+<article class="api-item api-item--function" id="api-laws-survival-at-risk-monotone" data-search="survival_at_risk_monotone pub fn survival_at_risk_monotone(int32, int32) -&gt; int32 specification: remaining subjects at risk after observed events stay non-negative and conserved.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn survival_at_risk_monotone(Int32, Int32) -&gt; Int32</code>
+<a class="anchor" href="#api-laws-survival-at-risk-monotone" aria-label="Permalink to survival_at_risk_monotone" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Specification: remaining subjects at risk after observed events stay non-negative and conserved.</p>
 </article>
 </div>
 </section>
@@ -3861,7 +4748,7 @@
     <div><h3 data-zh="本卷">This issue</h3><ul><li><a href="./index.html#top">Overview</a></li><li><a href="./guide.html">Guide</a></li><li><a href="./api.html">Reference</a></li><li><a href="./lab.html">Figure lab</a></li></ul></div>
     <div><h3 data-zh="外部入口">Elsewhere</h3><ul><li><a href="https://github.com/moonbitstack/moonstat" target="_blank" rel="noopener">GitHub repository &nearr;</a></li><li><a href="https://mooncakes.io/docs/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io docs &nearr;</a></li><li><a href="https://mooncakes.io/skills/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io skill &nearr;</a></li><li><a href="./api.html#pkg-moonstat">Root facade</a></li></ul></div>
   </div>
-  <div class="sheet colophon__base"><span>Journal of Statistical Inference &middot; Software Article</span><span>moonstat 0.1.2 &middot; 9 packages &middot; MoonBit</span></div>
+  <div class="sheet colophon__base"><span>Journal of Statistical Inference &middot; Software Article</span><span>moonstat 0.2.0 &middot; 10 packages &middot; MoonBit</span></div>
 </footer>
 </body>
 </html>

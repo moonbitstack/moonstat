@@ -308,3 +308,135 @@ pub impl @spec.Family for GammaFamily with fn init_mu(_self, ys) {
   }
   out
 }
+
+///|
+/// Power link function `g(mu) = mu^power` (log link when `power == 0.0`).
+pub(all) struct PowerLink {
+  power : Double
+}
+
+///|
+/// Construct a `PowerLink` with exponent `power`.
+pub fn PowerLink::new(power : Double) -> PowerLink raise @spec.Refused {
+  if power.is_nan() || power.is_inf() {
+    raise @spec.InvalidParam("PowerLink power must be finite")
+  }
+  { power, }
+}
+
+///|
+pub impl @spec.Link for PowerLink with fn link(self, mu) {
+  if mu <= 0.0 {
+    raise @spec.InvalidParam("PowerLink requires mu > 0")
+  }
+  if self.power == 0.0 {
+    @math.ln(mu)
+  } else {
+    @math.pow(mu, self.power)
+  }
+}
+
+///|
+pub impl @spec.Link for PowerLink with fn inv_link(self, eta) {
+  if self.power == 0.0 {
+    @math.exp(eta)
+  } else {
+    @math.pow(@cmp.maximum(1.0e-12, eta), 1.0 / self.power)
+  }
+}
+
+///|
+pub impl @spec.Link for PowerLink with fn deriv(self, mu) {
+  if mu <= 0.0 {
+    raise @spec.InvalidParam("PowerLink deriv requires mu > 0")
+  }
+  if self.power == 0.0 {
+    1.0 / mu
+  } else {
+    self.power * @math.pow(mu, self.power - 1.0)
+  }
+}
+
+///|
+/// Tweedie exponential dispersion family with variance function `V(mu) = mu^var_power`.
+/// Supports Gaussian (`0`), Poisson (`1`), compound Poisson-Gamma (`1 < p < 2`), Gamma (`2`),
+/// and Inverse-Gaussian (`3`).
+pub(all) struct TweedieFamily {
+  var_power : Double
+}
+
+///|
+/// Construct a `TweedieFamily` with variance power `var_power` outside `(0, 1)`.
+pub fn TweedieFamily::new(
+  var_power~ : Double = 1.5,
+) -> TweedieFamily raise @spec.Refused {
+  if var_power.is_nan() || var_power.is_inf() {
+    raise @spec.InvalidParam("TweedieFamily var_power must be finite")
+  }
+  if var_power > 0.0 && var_power < 1.0 {
+    raise @spec.InvalidParam("TweedieFamily var_power is undefined in (0, 1)")
+  }
+  { var_power, }
+}
+
+///|
+pub impl @spec.Family for TweedieFamily with fn name(self) {
+  "Tweedie(p=\{self.var_power})"
+}
+
+///|
+pub impl @spec.Family for TweedieFamily with fn variance(self, mu) {
+  let p = self.var_power
+  if p == 0.0 {
+    1.0
+  } else if mu <= 0.0 {
+    raise @spec.InvalidParam("TweedieFamily variance requires mu > 0")
+  } else {
+    @math.pow(mu, p)
+  }
+}
+
+///|
+pub impl @spec.Family for TweedieFamily with fn deviance_res(self, y, mu) {
+  let p = self.var_power
+  let m = @cmp.maximum(1.0e-12, mu)
+  if p == 0.0 {
+    let d = y - m
+    d * d
+  } else if p == 1.0 {
+    if y <= 0.0 {
+      2.0 * m
+    } else {
+      2.0 * (y * @math.ln(y / m) - (y - m))
+    }
+  } else if p == 2.0 {
+    let y_safe = @cmp.maximum(1.0e-12, y)
+    2.0 * (-@math.ln(y_safe / m) + (y - m) / m)
+  } else {
+    let y_safe = @cmp.maximum(0.0, y)
+    let t1 = if y_safe == 0.0 {
+      0.0
+    } else {
+      @math.pow(y_safe, 2.0 - p) / ((1.0 - p) * (2.0 - p))
+    }
+    let t2 = y_safe * @math.pow(m, 1.0 - p) / (1.0 - p)
+    let t3 = @math.pow(m, 2.0 - p) / (2.0 - p)
+    2.0 * (t1 - t2 + t3)
+  }
+}
+
+///|
+pub impl @spec.Family for TweedieFamily with fn init_mu(self, ys) {
+  let p = self.var_power
+  let out = Array::make(ys.length(), 1.0)
+  for i in 0..<ys.length() {
+    if p >= 2.0 && ys[i] <= 0.0 {
+      raise @spec.InvalidParam("TweedieFamily (p >= 2) requires y > 0")
+    }
+    if p >= 1.0 && p < 2.0 && ys[i] < 0.0 {
+      raise @spec.InvalidParam("TweedieFamily (1 <= p < 2) requires y >= 0")
+    }
+    out[i] = if p == 0.0 { ys[i] } else if ys[i] <= 0.0 { 0.5 } else { ys[i] }
+  }
+  out
+}
