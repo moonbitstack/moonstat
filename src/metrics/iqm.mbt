@@ -1,61 +1,4 @@
 ///|
-/// Harrell's concordance index (C-index) for right-censored survival risk predictions.
-pub fn concordance_index(
-  times : ArrayView[Double],
-  events : ArrayView[Bool],
-  risk_scores : ArrayView[Double],
-) -> Double raise @spec.Refused {
-  let n = times.length()
-  @spec.check_finite_array(times, 2)
-  @spec.check_finite_array(risk_scores, 2)
-  if events.length() != n || risk_scores.length() != n {
-    raise @spec.ShapeMismatch(
-      "times, events, and risk_scores lengths must match",
-    )
-  }
-  let mut concordant = 0.0
-  let mut comparable = 0.0
-  for i = 0; i < n; i = i + 1 {
-    for j = i + 1; j < n; j = j + 1 {
-      let ti = times[i]
-      let tj = times[j]
-      let ei = events[i]
-      let ej = events[j]
-      if ti == tj {
-        if ei && ej {
-          comparable += 1.0
-          if risk_scores[i] == risk_scores[j] {
-            concordant += 1.0
-          } else {
-            concordant += 0.5
-          }
-        }
-      } else if ti < tj && ei {
-        comparable += 1.0
-        if risk_scores[i] > risk_scores[j] {
-          concordant += 1.0
-        } else if risk_scores[i] == risk_scores[j] {
-          concordant += 0.5
-        }
-      } else if tj < ti && ej {
-        comparable += 1.0
-        if risk_scores[j] > risk_scores[i] {
-          concordant += 1.0
-        } else if risk_scores[i] == risk_scores[j] {
-          concordant += 0.5
-        }
-      }
-    }
-  }
-  if comparable == 0.0 {
-    raise @spec.InvalidParam(
-      "no comparable event pairs found for concordance_index",
-    )
-  }
-  concordant / comparable
-}
-
-///|
 /// Interquartile mean summary paired with its stratified bootstrap confidence interval.
 #derive(Eq, @debug.Debug)
 pub(all) struct IqmResult {
@@ -127,4 +70,63 @@ pub fn iqm_bootstrap_ci(
   let lower = @spec.quantile(boots[:], 0.5 * alpha)
   let upper = @spec.quantile(boots[:], 1.0 - 0.5 * alpha)
   { iqm: est, ci: { lower, upper, level, estimate: est, }, }
+}
+
+///|
+/// Mann-Whitney U probability of improvement `P(X > Y) + 0.5 * P(X == Y)`.
+pub fn probability_of_improvement(
+  x : ArrayView[Double],
+  y : ArrayView[Double],
+) -> Double raise @spec.Refused {
+  @spec.check_finite_array(x, 1)
+  @spec.check_finite_array(y, 1)
+  let mut wins = 0.0
+  for xi in x {
+    for yj in y {
+      if xi > yj {
+        wins += 1.0
+      } else if xi == yj {
+        wins += 0.5
+      }
+    }
+  }
+  wins / (x.length() * y.length()).to_double()
+}
+
+///|
+/// Task-averaged probability of improvement across `[tasks][runs]` score matrices (`rliable`).
+pub fn probability_of_improvement_tasks(
+  scores_x : Array[Array[Double]],
+  scores_y : Array[Array[Double]],
+) -> Double raise @spec.Refused {
+  let m = scores_x.length()
+  if m == 0 || scores_y.length() != m {
+    raise @spec.ShapeMismatch(
+      "scores_x and scores_y must have equal non-zero task count",
+    )
+  }
+  let mut acc = 0.0
+  for t = 0; t < m; t = t + 1 {
+    acc += probability_of_improvement(scores_x[t][:], scores_y[t][:])
+  }
+  acc / m.to_double()
+}
+
+///|
+/// `rliable` optimality gap: mean shortfall `max(0, gamma - score)` below threshold `gamma`.
+pub fn optimality_gap(
+  scores : ArrayView[Double],
+  gamma~ : Double = 1.0,
+) -> Double raise @spec.Refused {
+  @spec.check_finite_array(scores, 1)
+  if gamma.is_nan() || gamma.is_inf() {
+    raise @spec.InvalidParam("optimality_gap gamma must be finite")
+  }
+  let mut acc = 0.0
+  for s in scores {
+    if s < gamma {
+      acc += gamma - s
+    }
+  }
+  acc / scores.length().to_double()
 }

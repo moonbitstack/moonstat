@@ -20,13 +20,14 @@ test "psi detects identical vs shifted distributions" {
 }
 
 ///|
-test "log_rank_test separates distinct survival groups" {
-  let t1 : Array[Double] = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
-  let e1 : Array[Bool] = [true, true, true, true, true, true]
-  let t2 : Array[Double] = [10.0, 12.0, 14.0, 16.0, 18.0, 20.0]
-  let e2 : Array[Bool] = [true, true, true, true, false, false]
-  let res = @hyp.log_rank_test(t1[:], e1[:], t2[:], e2[:])
-  assert_eq(res.test_name, "log_rank")
-  assert_true(res.stat > 8.0)
-  assert_true(res.p_value < 0.005)
+test "wasserstein_1d matches SciPy 1.17.1 and mmd_rbf detects shift" {
+  let u1 : Array[Double] = [0.0, 1.0, 3.0]
+  let v1 : Array[Double] = [5.0, 6.0, 8.0]
+  assert_true((@hyp.wasserstein_1d(u1[:], v1[:]) - 5.0).abs() < 1.0e-12)
+  let u2 : Array[Double] = [0.0, 1.0, 3.0, 4.0]
+  let v2 : Array[Double] = [1.0, 2.0, 2.0, 5.0, 7.0]
+  assert_true((@hyp.wasserstein_1d(u2[:], v2[:]) - 1.6).abs() < 1.0e-12)
+  assert_true(@hyp.wasserstein_1d(u1[:], u1[:]).abs() < 1.0e-12)
+  assert_true(@hyp.mmd_rbf(u1[:], u1[:], sigma=1.0).abs() < 1.0e-12)
+  assert_true(@hyp.mmd_rbf(u1[:], v1[:], sigma=1.0) > 0.5)
 }

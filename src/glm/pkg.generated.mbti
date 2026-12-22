@@ -12,6 +12,8 @@ pub fn fit_cox_ph(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_
 
 pub fn fit_glm(Array[Array[Double]], ArrayView[Double], &@spec.Family, &@spec.Link, max_iter? : Int32, tol? : Double) -> GlmFit raise @spec.Refused
 
+pub fn fit_lmm(Array[Array[Double]], ArrayView[Double], groups~ : ArrayView[Int32], z? : Array[Array[Double]], reml? : Bool, max_iter? : Int32, tol? : Double) -> LmmFit raise @spec.Refused
+
 pub fn fit_weibull_aft(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -> WeibullAftFit raise @spec.Refused
 
 pub fn glm_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], &@spec.Family, &@spec.Link, add_intercept? : Bool) -> GlmFit raise @spec.Refused
@@ -22,9 +24,17 @@ pub fn nelson_aalen(ArrayView[Double], ArrayView[Bool]) -> NelsonAalenFit raise 
 
 pub fn ols(Array[Array[Double]], ArrayView[Double], cov_type? : CovType) -> LinearFit raise @spec.Refused
 
+pub fn ols_clustered(Array[Array[Double]], ArrayView[Double], ArrayView[Int32]) -> LinearFit raise @spec.Refused
+
 pub fn ols_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], add_intercept? : Bool, cov_type? : CovType) -> LinearFit raise @spec.Refused
 
+pub fn ols_hac(Array[Array[Double]], ArrayView[Double], max_lags? : Int32) -> LinearFit raise @spec.Refused
+
 pub fn wls(Array[Array[Double]], ArrayView[Double], ArrayView[Double], cov_type? : CovType) -> LinearFit raise @spec.Refused
+
+pub fn wls_clustered(Array[Array[Double]], ArrayView[Double], ArrayView[Double], ArrayView[Int32]) -> LinearFit raise @spec.Refused
+
+pub fn wls_hac(Array[Array[Double]], ArrayView[Double], ArrayView[Double], max_lags? : Int32) -> LinearFit raise @spec.Refused
 
 // Errors
 
@@ -115,6 +125,23 @@ pub struct LinearFit {
   df_resid : Int32
 }
 pub fn LinearFit::predict(Self, Array[Array[Double]]) -> Array[Double] raise @spec.Refused
+
+#derive(Eq, @debug.Debug)
+pub struct LmmFit {
+  fixed_effects : Array[Double]
+  fixed_se : Array[Double]
+  z_stats : Array[Double]
+  p_values : Array[Double]
+  random_cov : Array[Array[Double]]
+  resid_var : Double
+  random_effects : Map[Int32, Array[Double]]
+  log_lik : Double
+  aic : Double
+  bic : Double
+  reml : Bool
+  converged : Bool
+  iters : Int32
+}
 
 pub(all) struct LogLink {
 }

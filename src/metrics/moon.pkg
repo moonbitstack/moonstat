@@ -3,6 +3,7 @@ import {
   "moonbitlang/core/debug",
   "moonbitlang/core/math",
   "moonbitstack/moonrand/key",
+  "moonbitstack/moonstat/dist",
   "moonbitstack/moonstat/spec",
   "moonbitstack/moonvec",
 }

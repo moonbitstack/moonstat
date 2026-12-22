@@ -90,6 +90,21 @@ pub fn ChiSquared::sf(Self, Double) -> Double
 pub fn ChiSquared::variance(Self) -> Double?
 pub impl @spec.ContinuousDist for ChiSquared
 
+pub struct Dirichlet {
+  alpha : Array[Double]
+  alpha0 : Double
+  log_norm : Double
+}
+pub fn Dirichlet::dim(Self) -> Int32
+pub fn Dirichlet::entropy(Self) -> Double
+pub fn Dirichlet::log_pdf(Self, ArrayView[Double]) -> Double raise @spec.Refused
+pub fn Dirichlet::mean(Self) -> Array[Double]
+pub fn Dirichlet::new(ArrayView[Double]) -> Self raise @spec.Refused
+pub fn Dirichlet::pdf(Self, ArrayView[Double]) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Dirichlet::sample(Self, R) -> Array[Double]
+pub fn[R : @contract.Rng] Dirichlet::sample_n(Self, R, Int32) -> Array[Array[Double]] raise @spec.Refused
+pub fn Dirichlet::variance(Self) -> Array[Double]
+
 #derive(Eq, @debug.Debug)
 pub struct Exponential {
   rate : Double
@@ -201,6 +216,32 @@ pub fn LogNormal::sf(Self, Double) -> Double
 pub fn LogNormal::variance(Self) -> Double?
 pub impl @spec.ContinuousDist for LogNormal
 
+pub struct Multinomial {
+  n : Int32
+  probs : Array[Double]
+}
+pub fn Multinomial::log_pmf(Self, ArrayView[Int32]) -> Double raise @spec.Refused
+pub fn Multinomial::mean(Self) -> Array[Double]
+pub fn Multinomial::new(Int32, ArrayView[Double]) -> Self raise @spec.Refused
+pub fn Multinomial::pmf(Self, ArrayView[Int32]) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Multinomial::sample(Self, R) -> Array[Int32]
+pub fn[R : @contract.Rng] Multinomial::sample_n(Self, R, Int32) -> Array[Array[Int32]] raise @spec.Refused
+
+pub struct MvNormal {
+  mean : Array[Double]
+  cov : Array[Array[Double]]
+  chol : Array[Array[Double]]
+  log_det : Double
+}
+pub fn MvNormal::dim(Self) -> Int32
+pub fn MvNormal::entropy(Self) -> Double
+pub fn MvNormal::kl_div(Self, Self) -> Double raise @spec.Refused
+pub fn MvNormal::log_pdf(Self, ArrayView[Double]) -> Double raise @spec.Refused
+pub fn MvNormal::new(ArrayView[Double], Array[Array[Double]]) -> Self raise @spec.Refused
+pub fn MvNormal::pdf(Self, ArrayView[Double]) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] MvNormal::sample(Self, R) -> Array[Double]
+pub fn[R : @contract.Rng] MvNormal::sample_n(Self, R, Int32) -> Array[Array[Double]] raise @spec.Refused
+
 #derive(Eq, @debug.Debug)
 pub struct NegBinomial {
   r : Double
@@ -295,6 +336,20 @@ pub fn[R : @contract.Rng] Weibull::sample(Self, R) -> Double
 pub fn Weibull::sf(Self, Double) -> Double
 pub fn Weibull::variance(Self) -> Double?
 pub impl @spec.ContinuousDist for Weibull
+
+pub struct Wishart {
+  df : Double
+  scale : Array[Array[Double]]
+  chol : Array[Array[Double]]
+  log_det : Double
+}
+pub fn Wishart::dim(Self) -> Int32
+pub fn Wishart::entropy(Self) -> Double
+pub fn Wishart::log_pdf(Self, Array[Array[Double]]) -> Double raise @spec.Refused
+pub fn Wishart::mean(Self) -> Array[Array[Double]]
+pub fn Wishart::new(Double, Array[Array[Double]]) -> Self raise @spec.Refused
+pub fn Wishart::pdf(Self, Array[Array[Double]]) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Wishart::sample(Self, R) -> Array[Array[Double]]
 
 // Type aliases
 

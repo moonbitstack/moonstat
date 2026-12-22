@@ -1,7 +1,10 @@
 // Spec: https://www.statsmodels.org/stable/tsa.html
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/math",
   "moonbitstack/moonstat/dist",
   "moonbitstack/moonstat/glm",
   "moonbitstack/moonstat/spec",
+  "moonbitstack/moonvec",
+  "moonbitstack/moonvec/linalg",
 }

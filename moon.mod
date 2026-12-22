@@ -1,6 +1,6 @@
 name = "moonbitstack/moonstat"
 
-version = "0.2.1"
+version = "0.2.2"
 
 readme = "README.md"
 
@@ -17,8 +17,13 @@ keywords = [
   "bootstrap",
   "glm",
   "ols",
+  "survival",
+  "mixed-models",
   "time-series",
   "arima",
+  "sarimax",
+  "kalman",
+  "metrics",
   "scientific-computing",
 ]
 
@@ -29,6 +34,6 @@ source = "src"
 import {
   "moonbitstack/moonmath@0.4.2",
   "moonbitstack/moonrand@0.2.3",
-  "moonbitstack/moonvec@0.2.4",
-  "moonbitstack/moondata@0.3.1",
+  "moonbitstack/moonvec@0.2.5",
+  "moonbitstack/moondata@0.3.2",
 }

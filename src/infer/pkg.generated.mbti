@@ -23,11 +23,23 @@ pub fn mean_diff_ci(ArrayView[Double], ArrayView[Double], equal_var? : Bool, lev
 
 pub fn mean_z_ci(ArrayView[Double], sigma~ : Double, level? : Double) -> @spec.ConfInt raise @spec.Refused
 
+pub fn noncentral_f_cdf(Double, Double, Double, Double) -> Double raise @spec.Refused
+
+pub fn noncentral_t_cdf(Double, Double, Double) -> Double raise @spec.Refused
+
 pub fn omega_squared(Double, Double, Double, Double) -> Double raise @spec.Refused
+
+pub fn power_anova_oneway(effect_f~ : Double, k_groups~ : Int32, n_per_group~ : Int32, alpha? : Double) -> Double raise @spec.Refused
+
+pub fn power_proportion_2samp(p1~ : Double, p2~ : Double, n1~ : Int32, n2? : Int32, alpha? : Double, alternative? : @spec.Alternative) -> Double raise @spec.Refused
+
+pub fn power_t_test(effect_size~ : Double, n~ : Int32, alpha? : Double, kind? : String, alternative? : @spec.Alternative) -> Double raise @spec.Refused
 
 pub fn power_z_test(Double, Int32, alpha? : Double, alternative? : @spec.Alternative) -> Double raise @spec.Refused
 
 pub fn proportion_ci(Int32, Int32, level? : Double, method_? : PropMethod) -> @spec.ConfInt raise @spec.Refused
+
+pub fn sample_size_t_test(effect_size~ : Double, power? : Double, alpha? : Double, kind? : String, alternative? : @spec.Alternative) -> Int32 raise @spec.Refused
 
 pub fn sample_size_z_test(Double, power? : Double, alpha? : Double, alternative? : @spec.Alternative) -> Int32 raise @spec.Refused
 

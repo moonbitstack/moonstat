@@ -11,6 +11,10 @@ pub fn acf(ArrayView[Double], nlags? : Int32) -> Array[Double] raise @spec.Refus
 
 pub fn adf_test(ArrayView[Double], max_lag? : Int32) -> @spec.TestResult raise @spec.Refused
 
+pub fn auto_arima(ArrayView[Double], max_p? : Int32, max_d? : Int32, max_q? : Int32, ic? : String) -> AutoArimaResult raise @spec.Refused
+
+pub fn coint_test(ArrayView[Double], ArrayView[Double], max_lag? : Int32) -> @spec.TestResult raise @spec.Refused
+
 pub fn decompose(ArrayView[Double], period~ : Int32, kind? : DecomposeKind) -> DecomposeResult raise @spec.Refused
 
 pub fn diff(ArrayView[Double], order? : Int32) -> Array[Double] raise @spec.Refused
@@ -19,7 +23,19 @@ pub fn fit_ar(ArrayView[Double], Int32) -> ArFit raise @spec.Refused
 
 pub fn fit_arima(ArrayView[Double], p~ : Int32, d~ : Int32) -> ArimaFit raise @spec.Refused
 
+pub fn fit_sarimax(ArrayView[Double], p~ : Int32, d~ : Int32, q~ : Int32, sp? : Int32, sd? : Int32, sq? : Int32, s? : Int32, exog? : Array[Array[Double]]) -> SarimaxFit raise @spec.Refused
+
+pub fn granger_causality(ArrayView[Double], ArrayView[Double], max_lag? : Int32) -> @spec.TestResult raise @spec.Refused
+
 pub fn holt(ArrayView[Double], alpha? : Double, beta? : Double) -> EtsFit raise @spec.Refused
+
+pub fn holt_winters(ArrayView[Double], period~ : Int32, alpha? : Double, beta? : Double, gamma? : Double, phi? : Double, kind? : DecomposeKind) -> EtsFit raise @spec.Refused
+
+pub fn kalman_filter(Array[Array[Double]], KalmanSpec) -> KalmanResult raise @spec.Refused
+
+pub fn kalman_smooth(Array[Array[Double]], KalmanSpec) -> KalmanResult raise @spec.Refused
+
+pub fn kpss_test(ArrayView[Double], regression? : String, nlags? : Int32) -> @spec.TestResult raise @spec.Refused
 
 pub fn ljung_box(ArrayView[Double], lags? : Int32) -> @spec.TestResult raise @spec.Refused
 
@@ -50,6 +66,15 @@ pub struct ArimaFit {
 pub fn ArimaFit::forecast(Self, Int32) -> Array[Double] raise @spec.Refused
 
 #derive(Eq, @debug.Debug)
+pub struct AutoArimaResult {
+  best_p : Int32
+  best_d : Int32
+  best_q : Int32
+  ic_value : Double
+  fit : SarimaxFit
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum DecomposeKind {
   Additive
   Multiplicative
@@ -71,6 +96,52 @@ pub struct EtsFit {
   sse : Double
 }
 pub fn EtsFit::forecast(Self, Int32) -> Array[Double] raise @spec.Refused
+pub fn EtsFit::forecast_seasonal(Self, Int32, period~ : Int32, phi? : Double, kind? : DecomposeKind) -> Array[Double] raise @spec.Refused
+
+#derive(Eq, @debug.Debug)
+pub struct KalmanResult {
+  filtered_means : Array[Array[Double]]
+  filtered_covs : Array[Array[Array[Double]]]
+  predicted_means : Array[Array[Double]]
+  predicted_covs : Array[Array[Array[Double]]]
+  smoothed_means : Array[Array[Double]]
+  smoothed_covs : Array[Array[Array[Double]]]
+  log_lik : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct KalmanSpec {
+  transition : Array[Array[Double]]
+  observation : Array[Array[Double]]
+  process_cov : Array[Array[Double]]
+  obs_cov : Array[Array[Double]]
+  init_mean : Array[Double]
+  init_cov : Array[Array[Double]]
+}
+
+#derive(Eq, @debug.Debug)
+pub struct SarimaxFit {
+  p : Int32
+  d : Int32
+  q : Int32
+  sp : Int32
+  sd : Int32
+  sq : Int32
+  s : Int32
+  intercept : Double
+  ar : Array[Double]
+  ma : Array[Double]
+  sar : Array[Double]
+  sma : Array[Double]
+  exog_coef : Array[Double]
+  residuals : Array[Double]
+  sigma2 : Double
+  history_diff : Array[Double]
+  raw_history : Array[Double]
+  aic : Double
+  bic : Double
+}
+pub fn SarimaxFit::forecast(Self, Int32, exog_future? : Array[Array[Double]], level? : Double) -> (Array[Double], Array[Double], Array[Double]) raise @spec.Refused
 
 // Type aliases
 

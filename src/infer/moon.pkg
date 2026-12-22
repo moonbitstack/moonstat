@@ -2,6 +2,8 @@
 import {
   "moonbitlang/core/cmp",
   "moonbitlang/core/debug",
+  "moonbitlang/core/math",
+  "moonbitstack/moonmath/special",
   "moonbitstack/moonstat/dist",
   "moonbitstack/moonstat/spec",
 }

@@ -10,6 +10,10 @@ import {
 // Values
 pub fn accuracy(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
 
+pub fn adjusted_mutual_info(ArrayView[Int32], ArrayView[Int32], average? : String) -> Double raise @spec.Refused
+
+pub fn adjusted_rand_index(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
+
 pub fn brier_score(ArrayView[Int32], ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn cohen_kappa(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
@@ -18,13 +22,21 @@ pub fn concordance_index(ArrayView[Double], ArrayView[Bool], ArrayView[Double]) 
 
 pub fn confusion_matrix(ArrayView[Int32], ArrayView[Int32]) -> ConfusionMatrix raise @spec.Refused
 
+pub fn diebold_mariano(ArrayView[Double], ArrayView[Double], h? : Int32, power? : Int32) -> @spec.TestResult raise @spec.Refused
+
 pub fn ece(ArrayView[Int32], ArrayView[Double], n_bins? : Int32) -> Double raise @spec.Refused
 
 pub fn f1_score(ArrayView[Int32], ArrayView[Int32], average? : AverageKind, pos_label? : Int32) -> Double raise @spec.Refused
 
+pub fn fleiss_kappa(Array[Array[Int32]]) -> Double raise @spec.Refused
+
+pub fn fowlkes_mallows(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
+
 pub fn hits_at_k(ArrayView[Int32], k? : Int32) -> Double raise @spec.Refused
 
 pub fn huber_loss(ArrayView[Double], ArrayView[Double], delta? : Double) -> Double raise @spec.Refused
+
+pub fn integrated_brier_score(ArrayView[Double], ArrayView[Bool], Array[Array[Double]], ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn iqm(ArrayView[Double]) -> Double raise @spec.Refused
 
@@ -48,11 +60,19 @@ pub fn mse_nd(@moonvec.NDArray, @moonvec.NDArray) -> Double raise @spec.Refused
 
 pub fn ndcg_at_k(ArrayView[Double], ArrayView[Double], k? : Int32, exp_gain? : Bool) -> Double raise @spec.Refused
 
+pub fn normalized_mutual_info(ArrayView[Int32], ArrayView[Int32], average? : String) -> Double raise @spec.Refused
+
+pub fn optimality_gap(ArrayView[Double], gamma? : Double) -> Double raise @spec.Refused
+
 pub fn pinball_loss(ArrayView[Double], ArrayView[Double], quantile? : Double) -> Double raise @spec.Refused
 
 pub fn pr_auc(ArrayView[Int32], ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn precision(ArrayView[Int32], ArrayView[Int32], average? : AverageKind, pos_label? : Int32) -> Double raise @spec.Refused
+
+pub fn probability_of_improvement(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn probability_of_improvement_tasks(Array[Array[Double]], Array[Array[Double]]) -> Double raise @spec.Refused
 
 pub fn r2_nd(@moonvec.NDArray, @moonvec.NDArray) -> Double raise @spec.Refused
 
@@ -67,6 +87,8 @@ pub fn roc_auc_binary(ArrayView[Int32], ArrayView[Double]) -> Double raise @spec
 pub fn roc_auc_multiclass(ArrayView[Int32], Array[Array[Double]], ovr? : Bool) -> Double raise @spec.Refused
 
 pub fn top_k_accuracy(ArrayView[Int32], Array[Array[Double]], k? : Int32) -> Double raise @spec.Refused
+
+pub fn v_measure_score(ArrayView[Int32], ArrayView[Int32], beta? : Double) -> VMeasureResult raise @spec.Refused
 
 // Errors
 
@@ -90,6 +112,13 @@ pub(all) struct ConfusionMatrix {
 pub(all) struct IqmResult {
   iqm : Double
   ci : @spec.ConfInt
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct VMeasureResult {
+  homogeneity : Double
+  completeness : Double
+  v_measure : Double
 }
 
 // Type aliases
