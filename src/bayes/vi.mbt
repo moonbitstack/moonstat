@@ -40,6 +40,10 @@ pub fn[P : LogPosterior, R : @contract.Rng] advi_fit(
   let omega = Array::make(d, -0.5)
   let g2_mu = Array::make(d, 1.0e-6)
   let g2_omega = Array::make(d, 1.0e-6)
+  let is_full = kind == FullRank
+  // Lower-triangular off-diagonal Cholesky entries stored flat (`l_low[i * d + j]`, `j < i`).
+  let l_low = Array::make(d * d, 0.0)
+  let g2_l = Array::make(d * d, 1.0e-6)
   let elbo_history : Array[Double] = []
   let mut converged = false
   let mut prev_elbo = @double.neg_infinity
@@ -47,18 +51,32 @@ pub fn[P : LogPosterior, R : @contract.Rng] advi_fit(
   for it = 0; it < iters; it = it + 1 {
     let grad_mu = Array::make(d, 0.0)
     let grad_omega = Array::make(d, 0.0)
+    let grad_l = Array::make(d * d, 0.0)
     let mut elbo = 0.0
     for _ in 0..<n_mc {
       let eta = Array::makei(d, fn(_) {
         @moonrand.normalvariate(rng, mu=0.0, sigma=1.0)
       })
-      let z = Array::makei(d, fn(i) { mu[i] + @math.exp(omega[i]) * eta[i] })
+      let z = Array::makei(d, fn(i) {
+        let mut val = mu[i] + @math.exp(omega[i]) * eta[i]
+        if is_full {
+          for j = 0; j < i; j = j + 1 {
+            val += l_low[i * d + j] * eta[j]
+          }
+        }
+        val
+      })
       let (lp, g) = model.log_prob_grad(z[:])
       elbo += lp
       for i = 0; i < d; i = i + 1 {
         let s = @math.exp(omega[i])
         grad_mu[i] += g[i]
         grad_omega[i] += g[i] * eta[i] * s
+        if is_full {
+          for j = 0; j < i; j = j + 1 {
+            grad_l[i * d + j] += g[i] * eta[j]
+          }
+        }
       }
     }
     elbo /= mcf
@@ -74,6 +92,17 @@ pub fn[P : LogPosterior, R : @contract.Rng] advi_fit(
         min=-10.0,
         max=5.0,
       )
+      if is_full {
+        for j = 0; j < i; j = j + 1 {
+          let idx = i * d + j
+          let gl = grad_l[idx] / mcf
+          g2_l[idx] += gl * gl
+          l_low[idx] = (l_low[idx] + step_size * gl / g2_l[idx].sqrt()).clamp(
+            min=-20.0,
+            max=20.0,
+          )
+        }
+      }
     }
     let total_elbo = elbo + entropy
     elbo_history.push(total_elbo)
@@ -83,6 +112,16 @@ pub fn[P : LogPosterior, R : @contract.Rng] advi_fit(
     }
     prev_elbo = total_elbo
   }
-  let std = Array::makei(d, fn(i) { @math.exp(omega[i]) })
+  let std = Array::makei(d, fn(i) {
+    let diag = @math.exp(omega[i])
+    let mut var_i = diag * diag
+    if is_full {
+      for j = 0; j < i; j = j + 1 {
+        let lij = l_low[i * d + j]
+        var_i += lij * lij
+      }
+    }
+    var_i.sqrt()
+  })
   { kind, mean: mu, std, elbo_history, converged, }
 }

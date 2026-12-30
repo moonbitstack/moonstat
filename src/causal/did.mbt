@@ -91,3 +91,33 @@ pub fn event_study_did(
   }
   out
 }
+
+///|
+/// Joint Wald chi-square parallel pre-trends test across pre-treatment (`t < ref_period`) event-study effects.
+pub fn pre_trend_test(
+  effects : Array[(Int32, CausalEffect)],
+  ref_period~ : Int32 = -1,
+) -> @spec.TestResult raise @spec.Refused {
+  let mut chi2 = 0.0
+  let mut k = 0
+  for item in effects {
+    let (t, eff) = item
+    if t < ref_period && eff.se > 0.0 {
+      chi2 += eff.z_stat * eff.z_stat
+      k += 1
+    }
+  }
+  if k == 0 {
+    raise @spec.InsufficientData(need=1, got=0)
+  }
+  let df = k.to_double()
+  let p_val = @dist.ChiSquared::new(df).sf(chi2)
+  {
+    test_name: "did_pre_trend",
+    stat: chi2,
+    p_value: p_val,
+    df: Some(df),
+    ci: None,
+    effect: None,
+  }
+}

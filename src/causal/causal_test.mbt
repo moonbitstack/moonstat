@@ -91,4 +91,32 @@ test "double_ml_plr, diff_in_diff, iv_2sls, and rdd_local_poly recover effects" 
   }
   let rdd = @causal.rdd_local_poly(ry[:], rx[:], 0.0, 1.0)
   assert_true((rdd.estimate - 5.0).abs() < 0.2)
+
+  let wh = @causal.wu_hausman_test(iy[:], id[:], iz, ix)
+  assert_eq(wh.test_name, "wu_hausman")
+  assert_true(wh.stat >= 0.0 && wh.p_value >= 0.0 && wh.p_value <= 1.0)
+
+  let es_y : Array[Double] = []
+  let es_t : Array[Int32] = []
+  let es_rel : Array[Int32] = []
+  for g = 0; g < 2; g = g + 1 {
+    for rel = -3; rel <= 1; rel = rel + 1 {
+      for r = 0; r < 4; r = r + 1 {
+        es_t.push(g)
+        es_rel.push(rel)
+        let eff = if g == 1 && rel >= 0 { 3.0 } else { 0.0 }
+        es_y.push(
+          1.0 +
+          g.to_double() +
+          0.2 * rel.to_double() +
+          eff +
+          0.01 * r.to_double(),
+        )
+      }
+    }
+  }
+  let es = @causal.event_study_did(es_y[:], es_t[:], es_rel[:], ref_period=-1)
+  let pt = @causal.pre_trend_test(es, ref_period=-1)
+  assert_eq(pt.test_name, "did_pre_trend")
+  assert_true(pt.p_value > 0.5)
 }

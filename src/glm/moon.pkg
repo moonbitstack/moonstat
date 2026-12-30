@@ -5,6 +5,7 @@ import {
   "moonbitlang/core/double",
   "moonbitlang/core/math",
   "moonbitstack/moondata/col",
+  "moonbitstack/moonmath/special",
   "moonbitstack/moonstat/dist",
   "moonbitstack/moonstat/spec",
   "moonbitstack/moonvec",

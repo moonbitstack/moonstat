@@ -50,3 +50,85 @@ pub fn vif(x : Array[Array[Double]]) -> Array[Double] raise @spec.Refused {
   }
   out
 }
+
+///|
+fn neg_binom_log_lik(
+  y : ArrayView[Double],
+  mu : ArrayView[Double],
+  alpha : Double,
+) -> Double {
+  let r = 1.0 / alpha
+  let mut ll = 0.0
+  for i = 0; i < y.length(); i = i + 1 {
+    let yi = y[i]
+    let mui = mu[i].max(1.0e-12)
+    ll += @special.lgamma(yi + r) -
+      @special.lgamma(r) -
+      @special.lgamma(yi + 1.0) +
+      r * @math.ln(r / (r + mui)) +
+      yi * @math.ln(mui / (r + mui))
+  }
+  ll
+}
+
+///|
+/// Alternating MLE for Negative Binomial GLM (`log` link) jointly estimating `beta` and dispersion `alpha`.
+/// Returns `(fit, alpha)`.
+pub fn fit_neg_binomial(
+  x : Array[Array[Double]],
+  y : ArrayView[Double],
+  max_iter~ : Int32 = 20,
+  tol~ : Double = 1.0e-6,
+) -> (GlmFit, Double) raise @spec.Refused {
+  let (_, n, _) = mat_from_rows(x)
+  @spec.check_finite_array(y, 2)
+  if y.length() != n {
+    raise @spec.ShapeMismatch("x and y row counts must match")
+  }
+  for yi in y {
+    if yi < 0.0 {
+      raise @spec.InvalidParam("fit_neg_binomial requires y >= 0")
+    }
+  }
+  let mut alpha = 1.0
+  let mut fit = fit_glm(x, y, NegBinomialFamily::new(alpha~), LogLink::new())
+  let phi = 0.5 * (5.0.sqrt() - 1.0)
+  for _ in 0..<max_iter {
+    let mu = fit.fitted
+    // Golden-section search on log(alpha) in [-9, 4] maximizing exact NB log-likelihood.
+    let mut lo = -9.0
+    let mut hi = 4.0
+    let mut c = hi - phi * (hi - lo)
+    let mut d = lo + phi * (hi - lo)
+    let mut fc = neg_binom_log_lik(y, mu[:], @math.exp(c))
+    let mut fd = neg_binom_log_lik(y, mu[:], @math.exp(d))
+    for _gs = 0; _gs < 40; _gs = _gs + 1 {
+      if fc < fd {
+        lo = c
+        c = d
+        fc = fd
+        d = lo + phi * (hi - lo)
+        fd = neg_binom_log_lik(y, mu[:], @math.exp(d))
+      } else {
+        hi = d
+        d = c
+        fd = fc
+        c = hi - phi * (hi - lo)
+        fc = neg_binom_log_lik(y, mu[:], @math.exp(c))
+      }
+    }
+    let next_alpha = @math.exp(0.5 * (lo + hi)).clamp(min=1.0e-4, max=50.0)
+    fit = fit_glm(
+      x,
+      y,
+      NegBinomialFamily::new(alpha=next_alpha),
+      LogLink::new(),
+    )
+    if (next_alpha - alpha).abs() < tol * (1.0 + alpha) {
+      alpha = next_alpha
+      break
+    }
+    alpha = next_alpha
+  }
+  (fit, alpha)
+}

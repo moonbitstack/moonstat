@@ -16,7 +16,7 @@
 <body>
 <a class="skip" href="#api-main">Skip to the reference</a>
 <header class="masthead">
-  <div class="masthead__meta"><div class="sheet masthead__strip"><span class="journal-name">Journal of Statistical Inference</span><span class="journal-meta">Vol. 0.1 &middot; Software Article &middot; moonstat <!--gen:version-->0.3.0<!--/gen--></span></div></div>
+  <div class="masthead__meta"><div class="sheet masthead__strip"><span class="journal-name">Journal of Statistical Inference</span><span class="journal-meta">Vol. 0.1 &middot; Software Article &middot; moonstat <!--gen:version-->0.3.1<!--/gen--></span></div></div>
   <div class="masthead__bar"><div class="sheet masthead__inner">
     <a class="brand" href="./index.html" aria-label="moonstat overview"><img src="assets/logo.svg" alt="" width="48" height="32"><span class="brand__text"><span class="brand__word">moonstat</span><span class="brand__sub">statistical inference &middot; moonbit</span></span></a>
     <nav class="mainnav" aria-label="Primary">
@@ -58,7 +58,7 @@
       <div class="pagehead__side">
         <div class="abstract">
           <div class="abstract__label"><span>Index card</span><span>API reference</span></div>
-          <p data-zh="本页共收录 1031 条公开声明，分布于 12 个包。左侧按包索引导航；在检索框输入函数名、类型名或说明文字可即时筛选。" data-en="This page indexes 1031 public declarations across 12 packages. Use the package rail on the left and type a symbol or phrase into the search field to filter entries immediately.">This page indexes 1031 public declarations across 12 packages. Use the package rail on the left and type a symbol or phrase into the search field to filter entries immediately.</p>
+          <p data-zh="本页共收录 1051 条公开声明，分布于 12 个包。左侧按包索引导航；在检索框输入函数名、类型名或说明文字可即时筛选。" data-en="This page indexes 1051 public declarations across 12 packages. Use the package rail on the left and type a symbol or phrase into the search field to filter entries immediately.">This page indexes 1051 public declarations across 12 packages. Use the package rail on the left and type a symbol or phrase into the search field to filter entries immediately.</p>
         </div>
         <div class="api-tools">
           <label class="api-search" for="api-search">
@@ -66,7 +66,7 @@
             <input id="api-search" type="search" placeholder="Filter symbols or phrases&hellip;" data-zh-placeholder="筛选符号或说明…" autocomplete="off" spellcheck="false" aria-label="Filter API entries">
             <kbd class="api-kbd" aria-hidden="true">/</kbd>
           </label>
-          <span class="api-count" id="api-count" data-zh="全部 1031 条">All 1031 entries</span>
+          <span class="api-count" id="api-count" data-zh="全部 1051 条">All 1051 entries</span>
         </div>
       </div>
     </div>
@@ -1407,6 +1407,14 @@
 </div>
 <p class="api-desc">Fit a Cox proportional hazards model by Newton-Raphson with backtracking line search.</p>
 </article>
+<article class="api-item api-item--function" id="api-moonstat-fit-cox-stratified" data-search="fit_cox_stratified pub fn fit_cox_stratified(array[array[double]], arrayview[double], arrayview[int32], arrayview[int32], ties? : @glm.tiemethod, max_iter? : int32, tol? : double) -&gt; @glm.coxphfit raise @spec.refused stratified cox proportional hazards regression summing partial log-likelihoods across `strata`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn fit_cox_stratified(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], ArrayView[Int32], ties? : @glm.TieMethod, max_iter? : Int32, tol? : Double) -&gt; @glm.CoxPhFit raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-fit-cox-stratified" aria-label="Permalink to fit_cox_stratified" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Stratified Cox proportional hazards regression summing partial log-likelihoods across <code>strata</code>.</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-fit-garch" data-search="fit_garch pub fn fit_garch(arrayview[double], kind? : @ts.garchkind) -&gt; @ts.garchfit raise @spec.refused fits `garch(1,1)`, `egarch(1,1)`, or `gjr-garch(1,1)` by gaussian qmle grid + coordinate refinement.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -1438,6 +1446,14 @@
 <a class="anchor" href="#api-moonstat-fit-lognormal-aft" aria-label="Permalink to fit_lognormal_aft" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Fits a log-normal AFT model via Newton-Raphson / IRLS on <code>log(duration)</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-fit-neg-binomial" data-search="fit_neg_binomial pub fn fit_neg_binomial(array[array[double]], arrayview[double], max_iter? : int32, tol? : double) -&gt; (@glm.glmfit, double) raise @spec.refused alternating mle for negative binomial glm (`log` link) jointly estimating `beta` and dispersion `alpha`. returns `(fit, alpha)`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn fit_neg_binomial(Array[Array[Double]], ArrayView[Double], max_iter? : Int32, tol? : Double) -&gt; (@glm.GlmFit, Double) raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-fit-neg-binomial" aria-label="Permalink to fit_neg_binomial" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Alternating MLE for Negative Binomial GLM (<code>log</code> link) jointly estimating <code>beta</code> and dispersion <code>alpha</code>. Returns <code>(fit, alpha)</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-fit-sarimax" data-search="fit_sarimax pub fn fit_sarimax(arrayview[double], p~ : int32, d~ : int32, q~ : int32, sp? : int32, sd? : int32, sq? : int32, s? : int32, exog? : array[array[double]]) -&gt; @ts.sarimaxfit raise @spec.refused fit a `sarimax(p,d,q)(sp,sd,sq,s)` model via two-stage hannan-rissanen conditional least squares.">
 <div class="api-item__sig">
@@ -1623,13 +1639,13 @@
 </div>
 <p class="api-desc">Jarque-Bera omnibus test of normality based on sample skewness and kurtosis.</p>
 </article>
-<article class="api-item api-item--function" id="api-moonstat-johansen-test" data-search="johansen_test pub fn johansen_test(array[array[double]], lag? : int32) -&gt; @spec.testresult raise @spec.refused simplified johansen trace statistic proxy based on canonical residual variance ratio across `data`.">
+<article class="api-item api-item--function" id="api-moonstat-johansen-test" data-search="johansen_test pub fn johansen_test(array[array[double]], lag? : int32) -&gt; @spec.testresult raise @spec.refused multivariate johansen cointegration trace test (rank `r = 0`) using canonical correlation eigenvalues.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn johansen_test(Array[Array[Double]], lag? : Int32) -&gt; @spec.TestResult raise @spec.Refused</code>
 <a class="anchor" href="#api-moonstat-johansen-test" aria-label="Permalink to johansen_test" title="Permalink">&para;</a>
 </div>
-<p class="api-desc">Simplified Johansen trace statistic proxy based on canonical residual variance ratio across <code>data</code>.</p>
+<p class="api-desc">Multivariate Johansen cointegration trace test (rank <code>r = 0</code>) using canonical correlation eigenvalues.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-js-divergence" data-search="js_divergence pub fn js_divergence(arrayview[double], arrayview[double], base? : double) -&gt; double raise @spec.refused symmetric jensen-shannon divergence between two non-negative discrete distributions. bounded in `[0, 1]` when `base = 2.0`.">
 <div class="api-item__sig">
@@ -1726,6 +1742,14 @@
 <a class="anchor" href="#api-moonstat-ljung-box" aria-label="Permalink to ljung_box" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Ljung-Box portmanteau test for autocorrelation up to <code>lags</code> lags.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-lmm-satterthwaite" data-search="lmm_satterthwaite pub fn lmm_satterthwaite(@glm.lmmfit, array[array[double]], arrayview[double], groups~ : arrayview[int32], z? : array[array[double]]) -&gt; (array[double], array[double], array[double]) raise @spec.refused computes satterthwaite-approximated `(dfs, t_stats, p_values)` for fixed effects of `lmmfit`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn lmm_satterthwaite(@glm.LmmFit, Array[Array[Double]], ArrayView[Double], groups~ : ArrayView[Int32], z? : Array[Array[Double]]) -&gt; (Array[Double], Array[Double], Array[Double]) raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-lmm-satterthwaite" aria-label="Permalink to lmm_satterthwaite" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Computes Satterthwaite-approximated <code>(dfs, t_stats, p_values)</code> for fixed effects of <code>LmmFit</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-log-loss" data-search="log_loss pub fn log_loss(arrayview[int32], array[array[double]], eps? : double) -&gt; double raise @spec.refused multi-class or binary cross-entropy log loss clipping probabilities to `[eps, 1 - eps]`.">
 <div class="api-item__sig">
@@ -2095,6 +2119,14 @@
 </div>
 <p class="api-desc">Average precision (step-integrated precision-recall AUC) for binary labels <code>{0, 1}</code>.</p>
 </article>
+<article class="api-item api-item--function" id="api-moonstat-pre-trend-test" data-search="pre_trend_test pub fn pre_trend_test(array[(int32, @causal.causaleffect)], ref_period? : int32) -&gt; @spec.testresult raise @spec.refused joint wald chi-square parallel pre-trends test across pre-treatment (`t &lt; ref_period`) event-study effects.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn pre_trend_test(Array[(Int32, @causal.CausalEffect)], ref_period? : Int32) -&gt; @spec.TestResult raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-pre-trend-test" aria-label="Permalink to pre_trend_test" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Joint Wald chi-square parallel pre-trends test across pre-treatment (<code>t &lt; ref_period</code>) event-study effects.</p>
+</article>
 <article class="api-item api-item--function" id="api-moonstat-precision" data-search="precision pub fn precision(arrayview[int32], arrayview[int32], average? : @metrics.averagekind, pos_label? : int32) -&gt; double raise @spec.refused classification precision with `binary`, `macro`, `micro`, or `weighted` averaging.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -2430,6 +2462,14 @@
 <a class="anchor" href="#api-moonstat-wls-hac" aria-label="Permalink to wls_hac" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Weighted least squares with Newey-West HAC (heteroskedasticity and autocorrelation consistent) standard errors.</p>
+</article>
+<article class="api-item api-item--function" id="api-moonstat-wu-hausman-test" data-search="wu_hausman_test pub fn wu_hausman_test(arrayview[double], arrayview[double], array[array[double]], array[array[double]]) -&gt; @spec.testresult raise @spec.refused wu-hausman endogeneity test comparing ols against 2sls via control-function residual `v_hat`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn wu_hausman_test(ArrayView[Double], ArrayView[Double], Array[Array[Double]], Array[Array[Double]]) -&gt; @spec.TestResult raise @spec.Refused</code>
+<a class="anchor" href="#api-moonstat-wu-hausman-test" aria-label="Permalink to wu_hausman_test" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Wu-Hausman endogeneity test comparing OLS against 2SLS via control-function residual <code>v_hat</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-z-test-1samp" data-search="z_test_1samp pub fn z_test_1samp(arrayview[double], popmean? : double, sigma~ : double, alternative? : @spec.alternative, level? : double) -&gt; @spec.testresult raise @spec.refused one-sample z test using the supplied population standard deviation `sigma`.">
 <div class="api-item__sig">
@@ -3765,6 +3805,14 @@
 </div>
 <p class="api-desc">Returns the analytic expectation, or <code>None</code> when it is undefined. Gamma distribution with shape <code>k &gt; 0</code> and rate parameter <code>rate &gt; 0</code>.</p>
 </article>
+<article class="api-item api-item--method" id="api-dist-gamma-mle" data-search="gamma::mle pub fn gamma::mle(arrayview[double]) -&gt; self raise @spec.refused maximum-likelihood fit for `gamma` via newton-raphson on the digamma score equation.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Gamma::mle(ArrayView[Double]) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-dist-gamma-mle" aria-label="Permalink to Gamma::mle" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Maximum-likelihood fit for <code>Gamma</code> via Newton-Raphson on the digamma score equation.</p>
+</article>
 <article class="api-item api-item--method" id="api-dist-gamma-new" data-search="gamma::new pub fn gamma::new(double, rate? : double) -&gt; self raise @spec.refused constructs a gamma distribution with validated parameters. `k`: shape parameter; must be positive.; `shape`: shape parameter; must be positive.; `rate`: rate parameter; must be positive.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
@@ -3882,6 +3930,14 @@
 <a class="anchor" href="#api-dist-genextreme-ppf" aria-label="Permalink to GenExtreme::ppf" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Evaluates the inverse distribution (quantile) at probability <code>q</code>.</p>
+</article>
+<article class="api-item api-item--method" id="api-dist-genextreme-sample" data-search="genextreme::sample pub fn[r : @contract.rng] genextreme::sample(self, r) -&gt; double inverse-transform sampling for `genextreme`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn[R : @contract.Rng] GenExtreme::sample(Self, R) -&gt; Double</code>
+<a class="anchor" href="#api-dist-genextreme-sample" aria-label="Permalink to GenExtreme::sample" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Inverse-transform sampling for <code>GenExtreme</code>.</p>
 </article>
 <article class="api-item api-item--method" id="api-dist-genextreme-sf" data-search="genextreme::sf pub fn genextreme::sf(self, double) -&gt; double evaluates the survival function `1 - cdf(x)`.">
 <div class="api-item__sig">
@@ -4035,6 +4091,14 @@
 <a class="anchor" href="#api-dist-gumbel-mean" aria-label="Permalink to Gumbel::mean" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Returns the analytic expectation, or <code>None</code> when it is undefined.</p>
+</article>
+<article class="api-item api-item--method" id="api-dist-gumbel-mle" data-search="gumbel::mle pub fn gumbel::mle(arrayview[double]) -&gt; self raise @spec.refused maximum-likelihood fit for `gumbel` via newton-raphson on the scale score equation.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Gumbel::mle(ArrayView[Double]) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-dist-gumbel-mle" aria-label="Permalink to Gumbel::mle" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Maximum-likelihood fit for <code>Gumbel</code> via Newton-Raphson on the scale score equation.</p>
 </article>
 <article class="api-item api-item--method" id="api-dist-gumbel-new" data-search="gumbel::new pub fn gumbel::new(loc? : double, scale? : double) -&gt; self raise @spec.refused constructs a `gumbel` distribution with `scale &gt; 0`.">
 <div class="api-item__sig">
@@ -4219,6 +4283,14 @@
 <a class="anchor" href="#api-dist-halfnormal-mean" aria-label="Permalink to HalfNormal::mean" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Returns the analytic expectation, or <code>None</code> when it is undefined.</p>
+</article>
+<article class="api-item api-item--method" id="api-dist-halfnormal-mle" data-search="halfnormal::mle pub fn halfnormal::mle(arrayview[double]) -&gt; self raise @spec.refused maximum-likelihood fit for `halfnormal` (`sigma = sqrt(mean(x^2))`).">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn HalfNormal::mle(ArrayView[Double]) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-dist-halfnormal-mle" aria-label="Permalink to HalfNormal::mle" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Maximum-likelihood fit for <code>HalfNormal</code> (<code>sigma = sqrt(mean(x^2))</code>).</p>
 </article>
 <article class="api-item api-item--method" id="api-dist-halfnormal-new" data-search="halfnormal::new pub fn halfnormal::new(sigma? : double) -&gt; self raise @spec.refused constructs a `halfnormal` distribution with `sigma &gt; 0`.">
 <div class="api-item__sig">
@@ -4640,6 +4712,14 @@
 </div>
 <p class="api-desc">Returns the analytic expectation, or <code>None</code> when it is undefined. Laplace (double exponential) distribution with location <code>loc</code> and scale <code>scale &gt; 0</code>.</p>
 </article>
+<article class="api-item api-item--method" id="api-dist-laplace-mle" data-search="laplace::mle pub fn laplace::mle(arrayview[double]) -&gt; self raise @spec.refused maximum-likelihood fit for `laplace` (`loc = median`, `scale = mean |x - median|`).">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Laplace::mle(ArrayView[Double]) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-dist-laplace-mle" aria-label="Permalink to Laplace::mle" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Maximum-likelihood fit for <code>Laplace</code> (<code>loc = median</code>, <code>scale = mean |x - median|</code>).</p>
+</article>
 <article class="api-item api-item--method" id="api-dist-laplace-new" data-search="laplace::new pub fn laplace::new(loc? : double, scale? : double) -&gt; self raise @spec.refused constructs a laplace distribution with validated parameters. `loc`: location of the peak.; `scale`: scale parameter; must be positive.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
@@ -4769,6 +4849,14 @@
 <a class="anchor" href="#api-dist-lognormal-mean" aria-label="Permalink to LogNormal::mean" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Returns the analytic expectation, or <code>None</code> when it is undefined. Log-normal distribution whose logarithm is normal with location <code>mu</code> and scale <code>sigma &gt; 0</code>.</p>
+</article>
+<article class="api-item api-item--method" id="api-dist-lognormal-mle" data-search="lognormal::mle pub fn lognormal::mle(arrayview[double]) -&gt; self raise @spec.refused maximum-likelihood fit for `lognormal` (`mu`, `sigma &gt; 0`) on strictly positive samples.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn LogNormal::mle(ArrayView[Double]) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-dist-lognormal-mle" aria-label="Permalink to LogNormal::mle" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Maximum-likelihood fit for <code>LogNormal</code> (<code>mu</code>, <code>sigma &gt; 0</code>) on strictly positive samples.</p>
 </article>
 <article class="api-item api-item--method" id="api-dist-lognormal-new" data-search="lognormal::new pub fn lognormal::new(mu? : double, sigma? : double) -&gt; self raise @spec.refused constructs a lognormal distribution with validated parameters. `mu`: location of the underlying normal distribution.; `sigma`: standard deviation of the underlying normal; must be positive.">
 <div class="api-item__sig">
@@ -5367,6 +5455,14 @@
 </div>
 <p class="api-desc">Returns the analytic expectation, or <code>None</code> when it is undefined.</p>
 </article>
+<article class="api-item api-item--method" id="api-dist-pareto-mle" data-search="pareto::mle pub fn pareto::mle(arrayview[double]) -&gt; self raise @spec.refused maximum-likelihood fit for type-i `pareto` (`scale = min(x)`, `alpha = n / sum ln(x/scale)`).">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Pareto::mle(ArrayView[Double]) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-dist-pareto-mle" aria-label="Permalink to Pareto::mle" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Maximum-likelihood fit for Type-I <code>Pareto</code> (<code>scale = min(x)</code>, <code>alpha = n / sum ln(x/scale)</code>).</p>
+</article>
 <article class="api-item api-item--method" id="api-dist-pareto-new" data-search="pareto::new pub fn pareto::new(double, scale? : double) -&gt; self raise @spec.refused constructs a `pareto` distribution with `alpha &gt; 0` and `scale &gt; 0`.">
 <div class="api-item__sig">
 <span class="api-item__kind">method</span>
@@ -5390,6 +5486,14 @@
 <a class="anchor" href="#api-dist-pareto-ppf" aria-label="Permalink to Pareto::ppf" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Evaluates the inverse distribution (quantile) at probability <code>q</code>.</p>
+</article>
+<article class="api-item api-item--method" id="api-dist-pareto-sample" data-search="pareto::sample pub fn[r : @contract.rng] pareto::sample(self, r) -&gt; double inverse-transform sampling for `pareto`.">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn[R : @contract.Rng] Pareto::sample(Self, R) -&gt; Double</code>
+<a class="anchor" href="#api-dist-pareto-sample" aria-label="Permalink to Pareto::sample" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Inverse-transform sampling for <code>Pareto</code>.</p>
 </article>
 <article class="api-item api-item--method" id="api-dist-pareto-sf" data-search="pareto::sf pub fn pareto::sf(self, double) -&gt; double evaluates the survival function `1 - cdf(x)`.">
 <div class="api-item__sig">
@@ -5542,6 +5646,14 @@
 <a class="anchor" href="#api-dist-rayleigh-mean" aria-label="Permalink to Rayleigh::mean" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Returns the analytic expectation, or <code>None</code> when it is undefined.</p>
+</article>
+<article class="api-item api-item--method" id="api-dist-rayleigh-mle" data-search="rayleigh::mle pub fn rayleigh::mle(arrayview[double]) -&gt; self raise @spec.refused maximum-likelihood fit for `rayleigh` (`sigma = sqrt(mean(x^2) / 2)`).">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Rayleigh::mle(ArrayView[Double]) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-dist-rayleigh-mle" aria-label="Permalink to Rayleigh::mle" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Maximum-likelihood fit for <code>Rayleigh</code> (<code>sigma = sqrt(mean(x^2) / 2)</code>).</p>
 </article>
 <article class="api-item api-item--method" id="api-dist-rayleigh-new" data-search="rayleigh::new pub fn rayleigh::new(sigma? : double) -&gt; self raise @spec.refused constructs a `rayleigh` distribution with `sigma &gt; 0`.">
 <div class="api-item__sig">
@@ -5919,6 +6031,14 @@
 <a class="anchor" href="#api-dist-uniform-mean" aria-label="Permalink to Uniform::mean" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Returns the analytic expectation, or <code>None</code> when it is undefined. Continuous uniform distribution on the interval <code>[a, b]</code> with <code>a &lt; b</code>.</p>
+</article>
+<article class="api-item api-item--method" id="api-dist-uniform-mle" data-search="uniform::mle pub fn uniform::mle(arrayview[double]) -&gt; self raise @spec.refused maximum-likelihood fit for `uniform` (`a = min`, `b = max`).">
+<div class="api-item__sig">
+<span class="api-item__kind">method</span>
+<code>pub fn Uniform::mle(ArrayView[Double]) -&gt; Self raise @spec.Refused</code>
+<a class="anchor" href="#api-dist-uniform-mle" aria-label="Permalink to Uniform::mle" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Maximum-likelihood fit for <code>Uniform</code> (<code>a = min</code>, <code>b = max</code>).</p>
 </article>
 <article class="api-item api-item--method" id="api-dist-uniform-new" data-search="uniform::new pub fn uniform::new(a? : double, b? : double) -&gt; self raise @spec.refused constructs a uniform distribution with validated parameters. `a`: lower support endpoint.; `b`: upper support endpoint; must exceed `a`.">
 <div class="api-item__sig">
@@ -7029,6 +7149,14 @@
 </div>
 <p class="api-desc">Fit a Cox proportional hazards model by Newton-Raphson with backtracking line search.</p>
 </article>
+<article class="api-item api-item--function" id="api-glm-fit-cox-stratified" data-search="fit_cox_stratified pub fn fit_cox_stratified(array[array[double]], arrayview[double], arrayview[int32], arrayview[int32], ties? : tiemethod, max_iter? : int32, tol? : double) -&gt; coxphfit raise @spec.refused stratified cox proportional hazards regression summing partial log-likelihoods across `strata`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn fit_cox_stratified(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], ArrayView[Int32], ties? : TieMethod, max_iter? : Int32, tol? : Double) -&gt; CoxPhFit raise @spec.Refused</code>
+<a class="anchor" href="#api-glm-fit-cox-stratified" aria-label="Permalink to fit_cox_stratified" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Stratified Cox proportional hazards regression summing partial log-likelihoods across <code>strata</code>.</p>
+</article>
 <article class="api-item api-item--function" id="api-glm-fit-glm" data-search="fit_glm pub fn fit_glm(array[array[double]], arrayview[double], &amp;@spec.family, &amp;@spec.link, max_iter? : int32, tol? : double) -&gt; glmfit raise @spec.refused fits a generalized linear model by iteratively reweighted least squares for any family and link.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -7053,6 +7181,14 @@
 </div>
 <p class="api-desc">Fits a log-normal AFT model via Newton-Raphson / IRLS on <code>log(duration)</code>.</p>
 </article>
+<article class="api-item api-item--function" id="api-glm-fit-neg-binomial" data-search="fit_neg_binomial pub fn fit_neg_binomial(array[array[double]], arrayview[double], max_iter? : int32, tol? : double) -&gt; (glmfit, double) raise @spec.refused alternating mle for negative binomial glm (`log` link) jointly estimating `beta` and dispersion `alpha`. returns `(fit, alpha)`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn fit_neg_binomial(Array[Array[Double]], ArrayView[Double], max_iter? : Int32, tol? : Double) -&gt; (GlmFit, Double) raise @spec.Refused</code>
+<a class="anchor" href="#api-glm-fit-neg-binomial" aria-label="Permalink to fit_neg_binomial" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Alternating MLE for Negative Binomial GLM (<code>log</code> link) jointly estimating <code>beta</code> and dispersion <code>alpha</code>. Returns <code>(fit, alpha)</code>.</p>
+</article>
 <article class="api-item api-item--function" id="api-glm-fit-weibull-aft" data-search="fit_weibull_aft pub fn fit_weibull_aft(array[array[double]], arrayview[double], arrayview[bool], max_iter? : int32, tol? : double) -&gt; weibullaftfit raise @spec.refused fit a right-censored weibull aft model using the globally concave `(gamma, lambda)` parameterization.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -7076,6 +7212,14 @@
 <a class="anchor" href="#api-glm-kaplan-meier" aria-label="Permalink to kaplan_meier" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Estimate the Kaplan-Meier product-limit survival curve for right-censored observations.</p>
+</article>
+<article class="api-item api-item--function" id="api-glm-lmm-satterthwaite" data-search="lmm_satterthwaite pub fn lmm_satterthwaite(lmmfit, array[array[double]], arrayview[double], groups~ : arrayview[int32], z? : array[array[double]]) -&gt; (array[double], array[double], array[double]) raise @spec.refused computes satterthwaite-approximated `(dfs, t_stats, p_values)` for fixed effects of `lmmfit`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn lmm_satterthwaite(LmmFit, Array[Array[Double]], ArrayView[Double], groups~ : ArrayView[Int32], z? : Array[Array[Double]]) -&gt; (Array[Double], Array[Double], Array[Double]) raise @spec.Refused</code>
+<a class="anchor" href="#api-glm-lmm-satterthwaite" aria-label="Permalink to lmm_satterthwaite" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Computes Satterthwaite-approximated <code>(dfs, t_stats, p_values)</code> for fixed effects of <code>LmmFit</code>.</p>
 </article>
 <article class="api-item api-item--function" id="api-glm-lr-test" data-search="lr_test pub fn lr_test(double, double, int32) -&gt; @spec.testresult raise @spec.refused likelihood-ratio test comparing nested models with deviances `dev_null &gt;= dev_alt` and `df_diff` extra parameters.">
 <div class="api-item__sig">
@@ -7877,13 +8021,13 @@
 </div>
 <p class="api-desc">Triple exponential smoothing (Holt-Winters) with optional damped trend <code>phi</code> in <code>(0, 1]</code>.</p>
 </article>
-<article class="api-item api-item--function" id="api-ts-johansen-test" data-search="johansen_test pub fn johansen_test(array[array[double]], lag? : int32) -&gt; @spec.testresult raise @spec.refused simplified johansen trace statistic proxy based on canonical residual variance ratio across `data`.">
+<article class="api-item api-item--function" id="api-ts-johansen-test" data-search="johansen_test pub fn johansen_test(array[array[double]], lag? : int32) -&gt; @spec.testresult raise @spec.refused multivariate johansen cointegration trace test (rank `r = 0`) using canonical correlation eigenvalues.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
 <code>pub fn johansen_test(Array[Array[Double]], lag? : Int32) -&gt; @spec.TestResult raise @spec.Refused</code>
 <a class="anchor" href="#api-ts-johansen-test" aria-label="Permalink to johansen_test" title="Permalink">&para;</a>
 </div>
-<p class="api-desc">Simplified Johansen trace statistic proxy based on canonical residual variance ratio across <code>data</code>.</p>
+<p class="api-desc">Multivariate Johansen cointegration trace test (rank <code>r = 0</code>) using canonical correlation eigenvalues.</p>
 </article>
 <article class="api-item api-item--function" id="api-ts-kalman-filter" data-search="kalman_filter pub fn kalman_filter(array[array[double]], kalmanspec) -&gt; kalmanresult raise @spec.refused forward linear gaussian kalman filter computing filtered/predicted states and innovation log-likelihood.">
 <div class="api-item__sig">
@@ -8545,6 +8689,14 @@
 </div>
 <p class="api-desc">Two-Stage Least Squares (<code>2SLS</code>) with endogenous variable <code>d</code>, instrument(s) <code>z</code>, and exogenous <code>x</code>.</p>
 </article>
+<article class="api-item api-item--function" id="api-causal-pre-trend-test" data-search="pre_trend_test pub fn pre_trend_test(array[(int32, causaleffect)], ref_period? : int32) -&gt; @spec.testresult raise @spec.refused joint wald chi-square parallel pre-trends test across pre-treatment (`t &lt; ref_period`) event-study effects.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn pre_trend_test(Array[(Int32, CausalEffect)], ref_period? : Int32) -&gt; @spec.TestResult raise @spec.Refused</code>
+<a class="anchor" href="#api-causal-pre-trend-test" aria-label="Permalink to pre_trend_test" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Joint Wald chi-square parallel pre-trends test across pre-treatment (<code>t &lt; ref_period</code>) event-study effects.</p>
+</article>
 <article class="api-item api-item--function" id="api-causal-rdd-local-poly" data-search="rdd_local_poly pub fn rdd_local_poly(arrayview[double], arrayview[double], double, double, level? : double) -&gt; causaleffect raise @spec.refused sharp local-linear regression discontinuity design (rdd) estimator around `cutoff` with bandwidth `h`.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
@@ -8552,6 +8704,14 @@
 <a class="anchor" href="#api-causal-rdd-local-poly" aria-label="Permalink to rdd_local_poly" title="Permalink">&para;</a>
 </div>
 <p class="api-desc">Sharp local-linear Regression Discontinuity Design (RDD) estimator around <code>cutoff</code> with bandwidth <code>h</code>.</p>
+</article>
+<article class="api-item api-item--function" id="api-causal-wu-hausman-test" data-search="wu_hausman_test pub fn wu_hausman_test(arrayview[double], arrayview[double], array[array[double]], array[array[double]]) -&gt; @spec.testresult raise @spec.refused wu-hausman endogeneity test comparing ols against 2sls via control-function residual `v_hat`.">
+<div class="api-item__sig">
+<span class="api-item__kind">fn</span>
+<code>pub fn wu_hausman_test(ArrayView[Double], ArrayView[Double], Array[Array[Double]], Array[Array[Double]]) -&gt; @spec.TestResult raise @spec.Refused</code>
+<a class="anchor" href="#api-causal-wu-hausman-test" aria-label="Permalink to wu_hausman_test" title="Permalink">&para;</a>
+</div>
+<p class="api-desc">Wu-Hausman endogeneity test comparing OLS against 2SLS via control-function residual <code>v_hat</code>.</p>
 </article>
 </div>
 <div class="api-group">
@@ -9184,7 +9344,7 @@
     <div><h3 data-zh="本卷">This issue</h3><ul><li><a href="./index.html#top">Overview</a></li><li><a href="./guide.html">Guide</a></li><li><a href="./api.html">Reference</a></li><li><a href="./lab.html">Figure lab</a></li></ul></div>
     <div><h3 data-zh="外部入口">Elsewhere</h3><ul><li><a href="https://github.com/moonbitstack/moonstat" target="_blank" rel="noopener">GitHub repository &nearr;</a></li><li><a href="https://mooncakes.io/docs/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io docs &nearr;</a></li><li><a href="https://mooncakes.io/skills/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io skill &nearr;</a></li><li><a href="./api.html#pkg-moonstat">Root facade</a></li></ul></div>
   </div>
-  <div class="sheet colophon__base"><span>Journal of Statistical Inference &middot; Software Article</span><span>moonstat 0.3.0 &middot; 12 packages &middot; MoonBit</span></div>
+  <div class="sheet colophon__base"><span>Journal of Statistical Inference &middot; Software Article</span><span>moonstat 0.3.1 &middot; 12 packages &middot; MoonBit</span></div>
 </footer>
 </body>
 </html>

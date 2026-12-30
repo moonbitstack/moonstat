@@ -39,4 +39,15 @@ test "stl_decompose, mstl, fit_var, garch, and pelt_changepoints" {
   let step = Array::makei(40, fn(i) { if i < 20 { 0.0 } else { 10.0 } })
   let cps = @ts.pelt_changepoints(step[:], penalty=50.0, min_size=2)
   assert_eq(cps, [20])
+
+  // Multivariate Johansen trace test on 3-series cointegrated system.
+  let coint_data = Array::makei(50, fn(i) {
+    let t = i.to_double()
+    let rw = t * 0.5 + @math.sin(t * 0.3)
+    [rw, rw + 0.2 * @math.cos(t * 0.7), 0.5 * rw + 0.1 * @math.sin(t * 1.1)]
+  })
+  let jres = @ts.johansen_test(coint_data, lag=1)
+  assert_eq(jres.test_name, "johansen_trace")
+  assert_true(jres.stat >= 0.0)
+  assert_true(jres.p_value >= 0.0 && jres.p_value <= 1.0)
 }

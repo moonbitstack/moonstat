@@ -58,6 +58,45 @@ test "advi_fit recovers posterior mean and std" {
 }
 
 ///|
+struct CorrNormal2D {}
+
+///|
+impl @bayes.LogPosterior for CorrNormal2D with fn dim(_self) {
+  2
+}
+
+///|
+impl @bayes.LogPosterior for CorrNormal2D with fn log_prob_grad(_self, q) {
+  // Precision matrix [[2, -1], [-1, 2]] -> corr = 0.5, marginal var = 2/3.
+  let g0 = -(2.0 * q[0] - q[1])
+  let g1 = -(-q[0] + 2.0 * q[1])
+  let lp = -0.5 * (2.0 * q[0] * q[0] - 2.0 * q[0] * q[1] + 2.0 * q[1] * q[1])
+  (lp, [g0, g1])
+}
+
+///|
+test "advi_fit full-rank handles correlated posterior" {
+  let model = CorrNormal2D::{ }
+  let rng = @xoshiro.Xoshiro256ss::from_seed(
+    b"\x21\x22\x23\x24\x25\x26\x27\x28\x29\x2a\x2b\x2c\x2d\x2e\x2f\x30\x31\x32\x33\x34\x35\x36\x37\x38\x39\x3a\x3b\x3c\x3d\x3e\x3f\x40",
+  )
+  let res = @bayes.advi_fit(
+    model,
+    [1.0, -1.0],
+    rng,
+    kind=@bayes.FullRank,
+    iters=350,
+    n_mc=6,
+    step_size=0.08,
+  )
+  assert_eq(res.kind, @bayes.FullRank)
+  assert_true(res.mean[0].abs() < 0.5)
+  assert_true(res.mean[1].abs() < 0.5)
+  let expected_sd = (2.0 / 3.0).sqrt()
+  assert_true((res.std[0] - expected_sd).abs() < 0.45)
+}
+
+///|
 test "split_rhat detects non-converged bimodal chains and psis_loo runs" {
   let bad = [
     Array::make(40, -10.0).mapi(fn(i, v) { v + 0.01 * i.to_double() }),

@@ -177,6 +177,7 @@ pub struct Gamma {
 pub fn Gamma::cdf(Self, Double) -> Double
 pub fn Gamma::log_pdf(Self, Double) -> Double
 pub fn Gamma::mean(Self) -> Double?
+pub fn Gamma::mle(ArrayView[Double]) -> Self raise @spec.Refused
 pub fn Gamma::new(Double, rate? : Double) -> Self raise @spec.Refused
 pub fn Gamma::pdf(Self, Double) -> Double
 pub fn Gamma::ppf(Self, Double) -> Double raise @spec.Refused
@@ -197,6 +198,7 @@ pub fn GenExtreme::mean(Self) -> Double?
 pub fn GenExtreme::new(Double, loc? : Double, scale? : Double) -> Self raise @spec.Refused
 pub fn GenExtreme::pdf(Self, Double) -> Double
 pub fn GenExtreme::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] GenExtreme::sample(Self, R) -> Double
 pub fn GenExtreme::sf(Self, Double) -> Double
 pub fn GenExtreme::variance(Self) -> Double?
 pub impl @spec.ContinuousDist for GenExtreme
@@ -224,6 +226,7 @@ pub struct Gumbel {
 pub fn Gumbel::cdf(Self, Double) -> Double
 pub fn Gumbel::log_pdf(Self, Double) -> Double
 pub fn Gumbel::mean(Self) -> Double?
+pub fn Gumbel::mle(ArrayView[Double]) -> Self raise @spec.Refused
 pub fn Gumbel::new(loc? : Double, scale? : Double) -> Self raise @spec.Refused
 pub fn Gumbel::pdf(Self, Double) -> Double
 pub fn Gumbel::ppf(Self, Double) -> Double raise @spec.Refused
@@ -254,6 +257,7 @@ pub struct HalfNormal {
 pub fn HalfNormal::cdf(Self, Double) -> Double
 pub fn HalfNormal::log_pdf(Self, Double) -> Double
 pub fn HalfNormal::mean(Self) -> Double?
+pub fn HalfNormal::mle(ArrayView[Double]) -> Self raise @spec.Refused
 pub fn HalfNormal::new(sigma? : Double) -> Self raise @spec.Refused
 pub fn HalfNormal::pdf(Self, Double) -> Double
 pub fn HalfNormal::ppf(Self, Double) -> Double raise @spec.Refused
@@ -331,6 +335,7 @@ pub struct Laplace {
 pub fn Laplace::cdf(Self, Double) -> Double
 pub fn Laplace::log_pdf(Self, Double) -> Double
 pub fn Laplace::mean(Self) -> Double?
+pub fn Laplace::mle(ArrayView[Double]) -> Self raise @spec.Refused
 pub fn Laplace::new(loc? : Double, scale? : Double) -> Self raise @spec.Refused
 pub fn Laplace::pdf(Self, Double) -> Double
 pub fn Laplace::ppf(Self, Double) -> Double raise @spec.Refused
@@ -356,6 +361,7 @@ pub struct LogNormal {
 pub fn LogNormal::cdf(Self, Double) -> Double
 pub fn LogNormal::log_pdf(Self, Double) -> Double
 pub fn LogNormal::mean(Self) -> Double?
+pub fn LogNormal::mle(ArrayView[Double]) -> Self raise @spec.Refused
 pub fn LogNormal::new(mu? : Double, sigma? : Double) -> Self raise @spec.Refused
 pub fn LogNormal::pdf(Self, Double) -> Double
 pub fn LogNormal::ppf(Self, Double) -> Double raise @spec.Refused
@@ -463,9 +469,11 @@ pub struct Pareto {
 pub fn Pareto::cdf(Self, Double) -> Double
 pub fn Pareto::log_pdf(Self, Double) -> Double
 pub fn Pareto::mean(Self) -> Double?
+pub fn Pareto::mle(ArrayView[Double]) -> Self raise @spec.Refused
 pub fn Pareto::new(Double, scale? : Double) -> Self raise @spec.Refused
 pub fn Pareto::pdf(Self, Double) -> Double
 pub fn Pareto::ppf(Self, Double) -> Double raise @spec.Refused
+pub fn[R : @contract.Rng] Pareto::sample(Self, R) -> Double
 pub fn Pareto::sf(Self, Double) -> Double
 pub fn Pareto::variance(Self) -> Double?
 pub impl @spec.ContinuousDist for Pareto
@@ -492,6 +500,7 @@ pub struct Rayleigh {
 pub fn Rayleigh::cdf(Self, Double) -> Double
 pub fn Rayleigh::log_pdf(Self, Double) -> Double
 pub fn Rayleigh::mean(Self) -> Double?
+pub fn Rayleigh::mle(ArrayView[Double]) -> Self raise @spec.Refused
 pub fn Rayleigh::new(sigma? : Double) -> Self raise @spec.Refused
 pub fn Rayleigh::pdf(Self, Double) -> Double
 pub fn Rayleigh::ppf(Self, Double) -> Double raise @spec.Refused
@@ -561,6 +570,7 @@ pub struct Uniform {
 pub fn Uniform::cdf(Self, Double) -> Double
 pub fn Uniform::log_pdf(Self, Double) -> Double
 pub fn Uniform::mean(Self) -> Double?
+pub fn Uniform::mle(ArrayView[Double]) -> Self raise @spec.Refused
 pub fn Uniform::new(a? : Double, b? : Double) -> Self raise @spec.Refused
 pub fn Uniform::pdf(Self, Double) -> Double
 pub fn Uniform::ppf(Self, Double) -> Double raise @spec.Refused

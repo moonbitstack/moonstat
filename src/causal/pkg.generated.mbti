@@ -23,7 +23,11 @@ pub fn ipw_ate(ArrayView[Double], ArrayView[Int32], ArrayView[Double], clip? : D
 
 pub fn iv_2sls(ArrayView[Double], ArrayView[Double], Array[Array[Double]], Array[Array[Double]]) -> IvResult raise @spec.Refused
 
+pub fn pre_trend_test(Array[(Int32, CausalEffect)], ref_period? : Int32) -> @spec.TestResult raise @spec.Refused
+
 pub fn rdd_local_poly(ArrayView[Double], ArrayView[Double], Double, Double, level? : Double) -> CausalEffect raise @spec.Refused
+
+pub fn wu_hausman_test(ArrayView[Double], ArrayView[Double], Array[Array[Double]], Array[Array[Double]]) -> @spec.TestResult raise @spec.Refused
 
 // Errors
 

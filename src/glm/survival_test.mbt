@@ -64,3 +64,62 @@ test "fit_cox_ph, fit_weibull_aft, and TweedieFamily GLM converge" {
   assert_true(gfit.converged)
   assert_true(gfit.params[1] > 0.0)
 }
+
+///|
+test "fit_neg_binomial, lmm_satterthwaite, and fit_cox_stratified" {
+  let x_nb : Array[Array[Double]] = [
+    [1.0, 0.0],
+    [1.0, 0.5],
+    [1.0, 1.0],
+    [1.0, 1.5],
+    [1.0, 2.0],
+    [1.0, 2.5],
+    [1.0, 3.0],
+    [1.0, 3.5],
+  ]
+  let y_nb : Array[Double] = [1.0, 4.0, 2.0, 8.0, 5.0, 16.0, 9.0, 25.0]
+  let (nb_fit, alpha) = @glm.fit_neg_binomial(x_nb, y_nb[:])
+  assert_true(nb_fit.params[1] > 0.0)
+  assert_true(alpha > 0.0)
+
+  let x_lmm : Array[Array[Double]] = [
+    [1.0, 0.0],
+    [1.0, 1.0],
+    [1.0, 0.0],
+    [1.0, 1.0],
+    [1.0, 0.0],
+    [1.0, 1.0],
+    [1.0, 0.0],
+    [1.0, 1.0],
+  ]
+  let y_lmm : Array[Double] = [1.0, 3.1, 2.0, 4.0, 3.1, 5.2, 4.0, 6.1]
+  let groups : Array[Int32] = [0, 0, 1, 1, 2, 2, 3, 3]
+  let lmm = @glm.fit_lmm(x_lmm, y_lmm[:], groups=groups[:])
+  let (dfs, ts, ps) = @glm.lmm_satterthwaite(
+    lmm,
+    x_lmm,
+    y_lmm[:],
+    groups=groups[:],
+  )
+  assert_eq(dfs.length(), 2)
+  assert_true(dfs[0] >= 1.0 && dfs[1] >= 1.0)
+  assert_true(ts[1].abs() > 2.0)
+  assert_true(ps[1] < 0.05)
+
+  let x_s : Array[Array[Double]] = [
+    [0.0],
+    [0.0],
+    [1.0],
+    [1.0],
+    [0.0],
+    [0.0],
+    [1.0],
+    [1.0],
+  ]
+  let dur_s : Array[Double] = [10.0, 12.0, 2.0, 3.0, 20.0, 22.0, 4.0, 5.0]
+  let ev_s : Array[Int32] = [1, 1, 1, 1, 1, 1, 1, 1]
+  let strata : Array[Int32] = [0, 0, 0, 0, 1, 1, 1, 1]
+  let scox = @glm.fit_cox_stratified(x_s, dur_s[:], ev_s[:], strata[:])
+  assert_true(scox.params[0] > 0.0)
+  assert_true(scox.concordance > 0.7)
+}

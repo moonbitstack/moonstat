@@ -16,17 +16,23 @@ pub fn fit_cox_efron(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], 
 
 pub fn fit_cox_ph(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -> CoxPhFit raise @spec.Refused
 
+pub fn fit_cox_stratified(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], ArrayView[Int32], ties? : TieMethod, max_iter? : Int32, tol? : Double) -> CoxPhFit raise @spec.Refused
+
 pub fn fit_glm(Array[Array[Double]], ArrayView[Double], &@spec.Family, &@spec.Link, max_iter? : Int32, tol? : Double) -> GlmFit raise @spec.Refused
 
 pub fn fit_lmm(Array[Array[Double]], ArrayView[Double], groups~ : ArrayView[Int32], z? : Array[Array[Double]], reml? : Bool, max_iter? : Int32, tol? : Double) -> LmmFit raise @spec.Refused
 
 pub fn fit_lognormal_aft(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], max_iter? : Int32, tol? : Double) -> LogNormalAftFit raise @spec.Refused
 
+pub fn fit_neg_binomial(Array[Array[Double]], ArrayView[Double], max_iter? : Int32, tol? : Double) -> (GlmFit, Double) raise @spec.Refused
+
 pub fn fit_weibull_aft(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -> WeibullAftFit raise @spec.Refused
 
 pub fn glm_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], &@spec.Family, &@spec.Link, add_intercept? : Bool) -> GlmFit raise @spec.Refused
 
 pub fn kaplan_meier(ArrayView[Double], ArrayView[Bool]) -> KaplanMeierFit raise @spec.Refused
+
+pub fn lmm_satterthwaite(LmmFit, Array[Array[Double]], ArrayView[Double], groups~ : ArrayView[Int32], z? : Array[Array[Double]]) -> (Array[Double], Array[Double], Array[Double]) raise @spec.Refused
 
 pub fn lr_test(Double, Double, Int32) -> @spec.TestResult raise @spec.Refused
 

@@ -148,3 +148,58 @@ pub fn rdd_local_poly(
   let fit = @glm.wls(x_loc, y_loc[:], w_loc[:], cov_type=@glm.CovType::HC1)
   make_effect("rdd_local_poly", fit.params[1], fit.se[1], level)
 }
+
+///|
+/// Wu-Hausman endogeneity test comparing OLS against 2SLS via control-function residual `v_hat`.
+pub fn wu_hausman_test(
+  y : ArrayView[Double],
+  d : ArrayView[Double],
+  z : Array[Array[Double]],
+  x : Array[Array[Double]],
+) -> @spec.TestResult raise @spec.Refused {
+  let n = y.length()
+  if n < 8 || d.length() != n || z.length() != n || x.length() != n {
+    raise @spec.ShapeMismatch("y, d, z, and x must have equal length >= 8")
+  }
+  let kz = z[0].length()
+  let kx = x[0].length()
+  if kz < 1 {
+    raise @spec.InvalidParam(
+      "wu_hausman_test requires at least 1 instrument column",
+    )
+  }
+  let x1 = Array::makei(n, fn(i) {
+    let row : Array[Double] = [1.0]
+    for v in x[i] {
+      row.push(v)
+    }
+    for v in z[i] {
+      row.push(v)
+    }
+    row
+  })
+  let fs = @glm.ols(x1, d)
+  let x_aug = Array::makei(n, fn(i) {
+    let row : Array[Double] = [1.0]
+    for v in x[i] {
+      row.push(v)
+    }
+    row.push(d[i])
+    row.push(fs.residuals[i])
+    row
+  })
+  let fit = @glm.ols(x_aug, y)
+  let idx = 2 + kx
+  let t_stat = fit.t_stats[idx]
+  let f_stat = t_stat * t_stat
+  let df2 = fit.df_resid.to_double()
+  let p_val = @dist.FDist::new(1.0, df2).sf(f_stat)
+  {
+    test_name: "wu_hausman",
+    stat: f_stat,
+    p_value: p_val,
+    df: Some(1.0),
+    ci: None,
+    effect: Some(fit.params[idx]),
+  }
+}

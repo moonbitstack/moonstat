@@ -113,6 +113,87 @@ pub fn fit_garch(
       }
     }
   }
+  // Continuous coordinate-search QMLE refinement respecting stationarity constraints.
+  let mut step_o = best_omega.abs().max(v0 * 0.05) * 0.5
+  let mut step_a = 0.04
+  let mut step_b = 0.04
+  let mut step_g = 0.04
+  let is_valid = fn(om : Double, a : Double, b : Double, g : Double) -> Bool {
+    match kind {
+      Egarch => a >= 0.0 && b > -0.999 && b < 0.999
+      Garch11 => om > 1.0e-10 && a >= 0.0 && b >= 0.0 && a + b < 0.999
+      GjrGarch =>
+        om > 1.0e-10 &&
+        a >= 0.0 &&
+        a + g >= 0.0 &&
+        b >= 0.0 &&
+        a + 0.5 * g + b < 0.999
+    }
+  }
+  for _ in 0..<24 {
+    let mut improved = false
+    for dir in [-1.0, 1.0] {
+      let cand_o = best_omega + dir * step_o
+      if is_valid(cand_o, best_alpha, best_beta, best_gamma) {
+        let (ll, h) = garch_eval(
+          ys, kind, mu, cand_o, best_alpha, best_beta, best_gamma,
+        )
+        if ll > best_ll {
+          best_ll = ll
+          best_omega = cand_o
+          best_h = h
+          improved = true
+        }
+      }
+      let cand_a = best_alpha + dir * step_a
+      if is_valid(best_omega, cand_a, best_beta, best_gamma) {
+        let (ll, h) = garch_eval(
+          ys, kind, mu, best_omega, cand_a, best_beta, best_gamma,
+        )
+        if ll > best_ll {
+          best_ll = ll
+          best_alpha = cand_a
+          best_h = h
+          improved = true
+        }
+      }
+      let cand_b = best_beta + dir * step_b
+      if is_valid(best_omega, best_alpha, cand_b, best_gamma) {
+        let (ll, h) = garch_eval(
+          ys, kind, mu, best_omega, best_alpha, cand_b, best_gamma,
+        )
+        if ll > best_ll {
+          best_ll = ll
+          best_beta = cand_b
+          best_h = h
+          improved = true
+        }
+      }
+      if kind != Garch11 {
+        let cand_g = best_gamma + dir * step_g
+        if is_valid(best_omega, best_alpha, best_beta, cand_g) {
+          let (ll, h) = garch_eval(
+            ys, kind, mu, best_omega, best_alpha, best_beta, cand_g,
+          )
+          if ll > best_ll {
+            best_ll = ll
+            best_gamma = cand_g
+            best_h = h
+            improved = true
+          }
+        }
+      }
+    }
+    if !improved {
+      step_o *= 0.5
+      step_a *= 0.5
+      step_b *= 0.5
+      step_g *= 0.5
+      if step_a < 1.0e-5 && step_b < 1.0e-5 {
+        break
+      }
+    }
+  }
   {
     kind,
     mu,

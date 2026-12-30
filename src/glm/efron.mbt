@@ -211,3 +211,146 @@ pub fn check_ph_assumption(
   }
   results
 }
+
+///|
+/// Stratified Cox proportional hazards regression summing partial log-likelihoods across `strata`.
+pub fn fit_cox_stratified(
+  x : Array[Array[Double]],
+  durations : ArrayView[Double],
+  events : ArrayView[Int32],
+  strata : ArrayView[Int32],
+  ties~ : TieMethod = Efron,
+  max_iter~ : Int32 = 50,
+  tol~ : Double = 1.0e-8,
+) -> CoxPhFit raise @spec.Refused {
+  let n = durations.length()
+  if n == 0 || x.length() != n || events.length() != n || strata.length() != n {
+    raise @spec.ShapeMismatch(
+      "x, durations, events, and strata must have equal non-zero length",
+    )
+  }
+  let p = x[0].length()
+  let groups : Map[Int32, Array[Int32]] = Map([])
+  let order : Array[Int32] = []
+  for i = 0; i < n; i = i + 1 {
+    let s = strata[i]
+    match groups.get(s) {
+      Some(arr) => arr.push(i)
+      None => {
+        groups[s] = [i]
+        order.push(s)
+      }
+    }
+  }
+  let beta = Array::make(p, 0.0)
+  let eval_all = fn(
+    b : Array[Double],
+  ) -> (Double, Array[Double], Array[Array[Double]]) {
+    let mut ll = 0.0
+    let grad = Array::make(p, 0.0)
+    let info = Array::makei(p, fn(_) { Array::make(p, 0.0) })
+    for s in order {
+      let idxs = groups[s]
+      let sub_x = Array::makei(idxs.length(), fn(k) { x[idxs[k]] })
+      let sub_t = Array::makei(idxs.length(), fn(k) { durations[idxs[k]] })
+      let sub_e = Array::makei(idxs.length(), fn(k) { events[idxs[k]] })
+      let (sll, sg, si) = match ties {
+        Efron => cox_efron_eval(sub_x, sub_t[:], sub_e[:], b[:])
+        Breslow => {
+          let sub_ev_b = Array::makei(sub_e.length(), fn(k) { sub_e[k] != 0 })
+          let ev_t : Array[Double] = []
+          for k = 0; k < sub_e.length(); k = k + 1 {
+            if sub_ev_b[k] {
+              ev_t.push(sub_t[k])
+            }
+          }
+          ev_t.sort()
+          let uniq_t : Array[Double] = []
+          for tv in ev_t {
+            if uniq_t.is_empty() || uniq_t[uniq_t.length() - 1] != tv {
+              uniq_t.push(tv)
+            }
+          }
+          let (bll, bg, bi_flat) = cox_eval(
+            sub_x,
+            sub_t[:],
+            sub_ev_b[:],
+            uniq_t,
+            b,
+          )
+          let bi = Array::makei(p, fn(r) {
+            Array::makei(p, fn(c) { bi_flat[r * p + c] })
+          })
+          (bll, bg, bi)
+        }
+      }
+      ll += sll
+      for j = 0; j < p; j = j + 1 {
+        grad[j] += sg[j]
+        for k = 0; k < p; k = k + 1 {
+          info[j][k] += si[j][k]
+        }
+      }
+    }
+    (ll, grad, info)
+  }
+  let mut ll = 0.0
+  let mut converged = false
+  let mut iters = 0
+  let mut inv_info = Array::make(p * p, 0.0)
+  for iter = 0; iter < max_iter; iter = iter + 1 {
+    iters = iter + 1
+    let (cur_ll, grad, info) = eval_all(beta)
+    ll = cur_ll
+    let info_flat = Array::makei(p * p, fn(idx) {
+      let r = idx / p
+      let c = idx % p
+      if r == c {
+        info[r][c] + 1.0e-10
+      } else {
+        info[r][c]
+      }
+    })
+    let (step, inv) = solve_spd_and_inv(info_flat, grad, p)
+    inv_info = inv
+    let mut max_step = 0.0
+    for j = 0; j < p; j = j + 1 {
+      beta[j] += step[j]
+      if step[j].abs() > max_step {
+        max_step = step[j].abs()
+      }
+    }
+    if max_step < tol {
+      converged = true
+      break
+    }
+  }
+  let norm = @dist.Normal::new()
+  let se = Array::makei(p, fn(j) { inv_info[j * p + j].max(0.0).sqrt() })
+  let z_stats = Array::makei(p, fn(j) {
+    if se[j] <= 0.0 {
+      0.0
+    } else {
+      beta[j] / se[j]
+    }
+  })
+  let p_values = Array::makei(p, fn(j) { 2.0 * norm.sf(z_stats[j].abs()) })
+  let scores = Array::makei(n, fn(i) {
+    let mut s = 0.0
+    for j = 0; j < p; j = j + 1 {
+      s += x[i][j] * beta[j]
+    }
+    s
+  })
+  let ev_bool = Array::makei(n, fn(i) { events[i] != 0 })
+  {
+    params: beta,
+    se,
+    z_stats,
+    p_values,
+    log_lik: ll,
+    concordance: survival_concordance(durations, ev_bool[:], scores[:]),
+    converged,
+    iters,
+  }
+}
