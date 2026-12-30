@@ -1,4 +1,3 @@
-
 ///|
 /// Likelihood-ratio test comparing nested models with deviances `dev_null >= dev_alt` and `df_diff` extra parameters.
 pub fn lr_test(

@@ -1,4 +1,3 @@
-
 ///|
 /// Maximum Calibration Error (MCE) across equal-width confidence bins in `[0, 1]`.
 pub fn mce(
