@@ -10,9 +10,13 @@ import {
 // Values
 pub fn accuracy(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
 
+pub fn adaptive_ece(ArrayView[Int32], ArrayView[Double], n_bins? : Int32) -> Double raise @spec.Refused
+
 pub fn adjusted_mutual_info(ArrayView[Int32], ArrayView[Int32], average? : String) -> Double raise @spec.Refused
 
 pub fn adjusted_rand_index(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
+
+pub fn balanced_accuracy(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
 
 pub fn brier_score(ArrayView[Int32], ArrayView[Double]) -> Double raise @spec.Refused
 
@@ -21,6 +25,8 @@ pub fn cohen_kappa(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Ref
 pub fn concordance_index(ArrayView[Double], ArrayView[Bool], ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn confusion_matrix(ArrayView[Int32], ArrayView[Int32]) -> ConfusionMatrix raise @spec.Refused
+
+pub fn det_curve(ArrayView[Int32], ArrayView[Double]) -> (Array[Double], Array[Double], Array[Double]) raise @spec.Refused
 
 pub fn diebold_mariano(ArrayView[Double], ArrayView[Double], h? : Int32, power? : Int32) -> @spec.TestResult raise @spec.Refused
 
@@ -51,6 +57,8 @@ pub fn map_at_k(Array[Array[Double]], Array[Array[Double]], k? : Int32) -> Doubl
 pub fn mape(ArrayView[Double], ArrayView[Double], eps? : Double) -> Double raise @spec.Refused
 
 pub fn mcc(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
+
+pub fn mce(ArrayView[Int32], ArrayView[Double], n_bins? : Int32) -> Double raise @spec.Refused
 
 pub fn mrr(Array[Array[Double]], Array[Array[Double]]) -> Double raise @spec.Refused
 

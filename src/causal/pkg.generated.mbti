@@ -1,0 +1,61 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonstat/causal"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonstat/spec",
+}
+
+// Values
+pub fn aipw_ate(ArrayView[Double], ArrayView[Int32], ArrayView[Double], ArrayView[Double], ArrayView[Double], clip? : Double, level? : Double) -> CausalEffect raise @spec.Refused
+
+pub fn covariate_smd(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn diff_in_diff(ArrayView[Double], ArrayView[Int32], ArrayView[Int32], level? : Double) -> DidResult raise @spec.Refused
+
+pub fn double_ml_irm(Array[Array[Double]], ArrayView[Int32], ArrayView[Double], folds? : Int32, clip? : Double, level? : Double) -> CausalEffect raise @spec.Refused
+
+pub fn double_ml_plr(Array[Array[Double]], ArrayView[Double], ArrayView[Double], folds? : Int32, level? : Double) -> CausalEffect raise @spec.Refused
+
+pub fn event_study_did(ArrayView[Double], ArrayView[Int32], ArrayView[Int32], ref_period? : Int32, level? : Double) -> Array[(Int32, CausalEffect)] raise @spec.Refused
+
+pub fn ipw_ate(ArrayView[Double], ArrayView[Int32], ArrayView[Double], clip? : Double, level? : Double) -> CausalEffect raise @spec.Refused
+
+pub fn iv_2sls(ArrayView[Double], ArrayView[Double], Array[Array[Double]], Array[Array[Double]]) -> IvResult raise @spec.Refused
+
+pub fn rdd_local_poly(ArrayView[Double], ArrayView[Double], Double, Double, level? : Double) -> CausalEffect raise @spec.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CausalEffect {
+  method_name : String
+  estimate : Double
+  se : Double
+  z_stat : Double
+  p_value : Double
+  ci : @spec.ConfInt
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DidResult {
+  effect : CausalEffect
+  treat_main : Double
+  post_main : Double
+  r2 : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IvResult {
+  params : Array[Double]
+  se : Array[Double]
+  z_stats : Array[Double]
+  p_values : Array[Double]
+  first_stage_f : Double
+  weak_instrument : Bool
+}
+
+// Type aliases
+
+// Traits

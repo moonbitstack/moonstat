@@ -8,11 +8,19 @@ import {
 }
 
 // Values
+pub fn aalen_johansen(ArrayView[Double], ArrayView[Int32], target_event? : Int32) -> AalenJohansenFit raise @spec.Refused
+
+pub fn check_ph_assumption(CoxPhFit, Array[Array[Double]], ArrayView[Double], ArrayView[Int32]) -> Array[@spec.TestResult] raise @spec.Refused
+
+pub fn fit_cox_efron(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], max_iter? : Int32, tol? : Double) -> CoxPhFit raise @spec.Refused
+
 pub fn fit_cox_ph(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -> CoxPhFit raise @spec.Refused
 
 pub fn fit_glm(Array[Array[Double]], ArrayView[Double], &@spec.Family, &@spec.Link, max_iter? : Int32, tol? : Double) -> GlmFit raise @spec.Refused
 
 pub fn fit_lmm(Array[Array[Double]], ArrayView[Double], groups~ : ArrayView[Int32], z? : Array[Array[Double]], reml? : Bool, max_iter? : Int32, tol? : Double) -> LmmFit raise @spec.Refused
+
+pub fn fit_lognormal_aft(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], max_iter? : Int32, tol? : Double) -> LogNormalAftFit raise @spec.Refused
 
 pub fn fit_weibull_aft(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -> WeibullAftFit raise @spec.Refused
 
@@ -20,15 +28,21 @@ pub fn glm_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], &@spec.F
 
 pub fn kaplan_meier(ArrayView[Double], ArrayView[Bool]) -> KaplanMeierFit raise @spec.Refused
 
+pub fn lr_test(Double, Double, Int32) -> @spec.TestResult raise @spec.Refused
+
 pub fn nelson_aalen(ArrayView[Double], ArrayView[Bool]) -> NelsonAalenFit raise @spec.Refused
 
 pub fn ols(Array[Array[Double]], ArrayView[Double], cov_type? : CovType) -> LinearFit raise @spec.Refused
 
 pub fn ols_clustered(Array[Array[Double]], ArrayView[Double], ArrayView[Int32]) -> LinearFit raise @spec.Refused
 
+pub fn ols_clustered_2way(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], ArrayView[Int32]) -> LinearFit raise @spec.Refused
+
 pub fn ols_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], add_intercept? : Bool, cov_type? : CovType) -> LinearFit raise @spec.Refused
 
 pub fn ols_hac(Array[Array[Double]], ArrayView[Double], max_lags? : Int32) -> LinearFit raise @spec.Refused
+
+pub fn vif(Array[Array[Double]]) -> Array[Double] raise @spec.Refused
 
 pub fn wls(Array[Array[Double]], ArrayView[Double], ArrayView[Double], cov_type? : CovType) -> LinearFit raise @spec.Refused
 
@@ -39,10 +53,24 @@ pub fn wls_hac(Array[Array[Double]], ArrayView[Double], ArrayView[Double], max_l
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AalenJohansenFit {
+  times : Array[Double]
+  cif : Array[Double]
+  survival : Array[Double]
+  n_at_risk : Array[Int32]
+}
+
 pub(all) struct BinomialFamily {
 }
 pub fn BinomialFamily::new() -> Self
 pub impl @spec.Family for BinomialFamily
+
+#derive(Eq, @debug.Debug)
+pub struct CloglogLink {
+}
+pub fn CloglogLink::new() -> Self
+pub impl @spec.Link for CloglogLink
 
 #derive(Eq, @debug.Debug)
 pub(all) enum CovType {
@@ -93,6 +121,12 @@ pub(all) struct IdentityLink {
 }
 pub fn IdentityLink::new() -> Self
 pub impl @spec.Link for IdentityLink
+
+#derive(Eq, @debug.Debug)
+pub struct InvGaussianFamily {
+}
+pub fn InvGaussianFamily::new() -> Self
+pub impl @spec.Family for InvGaussianFamily
 
 pub(all) struct InverseLink {
 }
@@ -148,10 +182,27 @@ pub(all) struct LogLink {
 pub fn LogLink::new() -> Self
 pub impl @spec.Link for LogLink
 
+#derive(Eq, @debug.Debug)
+pub(all) struct LogNormalAftFit {
+  params : Array[Double]
+  sigma : Double
+  se : Array[Double]
+  p_values : Array[Double]
+  log_likelihood : Double
+  converged : Bool
+}
+
 pub(all) struct LogitLink {
 }
 pub fn LogitLink::new() -> Self
 pub impl @spec.Link for LogitLink
+
+#derive(Eq, @debug.Debug)
+pub struct NegBinomialFamily {
+  alpha : Double
+}
+pub fn NegBinomialFamily::new(alpha? : Double) -> Self raise @spec.Refused
+pub impl @spec.Family for NegBinomialFamily
 
 #derive(Eq, @debug.Debug)
 pub struct NelsonAalenFit {
@@ -175,6 +226,12 @@ pub(all) struct ProbitLink {
 }
 pub fn ProbitLink::new() -> Self
 pub impl @spec.Link for ProbitLink
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TieMethod {
+  Breslow
+  Efron
+}
 
 pub(all) struct TweedieFamily {
   var_power : Double

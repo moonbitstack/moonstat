@@ -1,6 +1,8 @@
 // Spec: https://www.statsmodels.org/stable/tsa.html
 import {
+  "moonbitlang/core/cmp",
   "moonbitlang/core/debug",
+  "moonbitlang/core/double",
   "moonbitlang/core/math",
   "moonbitstack/moonstat/dist",
   "moonbitstack/moonstat/glm",

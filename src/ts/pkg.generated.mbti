@@ -11,6 +11,8 @@ pub fn acf(ArrayView[Double], nlags? : Int32) -> Array[Double] raise @spec.Refus
 
 pub fn adf_test(ArrayView[Double], max_lag? : Int32) -> @spec.TestResult raise @spec.Refused
 
+pub fn arch_lm_test(ArrayView[Double], lags? : Int32) -> @spec.TestResult raise @spec.Refused
+
 pub fn auto_arima(ArrayView[Double], max_p? : Int32, max_d? : Int32, max_q? : Int32, ic? : String) -> AutoArimaResult raise @spec.Refused
 
 pub fn coint_test(ArrayView[Double], ArrayView[Double], max_lag? : Int32) -> @spec.TestResult raise @spec.Refused
@@ -23,13 +25,19 @@ pub fn fit_ar(ArrayView[Double], Int32) -> ArFit raise @spec.Refused
 
 pub fn fit_arima(ArrayView[Double], p~ : Int32, d~ : Int32) -> ArimaFit raise @spec.Refused
 
+pub fn fit_garch(ArrayView[Double], kind? : GarchKind) -> GarchFit raise @spec.Refused
+
 pub fn fit_sarimax(ArrayView[Double], p~ : Int32, d~ : Int32, q~ : Int32, sp? : Int32, sd? : Int32, sq? : Int32, s? : Int32, exog? : Array[Array[Double]]) -> SarimaxFit raise @spec.Refused
+
+pub fn fit_var(Array[Array[Double]], Int32) -> VarFit raise @spec.Refused
 
 pub fn granger_causality(ArrayView[Double], ArrayView[Double], max_lag? : Int32) -> @spec.TestResult raise @spec.Refused
 
 pub fn holt(ArrayView[Double], alpha? : Double, beta? : Double) -> EtsFit raise @spec.Refused
 
 pub fn holt_winters(ArrayView[Double], period~ : Int32, alpha? : Double, beta? : Double, gamma? : Double, phi? : Double, kind? : DecomposeKind) -> EtsFit raise @spec.Refused
+
+pub fn johansen_test(Array[Array[Double]], lag? : Int32) -> @spec.TestResult raise @spec.Refused
 
 pub fn kalman_filter(Array[Array[Double]], KalmanSpec) -> KalmanResult raise @spec.Refused
 
@@ -39,9 +47,17 @@ pub fn kpss_test(ArrayView[Double], regression? : String, nlags? : Int32) -> @sp
 
 pub fn ljung_box(ArrayView[Double], lags? : Int32) -> @spec.TestResult raise @spec.Refused
 
+pub fn mstl(ArrayView[Double], ArrayView[Int32], robust? : Bool) -> MstlResult raise @spec.Refused
+
 pub fn pacf(ArrayView[Double], nlags? : Int32) -> Array[Double] raise @spec.Refused
 
+pub fn pelt_changepoints(ArrayView[Double], penalty? : Double, min_size? : Int32) -> Array[Int32] raise @spec.Refused
+
 pub fn ses(ArrayView[Double], alpha? : Double) -> EtsFit raise @spec.Refused
+
+pub fn stl_decompose(ArrayView[Double], Int32, robust? : Bool, seasonal_window? : Int32, trend_window? : Int32, inner_iters? : Int32, outer_iters? : Int32) -> StlResult raise @spec.Refused
+
+pub fn var_irf(VarFit, Int32) -> Array[Array[Array[Double]]] raise @spec.Refused
 
 // Errors
 
@@ -99,6 +115,26 @@ pub fn EtsFit::forecast(Self, Int32) -> Array[Double] raise @spec.Refused
 pub fn EtsFit::forecast_seasonal(Self, Int32, period~ : Int32, phi? : Double, kind? : DecomposeKind) -> Array[Double] raise @spec.Refused
 
 #derive(Eq, @debug.Debug)
+pub(all) struct GarchFit {
+  kind : GarchKind
+  mu : Double
+  omega : Double
+  alpha : Double
+  beta : Double
+  gamma : Double
+  cond_var : Array[Double]
+  log_likelihood : Double
+}
+pub fn GarchFit::forecast_var(Self, Int32) -> Array[Double] raise @spec.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GarchKind {
+  Garch11
+  Egarch
+  GjrGarch
+}
+
+#derive(Eq, @debug.Debug)
 pub struct KalmanResult {
   filtered_means : Array[Array[Double]]
   filtered_covs : Array[Array[Array[Double]]]
@@ -117,6 +153,13 @@ pub(all) struct KalmanSpec {
   obs_cov : Array[Array[Double]]
   init_mean : Array[Double]
   init_cov : Array[Array[Double]]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MstlResult {
+  trend : Array[Double]
+  seasonals : Array[Array[Double]]
+  resid : Array[Double]
 }
 
 #derive(Eq, @debug.Debug)
@@ -142,6 +185,24 @@ pub struct SarimaxFit {
   bic : Double
 }
 pub fn SarimaxFit::forecast(Self, Int32, exog_future? : Array[Array[Double]], level? : Double) -> (Array[Double], Array[Double], Array[Double]) raise @spec.Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StlResult {
+  trend : Array[Double]
+  seasonal : Array[Double]
+  resid : Array[Double]
+  weights : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct VarFit {
+  k : Int32
+  p : Int32
+  intercept : Array[Double]
+  coefs : Array[Array[Array[Double]]]
+  sigma : Array[Array[Double]]
+  resid : Array[Array[Double]]
+}
 
 // Type aliases
 

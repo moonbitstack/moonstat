@@ -21,7 +21,7 @@ PACKAGES = [
     ("moonstat/spec", SRC / "spec", "spec",
      "Shared refusal errors, result records, open distribution/family/link traits, and descriptive statistics."),
     ("moonstat/dist", SRC / "dist", "dist",
-     "Twelve continuous and six discrete distributions with density, distribution, quantile, MLE, and sampling methods."),
+     "Twenty-four continuous, ten discrete, and seven multivariate distributions with density, distribution, quantile, MLE, and sampling methods."),
     ("moonstat/infer", SRC / "infer", "infer",
      "Confidence intervals, standardized effect sizes, power, and sample-size planning."),
     ("moonstat/hyp", SRC / "hyp", "hyp",
@@ -31,7 +31,11 @@ PACKAGES = [
     ("moonstat/glm", SRC / "glm", "glm",
      "Ordinary and weighted least squares, robust covariance estimators, and IRLS generalized linear models."),
     ("moonstat/ts", SRC / "ts", "ts",
-     "Autocorrelation, decomposition, exponential smoothing, AR/ARIMA models, and unit-root testing."),
+     "Autocorrelation, LOESS STL/MSTL decomposition, ETS, AR/ARIMA/SARIMAX, VAR, GARCH volatility, PELT changepoints, and unit-root testing."),
+    ("moonstat/bayes", SRC / "bayes", "bayes",
+     "Open LogPosterior contract, multi-chain NUTS HMC, ADVI variational inference, and ArviZ-style convergence/PSIS-LOO diagnostics."),
+    ("moonstat/causal", SRC / "causal", "causal",
+     "Causal inference estimators: IPW, AIPW, DoubleML (PLR/IRM), Diff-in-Diff, event study, 2SLS instrumental variables, and sharp RDD."),
     ("moonstat/metrics", SRC / "metrics", "metrics",
      "Regression, classification, calibration, ranking, link-prediction, survival concordance, and IQM evaluation metrics."),
     ("moonstat/laws", SRC / "laws", "laws",
@@ -49,6 +53,8 @@ ALIAS = {
     "resample": "moonbitstack/moonstat/resample",
     "glm": "moonbitstack/moonstat/glm",
     "ts": "moonbitstack/moonstat/ts",
+    "bayes": "moonbitstack/moonstat/bayes",
+    "causal": "moonbitstack/moonstat/causal",
     "metrics": "moonbitstack/moonstat/metrics",
 }
 
@@ -94,8 +100,16 @@ PARAM_DOCS = {
     "Hypergeometric": {"total": "Population size.", "good": "Number of success items in the population.", "draws": "Number of items drawn without replacement."},
 }
 
-CONT_DIST_TYPES = ["Normal", "StudentT", "ChiSquared", "FDist", "Beta", "Gamma", "Exponential", "Uniform", "LogNormal", "Weibull", "Cauchy", "Laplace"]
-DISC_DIST_TYPES = ["Bernoulli", "Binomial", "Poisson", "Geometric", "NegBinomial", "Hypergeometric"]
+CONT_DIST_TYPES = [
+    "Normal", "TruncNormal", "HalfNormal", "SkewNormal", "StudentT", "ChiSquared",
+    "FDist", "Beta", "Gamma", "InvGamma", "InvGaussian", "Exponential", "Uniform",
+    "LogNormal", "Weibull", "Cauchy", "HalfCauchy", "Laplace", "Logistic",
+    "Rayleigh", "Gumbel", "Pareto", "GenExtreme", "VonMises",
+]
+DISC_DIST_TYPES = [
+    "Bernoulli", "Binomial", "BetaBinomial", "Poisson", "ZeroPoisson",
+    "Geometric", "NegBinomial", "Hypergeometric", "Zipf", "CategoricalDist",
+]
 
 TYPE_DOCS = {
     **DIST_TYPES,
@@ -143,6 +157,15 @@ METHOD_TYPES = {
     "sample": "Draws one variate using the supplied random-number generator.",
     "sample_n": "Draws `n` independent variates into a new array.",
     "mle": "Fits the distribution parameters by maximum likelihood from observed data.",
+    "dim": "Returns the dimension of the distribution.",
+    "cov": "Returns the analytic covariance matrix, or `None` when undefined.",
+    "log_pdf_diag": "Evaluates the unnormalized log density over the Cholesky factor diagonal.",
+    "sample_corr": "Samples a random positive-definite correlation matrix.",
+    "forecast_var": "Forecasts future conditional variance steps.",
+    "error_class": "Maps this error to the shared `@moonward.ErrorClass` taxonomy.",
+    "resolve": "Resolves configuration across `Preset < Config < Flat` layers using `@moonknob.Merge`.",
+    "default": "Returns the default preset value.",
+    "new": "Constructs a new value with validated parameters.",
 }
 
 FIELD_DOCS = {
@@ -893,6 +916,11 @@ def main():
     sidebar = []
     total_items = 0
     parsed_by_pkg = []
+    all_sub_docs = {}
+    for name, directory, short, desc in PACKAGES:
+        if short != "moonstat":
+            for k, v in collect_source_docs(directory).items():
+                all_sub_docs.setdefault(k, v)
     for name, directory, short, desc in PACKAGES:
         mbti_path = directory / "pkg.generated.mbti"
         if not mbti_path.exists():
@@ -902,6 +930,9 @@ def main():
         raw = parse_mbti(text, name, short)
         items = [parse_decl(r, short) for r in raw]
         docs = collect_source_docs(directory)
+        if short == "moonstat":
+            for k, v in all_sub_docs.items():
+                docs.setdefault(k, v)
         total_items += len(items)
         parsed_by_pkg.append((name, directory, short, desc, items, docs))
         label = "moonstat (root)" if short == "moonstat" else f"moonstat/{short}"

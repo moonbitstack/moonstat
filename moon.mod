@@ -1,6 +1,6 @@
 name = "moonbitstack/moonstat"
 
-version = "0.2.4"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -32,8 +32,10 @@ description = "Probability distributions, confidence intervals, hypothesis tests
 source = "src"
 
 import {
-  "moonbitstack/moonmath@0.5.1",
-  "moonbitstack/moonrand@0.4.0",
-  "moonbitstack/moonvec@0.2.7",
-  "moonbitstack/moondata@0.3.4",
+  "moonbitstack/moonmath@0.6.0",
+  "moonbitstack/moonrand@0.5.0",
+  "moonbitstack/moonvec@0.3.0",
+  "moonbitstack/moondata@0.4.0",
+  "moonbitstack/moonknob@0.5.0",
+  "moonbitstack/moonward@0.5.0",
 }

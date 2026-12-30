@@ -3,6 +3,8 @@ package "moonbitstack/moonstat/spec"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonward",
 }
 
 // Values
@@ -44,7 +46,9 @@ pub(all) suberror Refused {
   SingularMatrix(String)
   ColumnError(String)
 }
+pub fn Refused::error_class(Self) -> @moonward.ErrorClass
 pub fn Refused::message(Self) -> String
+pub impl @moonward.ErrorClassified for Refused
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -61,6 +65,29 @@ pub(all) struct ConfInt {
   level : Double
   estimate : Double
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) enum NanPolicy {
+  Propagate
+  Omit
+  Raise
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StatConfig {
+  level : Double
+  max_iter : Int32
+  tol : Double
+  nan_policy : NanPolicy
+  n_resamples : Int32
+  cov_type : String
+  p_adjust : String
+}
+pub fn StatConfig::default() -> Self
+pub fn StatConfig::new(level? : Double, max_iter? : Int32, tol? : Double, nan_policy? : NanPolicy, n_resamples? : Int32, cov_type? : String, p_adjust? : String) -> Self
+#callsite(autofill(loc))
+pub fn StatConfig::resolve(config? : Self, level? : Double, max_iter? : Int32, tol? : Double, nan_policy? : NanPolicy, n_resamples? : Int32, cov_type? : String, p_adjust? : String, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+pub impl @moonknob.Mergeable for StatConfig
 
 #derive(Eq, @debug.Debug)
 pub(all) struct TestResult {
@@ -106,4 +133,12 @@ pub(open) trait Link {
   fn link(Self, Double) -> Double raise Refused
   fn inv_link(Self, Double) -> Double
   fn deriv(Self, Double) -> Double raise Refused
+}
+
+pub(open) trait MultivariateDist {
+  fn dim(Self) -> Int32
+  fn pdf(Self, ArrayView[Double]) -> Double raise Refused
+  fn log_pdf(Self, ArrayView[Double]) -> Double raise Refused
+  fn mean(Self) -> Array[Double]?
+  fn cov(Self) -> Array[Array[Double]]?
 }

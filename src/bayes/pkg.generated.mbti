@@ -1,0 +1,98 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonstat/bayes"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonrand/contract",
+  "moonbitstack/moonstat/spec",
+}
+
+// Values
+pub fn[P : LogPosterior, R : @contract.Rng] advi_fit(P, ArrayView[Double], R, kind? : AdviKind, iters? : Int32, n_mc? : Int32, step_size? : Double, tol? : Double) -> AdviResult raise @spec.Refused
+
+pub fn bfmi(ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn ess_bulk(Array[Array[Double]]) -> Double raise @spec.Refused
+
+pub fn ess_tail(Array[Array[Double]]) -> Double raise @spec.Refused
+
+pub fn hdi(ArrayView[Double], prob? : Double) -> (Double, Double) raise @spec.Refused
+
+pub fn mcmc_summary(Array[Array[Double]]) -> McmcSummary raise @spec.Refused
+
+pub fn mcse(Array[Array[Double]]) -> Double raise @spec.Refused
+
+pub fn[P : LogPosterior, R : @contract.Rng] nuts_sample(P, ArrayView[Double], R, config? : NutsConfig) -> NutsResult raise @spec.Refused
+
+pub fn psis_loo(Array[Array[Double]]) -> LooResult raise @spec.Refused
+
+pub fn split_rhat(Array[Array[Double]]) -> Double raise @spec.Refused
+
+pub fn waic(Array[Array[Double]]) -> (Double, Double) raise @spec.Refused
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AdviKind {
+  MeanField
+  FullRank
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AdviResult {
+  kind : AdviKind
+  mean : Array[Double]
+  std : Array[Double]
+  elbo_history : Array[Double]
+  converged : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LooResult {
+  elpd_loo : Double
+  p_loo : Double
+  looic : Double
+  se : Double
+  pareto_k : Array[Double]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct McmcSummary {
+  mean : Double
+  std : Double
+  hdi_low : Double
+  hdi_high : Double
+  rhat : Double
+  ess_bulk : Double
+  ess_tail : Double
+  mcse : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NutsConfig {
+  num_samples : Int32
+  num_warmup : Int32
+  num_chains : Int32
+  step_size : Double
+  max_tree_depth : Int32
+  target_accept : Double
+}
+pub fn NutsConfig::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NutsResult {
+  chains : Array[Array[Array[Double]]]
+  energies : Array[Array[Double]]
+  step_sizes : Array[Double]
+  divergences : Int32
+  accept_rate : Double
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait LogPosterior {
+  fn dim(Self) -> Int32
+  fn log_prob_grad(Self, ArrayView[Double]) -> (Double, Array[Double]) raise @spec.Refused
+}

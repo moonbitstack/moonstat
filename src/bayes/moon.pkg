@@ -1,0 +1,13 @@
+import {
+  "moonbitlang/core/cmp",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/double",
+  "moonbitlang/core/math",
+  "moonbitstack/moonrand",
+  "moonbitstack/moonrand/contract",
+  "moonbitstack/moonstat/spec",
+}
+
+import {
+  "moonbitstack/moonrand/xoshiro",
+} for "test"

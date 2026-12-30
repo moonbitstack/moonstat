@@ -13,9 +13,15 @@ pub fn anderson_darling(ArrayView[Double]) -> @spec.TestResult raise @spec.Refus
 
 pub fn anova_oneway(Array[Array[Double]]) -> @spec.TestResult raise @spec.Refused
 
+pub fn anova_rm(Array[Array[Double]]) -> @spec.TestResult raise @spec.Refused
+
+pub fn anova_twoway(Array[Array[Array[Double]]]) -> AnovaTwoWayResult raise @spec.Refused
+
 pub fn chi2_contingency(Array[Array[Double]], correction? : Bool) -> @spec.TestResult raise @spec.Refused
 
 pub fn chi2_gof(ArrayView[Double], expected? : ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn dunn_test(Array[Array[Double]], adjust? : PAdjustMethod) -> Array[PairwiseResult] raise @spec.Refused
 
 pub fn f_test_var(ArrayView[Double], ArrayView[Double], alternative? : @spec.Alternative) -> @spec.TestResult raise @spec.Refused
 
@@ -51,6 +57,8 @@ pub fn pearson_r(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise
 
 pub fn psi(ArrayView[Double], ArrayView[Double], bins? : Int32, eps? : Double) -> Double raise @spec.Refused
 
+pub fn q_values(ArrayView[Double], pi0_lambda? : Double) -> Array[Double] raise @spec.Refused
+
 pub fn shapiro_wilk(ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
 
 pub fn spearman_rho(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
@@ -63,6 +71,8 @@ pub fn t_test_paired(ArrayView[Double], ArrayView[Double], alternative? : @spec.
 
 pub fn tost_ind(ArrayView[Double], ArrayView[Double], low~ : Double, high~ : Double, equal_var? : Bool) -> @spec.TestResult raise @spec.Refused
 
+pub fn tukey_hsd(Array[Array[Double]]) -> Array[PairwiseResult] raise @spec.Refused
+
 pub fn wasserstein_1d(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn wilcoxon_signed_rank(ArrayView[Double], ys? : ArrayView[Double], alternative? : @spec.Alternative) -> @spec.TestResult raise @spec.Refused
@@ -73,10 +83,28 @@ pub fn z_test_1samp(ArrayView[Double], popmean? : Double, sigma~ : Double, alter
 
 // Types and methods
 #derive(Eq, @debug.Debug)
+pub(all) struct AnovaTwoWayResult {
+  effect_a : @spec.TestResult
+  effect_b : @spec.TestResult
+  interaction : @spec.TestResult
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum PAdjustMethod {
   Bonferroni
   Holm
   BhFdr
+  ByFdr
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PairwiseResult {
+  group_a : Int32
+  group_b : Int32
+  stat : Double
+  p_value : Double
+  p_adjusted : Double
+  diff : Double
 }
 
 // Type aliases

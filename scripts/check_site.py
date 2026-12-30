@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 PAGES = ["index.html", "guide.html", "api.html", "lab.html"]
-PACKAGES = ["moonstat", "spec", "dist", "infer", "hyp", "resample", "glm", "ts", "metrics", "laws"]
+PACKAGES = ["moonstat", "spec", "dist", "infer", "hyp", "resample", "glm", "ts", "bayes", "causal", "metrics", "laws"]
 
 problems = []
 
@@ -198,8 +198,8 @@ def check_generated_markers():
     expected = {
         "version": version,
         "packages": str(len(PACKAGES)),
-        "continuous": "12",
-        "discrete": "6",
+        "continuous": "24",
+        "discrete": "10",
     }
     api = read(DOCS / "api.html")
     m = re.search(r'id="api-count"[^>]*>(.*?)<', api)

@@ -7,10 +7,13 @@ import {
   "moonbitstack/moonstat/resample",
   "moonbitstack/moonstat/glm",
   "moonbitstack/moonstat/ts",
+  "moonbitstack/moonstat/bayes",
+  "moonbitstack/moonstat/causal",
   "moonbitstack/moonstat/metrics",
 }
 
 import {
   "moonbitlang/core/math",
   "moonbitstack/moonrand",
+  "moonbitstack/moonward",
 } for "test"

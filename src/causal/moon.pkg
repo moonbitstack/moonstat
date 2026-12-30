@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/core/cmp",
+  "moonbitlang/core/debug",
+  "moonbitstack/moonstat/dist",
+  "moonbitstack/moonstat/glm",
+  "moonbitstack/moonstat/spec",
+}

@@ -4,6 +4,8 @@ package "moonbitstack/moonstat"
 import {
   "moonbitstack/moondata/col",
   "moonbitstack/moonrand/contract",
+  "moonbitstack/moonstat/bayes",
+  "moonbitstack/moonstat/causal",
   "moonbitstack/moonstat/dist",
   "moonbitstack/moonstat/glm",
   "moonbitstack/moonstat/hyp",
@@ -16,9 +18,13 @@ import {
 }
 
 // Values
+pub fn aalen_johansen(ArrayView[Double], ArrayView[Int32], target_event? : Int32) -> @glm.AalenJohansenFit raise @spec.Refused
+
 pub fn accuracy(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
 
 pub fn acf(ArrayView[Double], nlags? : Int32) -> Array[Double] raise @spec.Refused
+
+pub fn adaptive_ece(ArrayView[Int32], ArrayView[Double], n_bins? : Int32) -> Double raise @spec.Refused
 
 pub fn adf_test(ArrayView[Double], max_lag? : Int32) -> @spec.TestResult raise @spec.Refused
 
@@ -28,15 +34,31 @@ pub fn adjusted_mutual_info(ArrayView[Int32], ArrayView[Int32], average? : Strin
 
 pub fn adjusted_rand_index(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
 
+pub fn[P : @bayes.LogPosterior, R : @contract.Rng] advi_fit(P, ArrayView[Double], R, kind? : @bayes.AdviKind, iters? : Int32, n_mc? : Int32, step_size? : Double, tol? : Double) -> @bayes.AdviResult raise @spec.Refused
+
+pub fn aipw_ate(ArrayView[Double], ArrayView[Int32], ArrayView[Double], ArrayView[Double], ArrayView[Double], clip? : Double, level? : Double) -> @causal.CausalEffect raise @spec.Refused
+
 pub fn anderson_darling(ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
 
 pub fn anova_oneway(Array[Array[Double]]) -> @spec.TestResult raise @spec.Refused
 
+pub fn anova_rm(Array[Array[Double]]) -> @spec.TestResult raise @spec.Refused
+
+pub fn anova_twoway(Array[Array[Array[Double]]]) -> @hyp.AnovaTwoWayResult raise @spec.Refused
+
+pub fn arch_lm_test(ArrayView[Double], lags? : Int32) -> @spec.TestResult raise @spec.Refused
+
 pub fn auto_arima(ArrayView[Double], max_p? : Int32, max_d? : Int32, max_q? : Int32, ic? : String) -> @ts.AutoArimaResult raise @spec.Refused
+
+pub fn balanced_accuracy(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
+
+pub fn bfmi(ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn[R : @contract.Rng] bootstrap_ci(ArrayView[Double], (ArrayView[Double]) -> Double raise @spec.Refused, R, n_resamples? : Int32, level? : Double, method_? : @resample.BootMethod) -> @spec.ConfInt raise @spec.Refused
 
 pub fn brier_score(ArrayView[Int32], ArrayView[Double]) -> Double raise @spec.Refused
+
+pub fn check_ph_assumption(@glm.CoxPhFit, Array[Array[Double]], ArrayView[Double], ArrayView[Int32]) -> Array[@spec.TestResult] raise @spec.Refused
 
 pub fn chi2_contingency(Array[Array[Double]], correction? : Bool) -> @spec.TestResult raise @spec.Refused
 
@@ -56,17 +78,35 @@ pub fn correlation(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.R
 
 pub fn covariance(ArrayView[Double], ArrayView[Double], ddof? : Int32) -> Double raise @spec.Refused
 
+pub fn covariate_smd(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
+
 pub fn cramers_v(Double, Int32, Int32, Int32) -> Double raise @spec.Refused
 
 pub fn decompose(ArrayView[Double], period~ : Int32, kind? : @ts.DecomposeKind) -> @ts.DecomposeResult raise @spec.Refused
+
+pub fn det_curve(ArrayView[Int32], ArrayView[Double]) -> (Array[Double], Array[Double], Array[Double]) raise @spec.Refused
 
 pub fn diebold_mariano(ArrayView[Double], ArrayView[Double], h? : Int32, power? : Int32) -> @spec.TestResult raise @spec.Refused
 
 pub fn diff(ArrayView[Double], order? : Int32) -> Array[Double] raise @spec.Refused
 
+pub fn diff_in_diff(ArrayView[Double], ArrayView[Int32], ArrayView[Int32], level? : Double) -> @causal.DidResult raise @spec.Refused
+
+pub fn double_ml_irm(Array[Array[Double]], ArrayView[Int32], ArrayView[Double], folds? : Int32, clip? : Double, level? : Double) -> @causal.CausalEffect raise @spec.Refused
+
+pub fn double_ml_plr(Array[Array[Double]], ArrayView[Double], ArrayView[Double], folds? : Int32, level? : Double) -> @causal.CausalEffect raise @spec.Refused
+
+pub fn dunn_test(Array[Array[Double]], adjust? : @hyp.PAdjustMethod) -> Array[@hyp.PairwiseResult] raise @spec.Refused
+
 pub fn ece(ArrayView[Int32], ArrayView[Double], n_bins? : Int32) -> Double raise @spec.Refused
 
+pub fn ess_bulk(Array[Array[Double]]) -> Double raise @spec.Refused
+
+pub fn ess_tail(Array[Array[Double]]) -> Double raise @spec.Refused
+
 pub fn eta_squared(Double, Double) -> Double raise @spec.Refused
+
+pub fn event_study_did(ArrayView[Double], ArrayView[Int32], ArrayView[Int32], ref_period? : Int32, level? : Double) -> Array[(Int32, @causal.CausalEffect)] raise @spec.Refused
 
 pub fn f1_score(ArrayView[Int32], ArrayView[Int32], average? : @metrics.AverageKind, pos_label? : Int32) -> Double raise @spec.Refused
 
@@ -78,13 +118,21 @@ pub fn fit_ar(ArrayView[Double], Int32) -> @ts.ArFit raise @spec.Refused
 
 pub fn fit_arima(ArrayView[Double], p~ : Int32, d~ : Int32) -> @ts.ArimaFit raise @spec.Refused
 
+pub fn fit_cox_efron(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], max_iter? : Int32, tol? : Double) -> @glm.CoxPhFit raise @spec.Refused
+
 pub fn fit_cox_ph(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -> @glm.CoxPhFit raise @spec.Refused
+
+pub fn fit_garch(ArrayView[Double], kind? : @ts.GarchKind) -> @ts.GarchFit raise @spec.Refused
 
 pub fn fit_glm(Array[Array[Double]], ArrayView[Double], &@spec.Family, &@spec.Link, max_iter? : Int32, tol? : Double) -> @glm.GlmFit raise @spec.Refused
 
 pub fn fit_lmm(Array[Array[Double]], ArrayView[Double], groups~ : ArrayView[Int32], z? : Array[Array[Double]], reml? : Bool, max_iter? : Int32, tol? : Double) -> @glm.LmmFit raise @spec.Refused
 
+pub fn fit_lognormal_aft(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], max_iter? : Int32, tol? : Double) -> @glm.LogNormalAftFit raise @spec.Refused
+
 pub fn fit_sarimax(ArrayView[Double], p~ : Int32, d~ : Int32, q~ : Int32, sp? : Int32, sd? : Int32, sq? : Int32, s? : Int32, exog? : Array[Array[Double]]) -> @ts.SarimaxFit raise @spec.Refused
+
+pub fn fit_var(Array[Array[Double]], Int32) -> @ts.VarFit raise @spec.Refused
 
 pub fn fit_weibull_aft(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_iter? : Int32, tol? : Double) -> @glm.WeibullAftFit raise @spec.Refused
 
@@ -100,6 +148,8 @@ pub fn glm_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], &@spec.F
 
 pub fn granger_causality(ArrayView[Double], ArrayView[Double], max_lag? : Int32) -> @spec.TestResult raise @spec.Refused
 
+pub fn hdi(ArrayView[Double], prob? : Double) -> (Double, Double) raise @spec.Refused
+
 pub fn hedges_g(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn hits_at_k(ArrayView[Int32], k? : Int32) -> Double raise @spec.Refused
@@ -112,15 +162,21 @@ pub fn huber_loss(ArrayView[Double], ArrayView[Double], delta? : Double) -> Doub
 
 pub fn integrated_brier_score(ArrayView[Double], ArrayView[Bool], Array[Array[Double]], ArrayView[Double]) -> Double raise @spec.Refused
 
+pub fn ipw_ate(ArrayView[Double], ArrayView[Int32], ArrayView[Double], clip? : Double, level? : Double) -> @causal.CausalEffect raise @spec.Refused
+
 pub fn iqm(ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn iqm_bootstrap_ci(Array[Array[Double]], level? : Double, n_boot? : Int32, seed? : UInt64) -> @metrics.IqmResult raise @spec.Refused
 
 pub fn iqr(ArrayView[Double]) -> Double raise @spec.Refused
 
+pub fn iv_2sls(ArrayView[Double], ArrayView[Double], Array[Array[Double]], Array[Array[Double]]) -> @causal.IvResult raise @spec.Refused
+
 pub fn jackknife(ArrayView[Double], (ArrayView[Double]) -> Double raise @spec.Refused) -> @resample.JackknifeResult raise @spec.Refused
 
 pub fn jarque_bera(ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn johansen_test(Array[Array[Double]], lag? : Int32) -> @spec.TestResult raise @spec.Refused
 
 pub fn js_divergence(ArrayView[Double], ArrayView[Double], base? : Double) -> Double raise @spec.Refused
 
@@ -152,6 +208,8 @@ pub fn log_rank_test(ArrayView[Double], ArrayView[Bool], ArrayView[Double], Arra
 
 pub fn log_rank_weighted(ArrayView[Double], ArrayView[Bool], ArrayView[Double], ArrayView[Bool], rho? : Double, gamma? : Double) -> @spec.TestResult raise @spec.Refused
 
+pub fn lr_test(Double, Double, Int32) -> @spec.TestResult raise @spec.Refused
+
 pub fn mae(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn mann_whitney_u(ArrayView[Double], ArrayView[Double], alternative? : @spec.Alternative, use_continuity? : Bool) -> @spec.TestResult raise @spec.Refused
@@ -162,7 +220,13 @@ pub fn mape(ArrayView[Double], ArrayView[Double], eps? : Double) -> Double raise
 
 pub fn mcc(ArrayView[Int32], ArrayView[Int32]) -> Double raise @spec.Refused
 
+pub fn mce(ArrayView[Int32], ArrayView[Double], n_bins? : Int32) -> Double raise @spec.Refused
+
+pub fn mcmc_summary(Array[Array[Double]]) -> @bayes.McmcSummary raise @spec.Refused
+
 pub fn mcnemar_test(Int32, Int32, exact? : Bool, continuity? : Bool) -> @spec.TestResult raise @spec.Refused
+
+pub fn mcse(Array[Array[Double]]) -> Double raise @spec.Refused
 
 pub fn mean(ArrayView[Double]) -> Double raise @spec.Refused
 
@@ -182,6 +246,8 @@ pub fn mse(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn mse_nd(@moonvec.NDArray, @moonvec.NDArray) -> Double raise @spec.Refused
 
+pub fn mstl(ArrayView[Double], ArrayView[Int32], robust? : Bool) -> @ts.MstlResult raise @spec.Refused
+
 pub fn ndcg_at_k(ArrayView[Double], ArrayView[Double], k? : Int32, exp_gain? : Bool) -> Double raise @spec.Refused
 
 pub fn nelson_aalen(ArrayView[Double], ArrayView[Bool]) -> @glm.NelsonAalenFit raise @spec.Refused
@@ -192,9 +258,13 @@ pub fn noncentral_t_cdf(Double, Double, Double) -> Double raise @spec.Refused
 
 pub fn normalized_mutual_info(ArrayView[Int32], ArrayView[Int32], average? : String) -> Double raise @spec.Refused
 
+pub fn[P : @bayes.LogPosterior, R : @contract.Rng] nuts_sample(P, ArrayView[Double], R, config? : @bayes.NutsConfig) -> @bayes.NutsResult raise @spec.Refused
+
 pub fn ols(Array[Array[Double]], ArrayView[Double], cov_type? : @glm.CovType) -> @glm.LinearFit raise @spec.Refused
 
 pub fn ols_clustered(Array[Array[Double]], ArrayView[Double], ArrayView[Int32]) -> @glm.LinearFit raise @spec.Refused
+
+pub fn ols_clustered_2way(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], ArrayView[Int32]) -> @glm.LinearFit raise @spec.Refused
 
 pub fn ols_df(@col.DataFrame, y_col~ : String, x_cols~ : Array[String], add_intercept? : Bool, cov_type? : @glm.CovType) -> @glm.LinearFit raise @spec.Refused
 
@@ -207,6 +277,8 @@ pub fn optimality_gap(ArrayView[Double], gamma? : Double) -> Double raise @spec.
 pub fn pacf(ArrayView[Double], nlags? : Int32) -> Array[Double] raise @spec.Refused
 
 pub fn pearson_r(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
+
+pub fn pelt_changepoints(ArrayView[Double], penalty? : Double, min_size? : Int32) -> Array[Int32] raise @spec.Refused
 
 pub fn[R : @contract.Rng] permutation_test(ArrayView[Double], ArrayView[Double], (ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused, R, n_resamples? : Int32, alternative? : @spec.Alternative) -> @spec.TestResult raise @spec.Refused
 
@@ -232,6 +304,10 @@ pub fn proportion_ci(Int32, Int32, level? : Double, method_? : @infer.PropMethod
 
 pub fn psi(ArrayView[Double], ArrayView[Double], bins? : Int32, eps? : Double) -> Double raise @spec.Refused
 
+pub fn psis_loo(Array[Array[Double]]) -> @bayes.LooResult raise @spec.Refused
+
+pub fn q_values(ArrayView[Double], pi0_lambda? : Double) -> Array[Double] raise @spec.Refused
+
 pub fn quantile(ArrayView[Double], Double) -> Double raise @spec.Refused
 
 pub fn r2_nd(@moonvec.NDArray, @moonvec.NDArray) -> Double raise @spec.Refused
@@ -239,6 +315,8 @@ pub fn r2_nd(@moonvec.NDArray, @moonvec.NDArray) -> Double raise @spec.Refused
 pub fn r2_score(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn ranks(ArrayView[Double]) -> Array[Double] raise @spec.Refused
+
+pub fn rdd_local_poly(ArrayView[Double], ArrayView[Double], Double, Double, level? : Double) -> @causal.CausalEffect raise @spec.Refused
 
 pub fn recall(ArrayView[Int32], ArrayView[Int32], average? : @metrics.AverageKind, pos_label? : Int32) -> Double raise @spec.Refused
 
@@ -260,7 +338,11 @@ pub fn skewness(ArrayView[Double]) -> Double raise @spec.Refused
 
 pub fn spearman_rho(ArrayView[Double], ArrayView[Double]) -> @spec.TestResult raise @spec.Refused
 
+pub fn split_rhat(Array[Array[Double]]) -> Double raise @spec.Refused
+
 pub fn std(ArrayView[Double], ddof? : Int32) -> Double raise @spec.Refused
+
+pub fn stl_decompose(ArrayView[Double], Int32, robust? : Bool, seasonal_window? : Int32, trend_window? : Int32, inner_iters? : Int32, outer_iters? : Int32) -> @ts.StlResult raise @spec.Refused
 
 pub fn t_test_1samp(ArrayView[Double], popmean? : Double, alternative? : @spec.Alternative, level? : Double) -> @spec.TestResult raise @spec.Refused
 
@@ -272,11 +354,19 @@ pub fn top_k_accuracy(ArrayView[Int32], Array[Array[Double]], k? : Int32) -> Dou
 
 pub fn tost_ind(ArrayView[Double], ArrayView[Double], low~ : Double, high~ : Double, equal_var? : Bool) -> @spec.TestResult raise @spec.Refused
 
+pub fn tukey_hsd(Array[Array[Double]]) -> Array[@hyp.PairwiseResult] raise @spec.Refused
+
 pub fn v_measure_score(ArrayView[Int32], ArrayView[Int32], beta? : Double) -> @metrics.VMeasureResult raise @spec.Refused
+
+pub fn var_irf(@ts.VarFit, Int32) -> Array[Array[Array[Double]]] raise @spec.Refused
 
 pub fn variance(ArrayView[Double], ddof? : Int32) -> Double raise @spec.Refused
 
 pub fn variance_ci(ArrayView[Double], level? : Double) -> @spec.ConfInt raise @spec.Refused
+
+pub fn vif(Array[Array[Double]]) -> Array[Double] raise @spec.Refused
+
+pub fn waic(Array[Array[Double]]) -> (Double, Double) raise @spec.Refused
 
 pub fn wasserstein_1d(ArrayView[Double], ArrayView[Double]) -> Double raise @spec.Refused
 
@@ -295,7 +385,15 @@ pub fn z_test_1samp(ArrayView[Double], popmean? : Double, sigma~ : Double, alter
 // Types and methods
 
 // Type aliases
+pub using @glm {type AalenJohansenFit}
+
+pub using @bayes {type AdviKind}
+
+pub using @bayes {type AdviResult}
+
 pub using @spec {type Alternative}
+
+pub using @hyp {type AnovaTwoWayResult}
 
 pub using @ts {type ArFit}
 
@@ -309,15 +407,23 @@ pub using @dist {type Bernoulli}
 
 pub using @dist {type Beta}
 
+pub using @dist {type BetaBinomial}
+
 pub using @dist {type Binomial}
 
 pub using @glm {type BinomialFamily}
 
 pub using @resample {type BootMethod}
 
+pub using @dist {type CategoricalDist}
+
 pub using @dist {type Cauchy}
 
+pub using @causal {type CausalEffect}
+
 pub using @dist {type ChiSquared}
+
+pub using @glm {type CloglogLink}
 
 pub using @spec {type ConfInt}
 
@@ -331,6 +437,8 @@ pub using @ts {type DecomposeKind}
 
 pub using @ts {type DecomposeResult}
 
+pub using @causal {type DidResult}
+
 pub using @dist {type Dirichlet}
 
 pub using @ts {type EtsFit}
@@ -343,19 +451,41 @@ pub using @dist {type Gamma}
 
 pub using @glm {type GammaFamily}
 
+pub using @ts {type GarchFit}
+
+pub using @ts {type GarchKind}
+
 pub using @glm {type Gaussian}
+
+pub using @dist {type GenExtreme}
 
 pub using @dist {type Geometric}
 
 pub using @glm {type GlmFit}
 
+pub using @dist {type Gumbel}
+
+pub using @dist {type HalfCauchy}
+
+pub using @dist {type HalfNormal}
+
 pub using @dist {type Hypergeometric}
 
 pub using @glm {type IdentityLink}
 
+pub using @dist {type InvGamma}
+
+pub using @dist {type InvGaussian}
+
+pub using @glm {type InvGaussianFamily}
+
+pub using @dist {type InvWishart}
+
 pub using @glm {type InverseLink}
 
 pub using @metrics {type IqmResult}
+
+pub using @causal {type IvResult}
 
 pub using @resample {type JackknifeResult}
 
@@ -369,25 +499,51 @@ pub using @dist {type Laplace}
 
 pub using @glm {type LinearFit}
 
+pub using @dist {type LkjCholesky}
+
 pub using @glm {type LmmFit}
 
 pub using @glm {type LogLink}
 
 pub using @dist {type LogNormal}
 
+pub using @glm {type LogNormalAftFit}
+
+pub using @dist {type Logistic}
+
 pub using @glm {type LogitLink}
+
+pub using @bayes {type LooResult}
+
+pub using @bayes {type McmcSummary}
+
+pub using @ts {type MstlResult}
 
 pub using @dist {type Multinomial}
 
 pub using @dist {type MvNormal}
 
+pub using @dist {type MvStudentT}
+
+pub using @spec {type NanPolicy}
+
 pub using @dist {type NegBinomial}
+
+pub using @glm {type NegBinomialFamily}
 
 pub using @glm {type NelsonAalenFit}
 
 pub using @dist {type Normal}
 
+pub using @bayes {type NutsConfig}
+
+pub using @bayes {type NutsResult}
+
 pub using @hyp {type PAdjustMethod}
+
+pub using @hyp {type PairwiseResult}
+
+pub using @dist {type Pareto}
 
 pub using @dist {type Poisson}
 
@@ -399,13 +555,25 @@ pub using @glm {type ProbitLink}
 
 pub using @infer {type PropMethod}
 
+pub using @dist {type Rayleigh}
+
 pub using @spec {type Refused}
 
 pub using @ts {type SarimaxFit}
 
+pub using @dist {type SkewNormal}
+
+pub using @spec {type StatConfig}
+
+pub using @ts {type StlResult}
+
 pub using @dist {type StudentT}
 
 pub using @spec {type TestResult}
+
+pub using @glm {type TieMethod}
+
+pub using @dist {type TruncNormal}
 
 pub using @glm {type TweedieFamily}
 
@@ -413,11 +581,19 @@ pub using @dist {type Uniform}
 
 pub using @metrics {type VMeasureResult}
 
+pub using @ts {type VarFit}
+
+pub using @dist {type VonMises}
+
 pub using @dist {type Weibull}
 
 pub using @glm {type WeibullAftFit}
 
 pub using @dist {type Wishart}
+
+pub using @dist {type ZeroPoisson}
+
+pub using @dist {type Zipf}
 
 pub using @spec {trait ContinuousDist}
 
@@ -426,5 +602,9 @@ pub using @spec {trait DiscreteDist}
 pub using @spec {trait Family}
 
 pub using @spec {trait Link}
+
+pub using @bayes {trait LogPosterior}
+
+pub using @spec {trait MultivariateDist}
 
 // Traits

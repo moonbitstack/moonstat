@@ -25,6 +25,24 @@ pub fn Refused::message(self : Refused) -> String {
 }
 
 ///|
+/// Maps a `Refused` error to the shared `@moonward.ErrorClass` taxonomy.
+pub fn Refused::error_class(self : Refused) -> @moonward.ErrorClass {
+  match self {
+    InvalidParam(_)
+    | InsufficientData(..)
+    | ShapeMismatch(_)
+    | ColumnError(_) => @moonward.ErrorClass::Refused
+    NotConverged(..) => @moonward.ErrorClass::Exceeded
+    SingularMatrix(_) => @moonward.ErrorClass::Broken
+  }
+}
+
+///|
+pub impl @moonward.ErrorClassified for Refused with fn error_class(self) {
+  self.error_class()
+}
+
+///|
 /// Alternative hypothesis direction for statistical tests and intervals.
 #derive(Eq, @debug.Debug)
 pub(all) enum Alternative {
@@ -77,6 +95,16 @@ pub(open) trait DiscreteDist {
   fn ppf(Self, Double) -> Int32 raise Refused
   fn mean(Self) -> Double?
   fn variance(Self) -> Double?
+}
+
+///|
+/// Open contract for multivariate probability distributions (built-in or user-defined).
+pub(open) trait MultivariateDist {
+  fn dim(Self) -> Int32
+  fn pdf(Self, ArrayView[Double]) -> Double raise Refused
+  fn log_pdf(Self, ArrayView[Double]) -> Double raise Refused
+  fn mean(Self) -> Array[Double]?
+  fn cov(Self) -> Array[Array[Double]]?
 }
 
 ///|
