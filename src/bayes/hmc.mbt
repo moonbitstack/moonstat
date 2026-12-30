@@ -42,15 +42,6 @@ pub(all) struct NutsResult {
 }
 
 ///|
-fn dot(a : ArrayView[Double], b : ArrayView[Double]) -> Double {
-  let mut s = 0.0
-  for i = 0; i < a.length(); i = i + 1 {
-    s += a[i] * b[i]
-  }
-  s
-}
-
-///|
 fn[P : LogPosterior] leapfrog(
   model : P,
   q : ArrayView[Double],
@@ -382,7 +373,6 @@ pub fn[P : LogPosterior, R : @contract.Rng] nuts_sample(
     energies.push(chain_energy)
     step_sizes.push(eps)
   }
-  let _ = dot
   {
     chains,
     energies,

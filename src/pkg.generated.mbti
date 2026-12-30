@@ -124,7 +124,7 @@ pub fn fit_cox_ph(Array[Array[Double]], ArrayView[Double], ArrayView[Bool], max_
 
 pub fn fit_cox_stratified(Array[Array[Double]], ArrayView[Double], ArrayView[Int32], ArrayView[Int32], ties? : @glm.TieMethod, max_iter? : Int32, tol? : Double) -> @glm.CoxPhFit raise @spec.Refused
 
-pub fn fit_garch(ArrayView[Double], kind? : @ts.GarchKind) -> @ts.GarchFit raise @spec.Refused
+pub fn fit_garch(ArrayView[Double], kind? : @ts.GarchKind, student_df? : Double) -> @ts.GarchFit raise @spec.Refused
 
 pub fn fit_glm(Array[Array[Double]], ArrayView[Double], &@spec.Family, &@spec.Link, max_iter? : Int32, tol? : Double) -> @glm.GlmFit raise @spec.Refused
 

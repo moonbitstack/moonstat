@@ -16,7 +16,7 @@
 <body>
 <a class="skip" href="#api-main">Skip to the reference</a>
 <header class="masthead">
-  <div class="masthead__meta"><div class="sheet masthead__strip"><span class="journal-name">Journal of Statistical Inference</span><span class="journal-meta">Vol. 0.1 &middot; Software Article &middot; moonstat <!--gen:version-->0.3.1<!--/gen--></span></div></div>
+  <div class="masthead__meta"><div class="sheet masthead__strip"><span class="journal-name">Journal of Statistical Inference</span><span class="journal-meta">Vol. 0.1 &middot; Software Article &middot; moonstat <!--gen:version-->0.3.2<!--/gen--></span></div></div>
   <div class="masthead__bar"><div class="sheet masthead__inner">
     <a class="brand" href="./index.html" aria-label="moonstat overview"><img src="assets/logo.svg" alt="" width="48" height="32"><span class="brand__text"><span class="brand__word">moonstat</span><span class="brand__sub">statistical inference &middot; moonbit</span></span></a>
     <nav class="mainnav" aria-label="Primary">
@@ -1415,13 +1415,13 @@
 </div>
 <p class="api-desc">Stratified Cox proportional hazards regression summing partial log-likelihoods across <code>strata</code>.</p>
 </article>
-<article class="api-item api-item--function" id="api-moonstat-fit-garch" data-search="fit_garch pub fn fit_garch(arrayview[double], kind? : @ts.garchkind) -&gt; @ts.garchfit raise @spec.refused fits `garch(1,1)`, `egarch(1,1)`, or `gjr-garch(1,1)` by gaussian qmle grid + coordinate refinement.">
+<article class="api-item api-item--function" id="api-moonstat-fit-garch" data-search="fit_garch pub fn fit_garch(arrayview[double], kind? : @ts.garchkind, student_df? : double) -&gt; @ts.garchfit raise @spec.refused fits `garch(1,1)`, `egarch(1,1)`, or `gjr-garch(1,1)` by gaussian or student-t (`student_df &gt; 2`) qmle grid + coordinate refinement.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
-<code>pub fn fit_garch(ArrayView[Double], kind? : @ts.GarchKind) -&gt; @ts.GarchFit raise @spec.Refused</code>
+<code>pub fn fit_garch(ArrayView[Double], kind? : @ts.GarchKind, student_df? : Double) -&gt; @ts.GarchFit raise @spec.Refused</code>
 <a class="anchor" href="#api-moonstat-fit-garch" aria-label="Permalink to fit_garch" title="Permalink">&para;</a>
 </div>
-<p class="api-desc">Fits <code>GARCH(1,1)</code>, <code>EGARCH(1,1)</code>, or <code>GJR-GARCH(1,1)</code> by Gaussian QMLE grid + coordinate refinement.</p>
+<p class="api-desc">Fits <code>GARCH(1,1)</code>, <code>EGARCH(1,1)</code>, or <code>GJR-GARCH(1,1)</code> by Gaussian or Student-t (<code>student_df &gt; 2</code>) QMLE grid + coordinate refinement.</p>
 </article>
 <article class="api-item api-item--function" id="api-moonstat-fit-glm" data-search="fit_glm pub fn fit_glm(array[array[double]], arrayview[double], &amp;@spec.family, &amp;@spec.link, max_iter? : int32, tol? : double) -&gt; @glm.glmfit raise @spec.refused fits a generalized linear model by iteratively reweighted least squares for any family and link.">
 <div class="api-item__sig">
@@ -7973,13 +7973,13 @@
 </div>
 <p class="api-desc">Fits an ARIMA(p, d, 0) model by differencing <code>d</code> times and fitting an autoregressive model.</p>
 </article>
-<article class="api-item api-item--function" id="api-ts-fit-garch" data-search="fit_garch pub fn fit_garch(arrayview[double], kind? : garchkind) -&gt; garchfit raise @spec.refused fits `garch(1,1)`, `egarch(1,1)`, or `gjr-garch(1,1)` by gaussian qmle grid + coordinate refinement.">
+<article class="api-item api-item--function" id="api-ts-fit-garch" data-search="fit_garch pub fn fit_garch(arrayview[double], kind? : garchkind, student_df? : double) -&gt; garchfit raise @spec.refused fits `garch(1,1)`, `egarch(1,1)`, or `gjr-garch(1,1)` by gaussian or student-t (`student_df &gt; 2`) qmle grid + coordinate refinement.">
 <div class="api-item__sig">
 <span class="api-item__kind">fn</span>
-<code>pub fn fit_garch(ArrayView[Double], kind? : GarchKind) -&gt; GarchFit raise @spec.Refused</code>
+<code>pub fn fit_garch(ArrayView[Double], kind? : GarchKind, student_df? : Double) -&gt; GarchFit raise @spec.Refused</code>
 <a class="anchor" href="#api-ts-fit-garch" aria-label="Permalink to fit_garch" title="Permalink">&para;</a>
 </div>
-<p class="api-desc">Fits <code>GARCH(1,1)</code>, <code>EGARCH(1,1)</code>, or <code>GJR-GARCH(1,1)</code> by Gaussian QMLE grid + coordinate refinement.</p>
+<p class="api-desc">Fits <code>GARCH(1,1)</code>, <code>EGARCH(1,1)</code>, or <code>GJR-GARCH(1,1)</code> by Gaussian or Student-t (<code>student_df &gt; 2</code>) QMLE grid + coordinate refinement.</p>
 </article>
 <article class="api-item api-item--function" id="api-ts-fit-sarimax" data-search="fit_sarimax pub fn fit_sarimax(arrayview[double], p~ : int32, d~ : int32, q~ : int32, sp? : int32, sd? : int32, sq? : int32, s? : int32, exog? : array[array[double]]) -&gt; sarimaxfit raise @spec.refused fit a `sarimax(p,d,q)(sp,sd,sq,s)` model via two-stage hannan-rissanen conditional least squares.">
 <div class="api-item__sig">
@@ -9344,7 +9344,7 @@
     <div><h3 data-zh="本卷">This issue</h3><ul><li><a href="./index.html#top">Overview</a></li><li><a href="./guide.html">Guide</a></li><li><a href="./api.html">Reference</a></li><li><a href="./lab.html">Figure lab</a></li></ul></div>
     <div><h3 data-zh="外部入口">Elsewhere</h3><ul><li><a href="https://github.com/moonbitstack/moonstat" target="_blank" rel="noopener">GitHub repository &nearr;</a></li><li><a href="https://mooncakes.io/docs/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io docs &nearr;</a></li><li><a href="https://mooncakes.io/skills/moonbitstack/moonstat" target="_blank" rel="noopener">mooncakes.io skill &nearr;</a></li><li><a href="./api.html#pkg-moonstat">Root facade</a></li></ul></div>
   </div>
-  <div class="sheet colophon__base"><span>Journal of Statistical Inference &middot; Software Article</span><span>moonstat 0.3.1 &middot; 12 packages &middot; MoonBit</span></div>
+  <div class="sheet colophon__base"><span>Journal of Statistical Inference &middot; Software Article</span><span>moonstat 0.3.2 &middot; 12 packages &middot; MoonBit</span></div>
 </footer>
 </body>
 </html>

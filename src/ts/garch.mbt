@@ -30,12 +30,15 @@ fn garch_eval(
   alpha : Double,
   beta : Double,
   gamma : Double,
+  student_t : @dist.StudentT?,
+  t_scale : Double,
 ) -> (Double, Array[Double]) {
   let n = ys.length()
   let v0 = @spec.variance(ys, ddof=0) catch { _ => 1.0 }
   let var_init = v0.max(1.0e-6)
   let h = Array::make(n, var_init)
   let mut ll = 0.0
+  let log_t_scale = @math.ln(t_scale)
   for t = 0; t < n; t = t + 1 {
     if t > 0 {
       let e = ys[t - 1] - mu
@@ -58,18 +61,35 @@ fn garch_eval(
       }
     }
     let e = ys[t] - mu
-    ll += -0.5 * (@math.ln(2.0 * @math.PI) + @math.ln(h[t]) + e * e / h[t])
+    match student_t {
+      None =>
+        ll += -0.5 * (@math.ln(2.0 * @math.PI) + @math.ln(h[t]) + e * e / h[t])
+      Some(td) => {
+        let z = e / (h[t].sqrt() * t_scale)
+        ll += td.log_pdf(z) - 0.5 * @math.ln(h[t]) - log_t_scale
+      }
+    }
   }
   (ll, h)
 }
 
 ///|
-/// Fits `GARCH(1,1)`, `EGARCH(1,1)`, or `GJR-GARCH(1,1)` by Gaussian QMLE grid + coordinate refinement.
+/// Fits `GARCH(1,1)`, `EGARCH(1,1)`, or `GJR-GARCH(1,1)` by Gaussian or Student-t (`student_df > 2`) QMLE grid + coordinate refinement.
 pub fn fit_garch(
   ys : ArrayView[Double],
   kind~ : GarchKind = Garch11,
+  student_df? : Double,
 ) -> GarchFit raise @spec.Refused {
   @spec.check_finite_array(ys, 20)
+  let (student_t, t_scale) : (@dist.StudentT?, Double) = match student_df {
+    None => (None, 1.0)
+    Some(df) => {
+      if df <= 2.0 || df.is_nan() || df.is_inf() {
+        raise @spec.InvalidParam("student_df must be finite and > 2")
+      }
+      (Some(@dist.StudentT::new(df)), ((df - 2.0) / df).sqrt())
+    }
+  }
   let mu = @spec.mean(ys)
   let v0 = @spec.variance(ys, ddof=0).max(1.0e-6)
   let mut best_omega = match kind {
@@ -80,7 +100,7 @@ pub fn fit_garch(
   let mut best_beta = 0.85
   let mut best_gamma = 0.0
   let (init_ll, init_h) = garch_eval(
-    ys, kind, mu, best_omega, best_alpha, best_beta, best_gamma,
+    ys, kind, mu, best_omega, best_alpha, best_beta, best_gamma, student_t, t_scale,
   )
   let mut best_ll = init_ll
   let mut best_h = init_h
@@ -101,7 +121,7 @@ pub fn fit_garch(
         _ => [-0.05, 0.0, 0.08]
       }
       for g in gammas {
-        let (ll, h) = garch_eval(ys, kind, mu, om, a, b, g)
+        let (ll, h) = garch_eval(ys, kind, mu, om, a, b, g, student_t, t_scale)
         if ll > best_ll {
           best_ll = ll
           best_omega = om
@@ -136,7 +156,7 @@ pub fn fit_garch(
       let cand_o = best_omega + dir * step_o
       if is_valid(cand_o, best_alpha, best_beta, best_gamma) {
         let (ll, h) = garch_eval(
-          ys, kind, mu, cand_o, best_alpha, best_beta, best_gamma,
+          ys, kind, mu, cand_o, best_alpha, best_beta, best_gamma, student_t, t_scale,
         )
         if ll > best_ll {
           best_ll = ll
@@ -148,7 +168,7 @@ pub fn fit_garch(
       let cand_a = best_alpha + dir * step_a
       if is_valid(best_omega, cand_a, best_beta, best_gamma) {
         let (ll, h) = garch_eval(
-          ys, kind, mu, best_omega, cand_a, best_beta, best_gamma,
+          ys, kind, mu, best_omega, cand_a, best_beta, best_gamma, student_t, t_scale,
         )
         if ll > best_ll {
           best_ll = ll
@@ -160,7 +180,7 @@ pub fn fit_garch(
       let cand_b = best_beta + dir * step_b
       if is_valid(best_omega, best_alpha, cand_b, best_gamma) {
         let (ll, h) = garch_eval(
-          ys, kind, mu, best_omega, best_alpha, cand_b, best_gamma,
+          ys, kind, mu, best_omega, best_alpha, cand_b, best_gamma, student_t, t_scale,
         )
         if ll > best_ll {
           best_ll = ll
@@ -173,7 +193,7 @@ pub fn fit_garch(
         let cand_g = best_gamma + dir * step_g
         if is_valid(best_omega, best_alpha, best_beta, cand_g) {
           let (ll, h) = garch_eval(
-            ys, kind, mu, best_omega, best_alpha, best_beta, cand_g,
+            ys, kind, mu, best_omega, best_alpha, best_beta, cand_g, student_t, t_scale,
           )
           if ll > best_ll {
             best_ll = ll
@@ -364,6 +384,5 @@ pub fn pelt_changepoints(
     rev.push(cur)
     cur = cp[cur]
   }
-  rev.rev() |> ignore
-  rev
+  rev.rev()
 }

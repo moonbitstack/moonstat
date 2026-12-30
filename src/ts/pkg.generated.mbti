@@ -25,7 +25,7 @@ pub fn fit_ar(ArrayView[Double], Int32) -> ArFit raise @spec.Refused
 
 pub fn fit_arima(ArrayView[Double], p~ : Int32, d~ : Int32) -> ArimaFit raise @spec.Refused
 
-pub fn fit_garch(ArrayView[Double], kind? : GarchKind) -> GarchFit raise @spec.Refused
+pub fn fit_garch(ArrayView[Double], kind? : GarchKind, student_df? : Double) -> GarchFit raise @spec.Refused
 
 pub fn fit_sarimax(ArrayView[Double], p~ : Int32, d~ : Int32, q~ : Int32, sp? : Int32, sd? : Int32, sq? : Int32, s? : Int32, exog? : Array[Array[Double]]) -> SarimaxFit raise @spec.Refused
 

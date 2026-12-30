@@ -33,12 +33,27 @@ test "stl_decompose, mstl, fit_var, garch, and pelt_changepoints" {
   assert_true(gf.alpha + gf.beta < 1.0)
   let fcast = gf.forecast_var(5)
   assert_eq(fcast.length(), 5)
+  let eg = @ts.fit_garch(rets[:], kind=@ts.Egarch)
+  assert_true(eg.log_likelihood.is_finite())
+  let gjr = @ts.fit_garch(rets[:], kind=@ts.GjrGarch, student_df=5.0)
+  assert_true(gjr.log_likelihood.is_finite())
   let lm = @ts.arch_lm_test(rets[:], lags=3)
   assert_true(lm.p_value >= 0.0 && lm.p_value <= 1.0)
 
   let step = Array::makei(40, fn(i) { if i < 20 { 0.0 } else { 10.0 } })
   let cps = @ts.pelt_changepoints(step[:], penalty=50.0, min_size=2)
   assert_eq(cps, [20])
+  let step2 = Array::makei(60, fn(i) {
+    if i < 20 {
+      0.0
+    } else if i < 40 {
+      10.0
+    } else {
+      -5.0
+    }
+  })
+  let cps2 = @ts.pelt_changepoints(step2[:], penalty=50.0, min_size=2)
+  assert_eq(cps2, [20, 40])
 
   // Multivariate Johansen trace test on 3-series cointegrated system.
   let coint_data = Array::makei(50, fn(i) {

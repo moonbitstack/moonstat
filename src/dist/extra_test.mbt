@@ -27,6 +27,16 @@ test "new continuous distributions satisfy cdf(ppf(q)) round-trip" {
     assert_true((gev.cdf(gev.ppf(q)) - q).abs() < 1.0e-6)
     assert_true((vm.cdf(vm.ppf(q)) - q).abs() < 1.0e-4)
   }
+  // Extreme tail round-trip stability on analytical continuous distributions.
+  for q in [1.0e-10, 1.0e-12, 1.0 - 1.0e-10, 1.0 - 1.0e-12] {
+    assert_true((hn.cdf(hn.ppf(q)) - q).abs() < 1.0e-9)
+    assert_true((hc.cdf(hc.ppf(q)) - q).abs() < 1.0e-9)
+    assert_true((ry.cdf(ry.ppf(q)) - q).abs() < 1.0e-9)
+    assert_true((lg.cdf(lg.ppf(q)) - q).abs() < 1.0e-9)
+    assert_true((gb.cdf(gb.ppf(q)) - q).abs() < 1.0e-9)
+    assert_true((pa.cdf(pa.ppf(q)) - q).abs() < 1.0e-9)
+    assert_true((gev.cdf(gev.ppf(q)) - q).abs() < 1.0e-9)
+  }
 }
 
 ///|
